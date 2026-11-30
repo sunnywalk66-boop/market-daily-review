@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <title>2026.12—2027.Q1 跨季策略配置与每日收盘跟踪</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --card-sub: #f2f2f7;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --blue: #0071e3;
+      --red: #ff3b30;
+      --green: #248a3d;
+      --orange: #ff9500;
+      --purple: #af52de;
+      --gray: #8e8e93;
+      --glass: rgba(245, 245, 247, 0.84);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+    html.dark {
+      --bg: #000000;
+      --card: #1c1c1e;
+      --card-sub: #2c2c2e;
+      --text: #f5f5f7;
+      --muted: #98989d;
+      --border: rgba(255, 255, 255, 0.12);
+      --blue: #0a84ff;
+      --red: #ff453a;
+      --green: #30d158;
+      --orange: #ff9f0a;
+      --purple: #bf5af2;
+      --gray: #8e8e93;
+      --glass: rgba(28, 28, 30, 0.86);
+      --shadow: none;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; overflow-x: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px; line-height: 1.5;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--glass);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .topbar-inner {
+      max-width: 980px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { min-width: 0; }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .icon-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .icon-btn.link { text-decoration: none; color: var(--blue); }
+
+    .wrap { max-width: 980px; margin: 0 auto; padding: 12px 12px 86px; min-width: 0; }
+    .card {
+      background: var(--card); border-radius: 20px; border: 1px solid var(--border);
+      box-shadow: var(--shadow); padding: 16px; margin-bottom: 12px;
+      min-width: 0; max-width: 100%;
+    }
+    .card-title { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+    .card-sub { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+
+    .seg {
+      display: flex; gap: 6px; overflow-x: auto; padding: 4px; margin-bottom: 12px;
+      background: var(--card-sub); border-radius: 14px; scrollbar-width: none;
+    }
+    .seg::-webkit-scrollbar { display: none; }
+    .seg-btn {
+      flex: 1 0 auto; border: none; background: transparent; color: var(--muted);
+      font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 10px; cursor: pointer;
+      white-space: nowrap;
+    }
+    .seg-btn.active { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .view-pane { min-width: 0; max-width: 100%; }
+    .hidden { display: none !important; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .kpi {
+      background: var(--card-sub); border-radius: 14px; padding: 11px 12px; min-width: 0;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
+    .kpi-hint { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    @media (min-width: 760px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .cap-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 10px 12px; border-radius: 14px; background: var(--card-sub); margin-bottom: 12px;
+    }
+    .cap-input {
+      width: 82px; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-weight: 700; font-size: 14px; text-align: right;
+    }
+    .pill-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto; border: 1px solid var(--border); background: var(--card-sub); color: var(--text);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    .chart-box { width: 100%; max-width: 100%; min-width: 0; display: flex; justify-content: center; }
+
+    .ios-list { display: flex; flex-direction: column; gap: 10px; }
+    .ios-row {
+      background: var(--card-sub); border-radius: 16px; padding: 12px;
+      border: 1px solid var(--border); min-width: 0;
+    }
+    .row-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .row-name { font-size: 15px; font-weight: 700; }
+    .row-code { font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+    .row-price { text-align: right; font-family: ui-monospace, SFMono-Regular, monospace; flex-shrink: 0; }
+    .row-price .p { font-size: 16px; font-weight: 700; }
+    .row-price .c { font-size: 12px; font-weight: 700; }
+    .up { color: var(--red); }
+    .dn { color: var(--green); }
+    .blue { color: var(--blue); }
+    .orange { color: var(--orange); }
+
+    .row-metrics {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);
+    }
+    .m-box { background: var(--card); border-radius: 10px; padding: 6px 8px; min-width: 0; }
+    .m-k { font-size: 11px; color: var(--muted); }
+    .m-v { font-size: 12px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, monospace; margin-top: 2px; }
+
+    .gauge-track {
+      position: relative; height: 7px; border-radius: 999px; background: var(--border); margin: 10px 0 4px;
+    }
+    .gauge-zone { position: absolute; top: 0; height: 100%; border-radius: 999px; background: var(--green); opacity: 0.45; }
+    .gauge-dot {
+      position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 999px;
+      transform: translate(-50%, -50%); border: 2px solid var(--card);
+    }
+    .gauge-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-family: ui-monospace, monospace; }
+    .sig-tag {
+      display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600;
+      padding: 3px 9px; border-radius: 999px; background: var(--card); border: 1px solid var(--border);
+    }
+    .t-tip {
+      margin-top: 8px; font-size: 12px; color: var(--muted);
+      background: var(--card); border-radius: 10px; padding: 7px 9px;
+    }
+    .t-tip strong { color: var(--text); }
+
+    .hm-row {
+      display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 6px;
+      align-items: center; padding: 9px 6px; border-bottom: 1px solid var(--border); font-size: 12px;
+    }
+    .hm-head { font-weight: 700; color: var(--muted); }
+    .hm-cell { text-align: center; font-weight: 700; }
+
+    .search-box {
+      width: 100%; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card-sub); color: var(--text); font-size: 13px; margin-bottom: 10px;
+    }
+
+    .calc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .calc-field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+    .calc-field input {
+      width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card-sub); color: var(--text); font-size: 13px; font-family: ui-monospace, monospace;
+    }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: var(--glass);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    }
+    .bottom-nav-inner {
+      max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+    }
+    .bn-btn {
+      border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 600;
+      padding: 4px 2px; border-radius: 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .bn-btn .ic { font-size: 16px; line-height: 1; }
+    .bn-btn.active { color: var(--blue); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-title">2026.12—2027.Q1 跨季配置与做T追踪</div>
+        <div class="brand-sub" id="asOfText">基准：2026-11-30 15:00 收盘 · 每日15:05自动更新</div>
+      </div>
+      <div class="top-actions">
+        <a class="icon-btn link" href="./index.html">每日复盘</a>
+        <button class="icon-btn" id="themeBtn">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Top Executive Summary -->
+    <section class="card">
+      <div class="card-title">30秒核心战略总纲（2026年12月 → 2027年3月）</div>
+      <p class="card-sub">
+        <strong>30% 机器人&amp;母机 + 25% 国产半导体&amp;AI算力 + 25% 蓝筹压舱 + 10% 传媒/AI应用(1月加仓) + 10% 做T机动现金</strong>。12/1防高潮追高，紧盯 <strong>12/9美联储议息黄金坑</strong>！
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">进攻双主线</div>
+          <div class="kpi-val up">机器人 + 半导体</div>
+          <div class="kpi-hint">合计 55% 仓位</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">12月黄金买点</div>
+          <div class="kpi-val blue">12/09 – 12/11</div>
+          <div class="kpi-hint">美联储议息回踩</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">春节传媒窗口</div>
+          <div class="kpi-val orange">1/15 – 2/05</div>
+          <div class="kpi-hint">2/6年初一前兑现</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">每日收盘跟踪</div>
+          <div class="kpi-val dn">21只核心股</div>
+          <div class="kpi-hint">15:05更新买卖信号</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Segmented Switch -->
+    <div class="seg" id="topSeg">
+      <button class="seg-btn active" data-pane="alloc">仓位配置</button>
+      <button class="seg-btn" data-pane="roadmap">月度轮动</button>
+      <button class="seg-btn" data-pane="stocks">21股雷达</button>
+      <button class="seg-btn" data-pane="ttrade">波段做T</button>
+      <button class="seg-btn" data-pane="daily">收盘跟踪</button>
+    </div>
+
+    <!-- PANE 1: ALLOCATION -->
+    <section id="pane-alloc" class="view-pane">
+      <div class="card">
+        <div class="card-title">总资金仓位配置与实时折算</div>
+        <p class="card-sub">输入你的总资金，自动换算5大板块配额与21只个股建议仓位</p>
+        <div class="cap-bar">
+          <div>
+            <strong>我的总资金：</strong>
+            <input id="capInput" class="cap-input" type="number" min="1" step="5" value="50" /> 万元
+          </div>
+          <div class="pill-row" style="padding:0;">
+            <button class="pill cap-preset" data-v="20">20万</button>
+            <button class="pill cap-preset" data-v="50">50万</button>
+            <button class="pill cap-preset" data-v="100">100万</button>
+            <button class="pill cap-preset" data-v="300">300万</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="chart-box"><canvas id="donutCanvas"></canvas></div>
+          <div class="ios-list" id="sectorList"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">坚决换仓 / 排雷红牌清单</div>
+        <p class="card-sub">提前避开业绩承压与1月年报预告暴雷风险</p>
+        <div class="ios-list" id="avoidBox"></div>
+      </div>
+    </section>
+
+    <!-- PANE 2: ROADMAP -->
+    <section id="pane-roadmap" class="view-pane hidden">
+      <div class="card">
+        <div class="card-title">几月份看好什么板块（12月 → 3月热力图）</div>
+        <p class="card-sub">按月动态切换主攻方向，不抱残守缺</p>
+        <div class="hm-row hm-head">
+          <div>板块</div><div class="hm-cell">12月</div><div class="hm-cell">1月</div><div class="hm-cell">2月</div><div class="hm-cell">3月</div>
+        </div>
+        <div id="hmBox"></div>
+      </div>
+
+      <div class="grid-2" id="monthCards"></div>
+
+      <div class="card">
+        <div class="card-title">12月四周精确作战节奏</div>
+        <div class="ios-list">
+          <div class="ios-row">
+            <div class="row-name orange">第1周（12/01–12/05）高潮分歧 · 防卖事实</div>
+            <div class="card-sub" style="margin:4px 0 0;">12/1–2加州峰会 + 12/3–4特斯拉股东大会 + 消化63号出口管制。<strong>严禁追11/30涨停股</strong>，股东大会前后冲高可做反T。</div>
+          </div>
+          <div class="ios-row" style="border-color: var(--blue);">
+            <div class="row-name blue">第2周（12/08–12/12）★12月最佳黄金坑低吸窗口</div>
+            <div class="card-sub" style="margin:4px 0 0;"><strong>12/9美联储议息会议</strong> + 12/11科创50调样，借回踩5日/10日线洗盘分批加仓至85–90%。</div>
+          </div>
+          <div class="ios-row">
+            <div class="row-name up">第3周（12/15–12/19）中央经济工作会议 · 国产链主升</div>
+            <div class="card-sub" style="margin:4px 0 0;">定调2027新质生产力 + 苏州机器人大会，资金向汇川/双环/创世纪/北方华创/中芯集中，持股吃主升。</div>
+          </div>
+          <div class="ios-row">
+            <div class="row-name dn">第4周（12/22–12/31）去伪存真 · 切回硬核业绩白马</div>
+            <div class="card-sub" style="margin:4px 0 0;">12/29第63号出口管制生效 + 备战1月CES与年报预告，兑现五洲新春/日发等纯题材票，收拢至恒立/三花/宁德/创世纪。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANE 3: 21 STOCKS -->
+    <section id="pane-stocks" class="view-pane hidden">
+      <div class="card">
+        <div class="card-title">21只核心个股 · 支撑 / 压力 / 止损 / 目标价雷达</div>
+        <p class="card-sub">红点=止损线 · 绿带=低吸支撑区 · 蓝点=最新收盘价 · 橙点=第一压力位</p>
+        <input id="searchBox" class="search-box" type="search" placeholder="搜索股票名、代码或标签..." />
+        <div class="pill-row" id="filterPills" style="margin-bottom:10px;">
+          <button class="pill active" data-f="all">全部(21)</button>
+          <button class="pill" data-f="robotics">机器人&amp;母机(10)</button>
+          <button class="pill" data-f="tech_hw">半导体&amp;算力(4)</button>
+          <button class="pill" data-f="bluechip">蓝筹防守(5)</button>
+          <button class="pill" data-f="media_ai">传媒&amp;AI(2)</button>
+          <button class="pill" data-f="core">仅核心仓(17)</button>
+        </div>
+        <div class="ios-list" id="stockList"></div>
+      </div>
+    </section>
+
+    <!-- PANE 4: T+0 TRADING -->
+    <section id="pane-ttrade" class="view-pane hidden">
+      <div class="card">
+        <div class="card-title">盘中做T（T+0）四大经典分时模型</div>
+        <p class="card-sub">只动用1/3底仓，主板振幅≥2.5%、20cm≥4%才出手</p>
+        <div class="pill-row" id="tPills" style="margin-bottom:10px;">
+          <button class="pill active" data-m="pos">① 急杀正T</button>
+          <button class="pill" data-m="rev">② 冲高反T</button>
+          <button class="pill" data-m="grid">③ 蓝筹网格T</button>
+          <button class="pill" data-m="trap">④ 主升禁忌</button>
+        </div>
+        <div class="chart-box" style="background:var(--card-sub);border-radius:14px;padding:8px;">
+          <canvas id="tCanvas"></canvas>
+        </div>
+        <div id="tDesc" class="t-tip" style="margin-top:10px;background:var(--card-sub);"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">做T净收益与成本摊薄计算器</div>
+        <p class="card-sub">自动扣除0.05%印花税 + 双边佣金（最低5元）</p>
+        <div class="calc-grid">
+          <div class="calc-field"><label>原持仓股数</label><input id="cHold" type="number" value="3000" step="100" /></div>
+          <div class="calc-field"><label>原成本价(元)</label><input id="cCost" type="number" value="36.28" step="0.1" /></div>
+          <div class="calc-field"><label>做T股数(建议1/3)</label><input id="cQty" type="number" value="1000" step="100" /></div>
+          <div class="calc-field"><label>佣金率(万分之)</label><input id="cFee" type="number" value="1.5" step="0.5" /></div>
+          <div class="calc-field"><label>低吸买入价(元)</label><input id="cBuy" type="number" value="34.80" step="0.1" /></div>
+          <div class="calc-field"><label>高抛卖出价(元)</label><input id="cSell" type="number" value="36.60" step="0.1" /></div>
+        </div>
+        <div class="row-metrics" id="cResult" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- PANE 5: DAILY TRACKING -->
+    <section id="pane-daily" class="view-pane hidden">
+      <div class="card">
+        <div class="card-title">每日下午 15:05 收盘跟踪日志</div>
+        <p class="card-sub">每个交易日收盘后更新全板块与21只个股最新价及交易信号</p>
+        <div class="ios-list" id="logList"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">每日收盘 5 分钟复盘打卡</div>
+        <p class="card-sub">本地自动保存勾选状态，强化纪律执行</p>
+        <div class="ios-list" id="chkList"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner" id="botNav">
+      <button class="bn-btn active" data-pane="alloc"><span class="ic">🥧</span><span>仓位</span></button>
+      <button class="bn-btn" data-pane="roadmap"><span class="ic">🗓️</span><span>轮动</span></button>
+      <button class="bn-btn" data-pane="stocks"><span class="ic">📡</span><span>21股</span></button>
+      <button class="bn-btn" data-pane="ttrade"><span class="ic">⚡</span><span>做T</span></button>
+      <button class="bn-btn" data-pane="daily"><span class="ic">📝</span><span>收盘</span></button>
+    </div>
+  </nav>
+
+  <script>
+    /*__WATCHLIST_DATA_START__*/
+const WATCHLIST_DATA = {"meta":{"title":"2026年12月—2027年Q1 跨季板块轮动、仓位配置与做T实战手册","as_of":"2026-11-30 15:00","next_track_time":"每个交易日 15:05–16:00 收盘后更新","total_allocation_pct":100,"cash_reserve_pct":10},"sectors":[{"id":"robotics","name":"人形机器人 & 工业母机","weight_pct":30,"peak_months":["2026-12","2027-01","2027-02"],"stance":"核心进攻主线","color":"#ff3b30","catalysts":"12/1-2加州峰会(Optimus Gen3) → 12/3-4特斯拉股东大会&收购EMAG → 1月CES → 2月量产验证"},{"id":"tech_hw","name":"国产半导体 & AI算力硬件","weight_pct":25,"peak_months":["2026-12","2027-01","2027-02"],"stance":"科技双轮核心","color":"#0071e3","catalysts":"11/30国产半导体特大单+1446亿 → 12月自主可控+中央经济工作会议 → 1月业绩预告"},{"id":"bluechip","name":"核心蓝筹底仓 & 原持仓精华","weight_pct":25,"peak_months":["2026-12","2027-01","2027-02","2027-03"],"stance":"稳健压舱防守","color":"#248a3d","catalysts":"高股息+回购潮+汇金社保托底，12/9抗回撤，3月两会+一季报领跑"},{"id":"media_ai","name":"AI应用(GEO) & 2027春节档传媒","weight_pct":10,"peak_months":["2027-01","2027-02"],"stance":"1月下半月加仓","color":"#af52de","catalysts":"2027年2月6日春节档(《流浪地球3(上)》《封神3》《满江红2》)+AI营销；节前兑现"},{"id":"cash","name":"机动现金 / 做T滚动仓","weight_pct":10,"peak_months":["2026-12","2027-01","2027-02","2027-03"],"stance":"T+0与黄金坑弹药","color":"#8e8e93","catalysts":"专用于12/9美联储议息黄金坑补仓 + 盘中急杀正T低吸，严禁满仓锁死"}],"monthly_roadmap":[{"month":"2026年12月","theme":"冲高分歧 → 12/9黄金坑低吸 → 中下旬国产主升 → 月底切业绩","top_sectors":["人形机器人(核心白马+母机)","国产半导体设备/代工","核心蓝筹防守"],"target_position":"75% → 90%","key_dates":["12/01-02：美国加州人形机器人峰会(Optimus Gen3) + 消化63号出口管制分歧","12/03-04：特斯拉股东大会（防利好落地短线兑现）","12/09：美联储议息会议（12月最佳黄金坑低吸窗口！）","12/11：科创50调样生效；中旬中央经济工作会议 + 苏州机器人大会","12/29：第63号出口管制生效，兑现纯题材连板股向业绩白马收拢"]},{"month":"2027年1月","theme":"上半月CES科技脉冲 → 下半月防年报雷 + 潜伏春节档传媒","top_sectors":["CES具身智能/AI硬件","年报预增半导体/蓝筹","春节档传媒(下半月加至10%)"],"target_position":"80%–85%","key_dates":["1月上旬：CES 2027 消费电子与机器人密集发布","1月15日–31日：A股2026年报业绩预告窗口（坚决规避亏损/商誉雷）","1月15日后：逢低将蓝色光标/分众传媒补足至10%，博弈春节档预售"]},{"month":"2027年2月","theme":"节前兑现春节档 → 节后全面开启春季躁动主升浪","top_sectors":["机器人量产订单验证","国产算力/光模块/半导体","有色铜金/顺周期蓝筹"],"target_position":"85%–90%","key_dates":["2月1日–5日（节前）：逢高兑现春节档传媒","2月6日：2027年大年初一","2月中旬–月底：节后增量资金入场，春季躁动主升浪"]},{"month":"2027年3月","theme":"两会政策兑现 + 年报/一季报决胜，收拢Q1利润","top_sectors":["核心业绩白马(恒立/三花/宁德/美的/紫金)","工业母机/军工央企(中船)","高股息防守"],"target_position":"65%–75%","key_dates":["3月上旬：全国两会定调2027财政与高端制造政策","3月中下旬：年报披露+一季报预热，纯高估值题材全面止盈"]}],"stocks":[{"code":"002050","market":"sz","name":"三花智控","sector":"robotics","tier":"核心白马·已持仓","weight_pct":10,"close":36.28,"chg_pct":8.36,"sup_low":34.2,"sup_high":34.8,"stop_loss":32.5,"res_low":40.0,"res_high":42.0,"target":"45–52","t_rule":"回踩34.5正T低吸，冲41附近反T高抛1/3","note":"位置最具性价比，原持仓第一核心"},{"code":"601100","market":"sh","name":"恒立液压","sector":"robotics","tier":"核心白马","weight_pct":8,"close":100.09,"chg_pct":10.0,"sup_low":94.0,"sup_high":96.5,"stop_loss":89.5,"res_low":108.0,"res_high":112.0,"target":"118–130","t_rule":"11/30刚涨停严禁追高！回踩95一带建仓/正T","note":"Q3扣非+39.1%业绩最硬，机构总龙头"},{"code":"300124","market":"sz","name":"汇川技术","sector":"robotics","tier":"核心白马","weight_pct":4,"close":58.82,"chg_pct":6.56,"sup_low":55.5,"sup_high":56.8,"stop_loss":52.5,"res_low":63.0,"res_high":65.0,"target":"70–78","t_rule":"回踩56元附近正T，冲64附近反T","note":"工控+国产人形核心，海外占比仅7%抗管制"},{"code":"002472","market":"sz","name":"双环传动","sector":"robotics","tier":"核心白马","weight_pct":2,"close":41.56,"chg_pct":8.48,"sup_low":38.8,"sup_high":39.8,"stop_loss":36.8,"res_low":45.0,"res_high":46.5,"target":"49.5–55","t_rule":"回踩39.5金叉区低吸，前高49.5分批止盈","note":"RV减速器/齿轮隐形冠军，筹码轻"},{"code":"300083","market":"sz","name":"创世纪","sector":"robotics","tier":"工业母机","weight_pct":4,"close":9.89,"chg_pct":13.29,"sup_low":9.3,"sup_high":9.6,"stop_loss":8.7,"res_low":11.5,"res_high":12.0,"target":"13.0–15.1","t_rule":"回踩9.45正T，11.7前高压力区反T","note":"母机业绩最硬(前三季净利+65%)+回购"},{"code":"000837","market":"sz","name":"秦川机床","sector":"robotics","tier":"工业母机","weight_pct":2,"close":9.82,"chg_pct":1.87,"sup_low":9.1,"sup_high":9.35,"stop_loss":8.5,"res_low":10.8,"res_high":11.2,"target":"11.8–13.7","t_rule":"回踩半年线9.2低吸，冲11元附近高抛","note":"11/30放量破半年线，丝杠磨床国产替代"},{"code":"688017","market":"sh","name":"绿的谐波","sector":"robotics","tier":"高弹性·机动","weight_pct":0,"close":310.0,"chg_pct":18.32,"sup_low":280.0,"sup_high":292.0,"stop_loss":255.0,"res_low":345.0,"res_high":360.0,"target":"400–450","t_rule":"昨日+18.3%严禁追高，仅机动仓290下方波段","note":"科创20cm标杆，估值高只做波段快进快出"},{"code":"300953","market":"sz","name":"震裕科技","sector":"robotics","tier":"高弹性·机动","weight_pct":0,"close":106.83,"chg_pct":11.92,"sup_low":98.0,"sup_high":101.0,"stop_loss":92.0,"res_low":120.0,"res_high":125.0,"target":"135–155","t_rule":"百元关口回踩低吸，122附近波段高抛","note":"行星滚柱丝杠+回购+可转债落地"},{"code":"603667","market":"sh","name":"五洲新春","sector":"robotics","tier":"情绪锚·观察","weight_pct":0,"close":53.7,"chg_pct":10.0,"sup_low":48.5,"sup_high":50.0,"stop_loss":45.5,"res_low":59.0,"res_high":62.0,"target":"62–68","t_rule":"2连板不追3板！断板回踩49轻仓博反包","note":"丝杠情绪锚，12月下旬前必须兑现"},{"code":"002520","market":"sz","name":"日发精机","sector":"robotics","tier":"母机弹性·观察","weight_pct":0,"close":7.3,"chg_pct":8.15,"sup_low":6.7,"sup_high":6.9,"stop_loss":6.2,"res_low":7.8,"res_high":8.22,"target":"8.5–9.8","t_rule":"回踩6.8低吸，前高8.22强压区落袋","note":"螺纹磨床+扭亏，负债率79%仅轻仓"},{"code":"002371","market":"sz","name":"北方华创","sector":"tech_hw","tier":"半导体龙头","weight_pct":8,"close":580.12,"chg_pct":10.0,"sup_low":545.0,"sup_high":558.0,"stop_loss":518.0,"res_low":625.0,"res_high":650.0,"target":"680–730","t_rule":"11/30涨停不追！等回踩550一带低吸，冲640反T","note":"国产设备总龙头，11/30特大单狂买7.4亿"},{"code":"688981","market":"sh","name":"中芯国际","sector":"tech_hw","tier":"晶圆代工","weight_pct":6,"close":135.68,"chg_pct":0.94,"sup_low":125.0,"sup_high":130.0,"stop_loss":118.0,"res_low":145.0,"res_high":152.0,"target":"160–175","t_rule":"128附近分批低吸，冲148压力区做反T","note":"国产先进制程唯一核心，临近前高蓄势"},{"code":"601138","market":"sh","name":"工业富联","sector":"tech_hw","tier":"AI服务器","weight_pct":6,"close":45.79,"chg_pct":2.35,"sup_low":42.0,"sup_high":43.5,"stop_loss":40.0,"res_low":50.0,"res_high":52.0,"target":"56–62","t_rule":"43元下方大胆正T，51附近高抛反T","note":"员工持股40.2元买完4973万股强托底"},{"code":"300308","market":"sz","name":"中际旭创","sector":"tech_hw","tier":"AI光模块","weight_pct":5,"close":532.19,"chg_pct":3.11,"sup_low":495.0,"sup_high":510.0,"stop_loss":475.0,"res_low":575.0,"res_high":595.0,"target":"620–680","t_rule":"500整数关口正T，585附近反T降本","note":"11/30首次回购5009万(496–534元)"},{"code":"300750","market":"sz","name":"宁德时代","sector":"bluechip","tier":"核心底仓·已持仓","weight_pct":7,"close":218.8,"chg_pct":1.35,"sup_low":208.0,"sup_high":213.0,"stop_loss":198.0,"res_low":235.0,"res_high":245.0,"target":"260–285","t_rule":"210附近低吸，240附近做T，破198减仓","note":"储能电芯涨价+大宗3.5亿居首"},{"code":"600150","market":"sh","name":"中国船舶","sector":"bluechip","tier":"核心底仓·已持仓","weight_pct":6,"close":35.84,"chg_pct":1.56,"sup_low":34.2,"sup_high":34.8,"stop_loss":32.8,"res_low":38.5,"res_high":40.0,"target":"42–46","t_rule":"34.5网格低吸，39元附近高抛做T","note":"原持仓保留，订单饱满+两会军工央企"},{"code":"002415","market":"sz","name":"海康威视","sector":"bluechip","tier":"稳健防守·已持仓","weight_pct":4,"close":34.25,"chg_pct":3.22,"sup_low":32.8,"sup_high":33.4,"stop_loss":31.2,"res_low":36.8,"res_high":38.0,"target":"40–44","t_rule":"箱体网格±3%做T，跌破31.2离场","note":"原持仓保留，AI视觉+平价大宗+高分红"},{"code":"000333","market":"sz","name":"美的集团","sector":"bluechip","tier":"高息白马","weight_pct":4,"close":94.05,"chg_pct":-0.08,"sup_low":89.5,"sup_high":91.5,"stop_loss":86.0,"res_low":99.0,"res_high":102.0,"target":"105–112","t_rule":"90元稳健低吸，破百后反T","note":"持续回购+高股息+库卡机器人"},{"code":"601899","market":"sh","name":"紫金矿业","sector":"bluechip","tier":"资源龙头","weight_pct":4,"close":24.9,"chg_pct":0.2,"sup_low":23.6,"sup_high":24.2,"stop_loss":22.4,"res_low":27.5,"res_high":28.5,"target":"30–33","t_rule":"24元下方低吸，28元高抛，抗通胀核心","note":"11/25回购1.73亿+邓晓峰重仓7800万股"},{"code":"300058","market":"sz","name":"蓝色光标","sector":"media_ai","tier":"AI营销·1月主做","weight_pct":5,"close":12.98,"chg_pct":6.57,"sup_low":11.8,"sup_high":12.3,"stop_loss":11.0,"res_low":14.5,"res_high":15.2,"target":"16.0–18.0","t_rule":"12月只低吸不追高，1月中下旬主做，春节前兑现","note":"11/30主力净买入3.15亿，GEO龙头"},{"code":"002027","market":"sz","name":"分众传媒","sector":"media_ai","tier":"春节传媒·防守","weight_pct":5,"close":5.4,"chg_pct":2.47,"sup_low":5.1,"sup_high":5.22,"stop_loss":4.85,"res_low":5.85,"res_high":6.1,"target":"6.50–7.20","t_rule":"5.15潜伏，春节档前6元上方分批兑现","note":"ROE近30%+22家机构强推"}],"avoid_list":[{"name":"晶科科技(601778)","reason":"光伏盈利承压、机构持续流出，反弹即卖点"},{"name":"晶盛机电(300316)","reason":"光伏设备下游扩产周期下行，趋势偏弱建议换仓"},{"name":"爱尔眼科(300015)","reason":"消费医疗估值消化+成长降速，缺乏Q1强催化"},{"name":"贝达药业(300558)","reason":"2026Q3单季扣非转亏(-4443万)且主力净流出，防年报雷"},{"name":"机器人避雷组(长盈/兆威/拓普)","reason":"前三季净利转亏或明显下滑，1月年报预告窗口风险大"}],"daily_logs":[{"date":"2026-11-30","summary":"两市普涨4604家、涨停230家；机器人(恒立/双环/五洲涨停,绿的+18.3%)与国产半导体(北方华创涨停,板块特大单+1446亿)全面高潮；晚间落地63号腿式机器人出口管制，12/1早盘严禁追高。","hot_sector":"人形机器人 + 国产半导体设备","action_tip":"保留10%机动现金，等待12/4股东大会兑现或12/9美联储议息黄金坑加仓"}]};
+/*__WATCHLIST_DATA_END__*/
+
+    const HM = [
+      { n: "机器人 & 母机", v: [5, 5, 4, 3] },
+      { n: "国产半导体", v: [5, 4, 4, 3] },
+      { n: "AI算力硬件", v: [4, 5, 4, 3] },
+      { n: "蓝筹防守压舱", v: [4, 4, 4, 5] },
+      { n: "AI应用 & 春节传媒", v: [2, 4, 4, 2] }
+    ];
+
+    const TMODES = {
+      pos: {
+        title: "① 早盘急杀正T（先买后卖）",
+        desc: "<strong>买点：</strong>09:35–10:15 白线急杀偏离黄线 -2.5%~-4% 落入日线支撑位且止跌底背离时，用机动现金买1/3；<strong>卖点：</strong>午后反抽触及黄线或红盘滞涨时卖出原有1/3底仓。",
+        p: [0, -0.8, -1.9, -3.2, -3.5, -2.6, -1.8, -1.1, -0.5, 0.4, 1.3, 1.6, 1.1, 0.8],
+        a: [0, -0.4, -1.0, -1.6, -2.0, -2.1, -2.0, -1.8, -1.5, -1.1, -0.6, -0.2, 0.0, 0.1],
+        b: 4, s: 11
+      },
+      rev: {
+        title: "② 脉冲冲高反T（先卖后买）",
+        desc: "<strong>卖点：</strong>高开或脉冲偏离黄线 +3.5%~+6%、触及第一压力位(如三花40–42、恒立108–112)且量能乏力时先卖1/3底仓；<strong>买点：</strong>午后回落跌破黄线缩量企稳接回。",
+        p: [0.8, 2.2, 4.1, 5.2, 4.8, 3.6, 2.5, 1.8, 1.2, 0.6, 0.2, 0.5, 1.1, 1.4],
+        a: [0.8, 1.5, 2.3, 3.0, 3.3, 3.4, 3.2, 2.9, 2.6, 2.2, 1.9, 1.7, 1.6, 1.6],
+        b: 10, s: 3
+      },
+      grid: {
+        title: "③ 蓝筹箱体网格T（海康/美的/紫金/中船）",
+        desc: "<strong>规则：</strong>设定固定±3%网格（如海康32.8买/36.8卖，紫金23.8买/27.8卖），每跌3%加1笔、每涨3%减1笔，不猜顶底，每月稳增2%–4%收益。",
+        p: [0, 0.9, 1.8, 2.9, 2.1, 0.8, -0.5, -1.8, -2.7, -1.5, -0.2, 1.4, 2.6, 1.9],
+        a: [0, 0.4, 0.8, 1.3, 1.5, 1.4, 1.1, 0.6, 0.1, -0.1, -0.1, 0.1, 0.4, 0.6],
+        b: 8, s: 3
+      },
+      trap: {
+        title: "④ 禁忌：单边缩量主升严禁反T卖飞",
+        desc: "<strong>识别：</strong>白线全程沿黄线上方45°推升、回踩黄线不破即放量拉起——这是机构抢筹主升形态！<strong>纪律：</strong>老实锁仓，绝不凭感觉先卖等回调。",
+        p: [0.5, 1.2, 1.8, 2.6, 2.4, 3.5, 4.4, 4.2, 5.6, 6.8, 7.5, 8.8, 9.6, 10.0],
+        a: [0.5, 0.8, 1.1, 1.5, 1.7, 2.0, 2.4, 2.7, 3.1, 3.6, 4.1, 4.7, 5.3, 5.9],
+        b: -1, s: -1
+      }
+    };
+
+    const CHECKS = [
+      "1. 核对两市成交额与涨跌家数（高潮不追、冰点低吸）",
+      "2. 扫描21只核心股是否触发低吸区或跌破止损线",
+      "3. 核对机器人/半导体/蓝筹/传媒四大板块资金流向",
+      "4. 复盘当日做T是否守住1/3仓位与≥2.5%振幅铁律",
+      "5. 查看明日事件日历，提前挂好次日条件单"
+    ];
+
+    let curPane = "alloc", curFilter = "all", curTMode = "pos";
+
+    function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+    function setupCanvas(canvas, w, h) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      return ctx;
+    }
+
+    function getSignal(s) {
+      if (s.signal) return s.signal;
+      if (s.close <= s.stop_loss) return "🚨 跌破止损线·严控风险";
+      if (s.close <= s.sup_high) return "⭐ 落入低吸支撑区";
+      if (s.close >= s.res_low) return "🔥 触及压力可反T";
+      if (s.chg_pct >= 8.5) return "⚡ 昨日加速·切忌追高";
+      return "✅ 趋势持有·等回踩";
+    }
+
+    function renderAlloc() {
+      const cap = Math.max(1, parseFloat(document.getElementById("capInput").value) || 50);
+      document.getElementById("asOfText").textContent = "基准：" + WATCHLIST_DATA.meta.as_of + " 收盘 · 每日15:05自动更新";
+
+      document.getElementById("sectorList").innerHTML = WATCHLIST_DATA.sectors.map(s => {
+        const amt = (cap * s.weight_pct / 100).toFixed(1);
+        return `<div class="ios-row">
+          <div class="row-top">
+            <div><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${s.color};margin-right:6px;"></span><span class="row-name">${s.name}</span></div>
+            <div class="row-price"><span class="p">${s.weight_pct}%</span> <span class="row-code">(${amt}万)</span></div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">${s.stance} · ${s.catalysts}</div>
+        </div>`;
+      }).join("");
+
+      document.getElementById("avoidBox").innerHTML = WATCHLIST_DATA.avoid_list.map(a => `
+        <div class="ios-row">
+          <div class="row-name up">✕ ${a.name}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;">${a.reason}</div>
+        </div>
+      `).join("");
+
+      drawDonut(cap);
+    }
+
+    function drawDonut(cap) {
+      const c = document.getElementById("donutCanvas");
+      if (!c || c.offsetParent === null) return;
+      const size = 210;
+      const ctx = setupCanvas(c, size, size);
+      const cx = size / 2, cy = size / 2, r = 84, ir = 52;
+      let ang = -Math.PI / 2;
+      WATCHLIST_DATA.sectors.forEach(s => {
+        const step = (s.weight_pct / 100) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, ang, ang + step);
+        ctx.arc(cx, cy, ir, ang + step, ang, true);
+        ctx.closePath();
+        ctx.fillStyle = s.color;
+        ctx.fill();
+        ang += step;
+      });
+      ctx.fillStyle = css("--text");
+      ctx.textAlign = "center";
+      ctx.font = "700 20px -apple-system, sans-serif";
+      ctx.fillText(cap + "万", cx, cy - 2);
+      ctx.fillStyle = css("--muted");
+      ctx.font = "12px -apple-system, sans-serif";
+      ctx.fillText("90%仓+10%现金", cx, cy + 16);
+    }
+
+    function renderRoadmap() {
+      const star = n => n >= 5 ? "★★★★★" : n === 4 ? "★★★★" : n === 3 ? "★★★" : "★★";
+      const cls = n => n >= 5 ? "up" : n === 4 ? "blue" : "";
+      document.getElementById("hmBox").innerHTML = HM.map(h => `
+        <div class="hm-row">
+          <div style="font-weight:600;">${h.n}</div>
+          ${h.v.map(x => `<div class="hm-cell ${cls(x)}">${star(x)}</div>`).join("")}
+        </div>
+      `).join("");
+
+      document.getElementById("monthCards").innerHTML = WATCHLIST_DATA.monthly_roadmap.map(m => `
+        <div class="card" style="margin-bottom:0;">
+          <div class="row-top">
+            <div class="card-title blue">${m.month}</div>
+            <span class="sig-tag" style="margin-top:0;">仓位 ${m.target_position}</span>
+          </div>
+          <div style="font-weight:600;font-size:13px;margin:4px 0;">${m.theme}</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">主攻：${m.top_sectors.join(" / ")}</div>
+          <div style="font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">
+            ${m.key_dates.map(d => `<div>• ${d}</div>`).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderStocks() {
+      const cap = Math.max(1, parseFloat(document.getElementById("capInput").value) || 50);
+      const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+      const arr = WATCHLIST_DATA.stocks.filter(s => {
+        const okF = curFilter === "all" ? true : curFilter === "core" ? s.weight_pct > 0 : s.sector === curFilter;
+        const okQ = !q || s.name.toLowerCase().includes(q) || s.code.includes(q) || s.tier.toLowerCase().includes(q);
+        return okF && okQ;
+      });
+
+      document.getElementById("stockList").innerHTML = arr.map(s => {
+        const up = s.chg_pct >= 0;
+        const amt = s.weight_pct > 0 ? s.weight_pct + "% (" + (cap * s.weight_pct / 100).toFixed(1) + "万)" : "机动/观察";
+        const minP = s.stop_loss * 0.96, maxP = s.res_high * 1.06;
+        const pos = v => Math.max(2, Math.min(98, ((v - minP) / (maxP - minP)) * 100));
+        const pCur = pos(s.close), pSupL = pos(s.sup_low), pSupH = pos(s.sup_high), pStop = pos(s.stop_loss), pRes = pos(s.res_low);
+        return `<div class="ios-row">
+          <div class="row-top">
+            <div>
+              <span class="row-name">${s.name}</span>
+              <span class="row-code">${s.code}</span>
+              <span class="sig-tag" style="margin:0 0 0 4px;padding:1px 7px;font-size:11px;">${s.tier}</span>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">${s.note}</div>
+            </div>
+            <div class="row-price">
+              <div class="p">${s.close.toFixed(2)}</div>
+              <div class="c ${up ? "up" : "dn"}">${up ? "+" : ""}${s.chg_pct.toFixed(2)}%</div>
+            </div>
+          </div>
+
+          <div class="gauge-track">
+            <div class="gauge-zone" style="left:${pSupL}%;width:${Math.max(4, pSupH - pSupL)}%;"></div>
+            <div class="gauge-dot" style="left:${pStop}%;background:var(--red);"></div>
+            <div class="gauge-dot" style="left:${pRes}%;background:var(--orange);"></div>
+            <div class="gauge-dot" style="left:${pCur}%;background:var(--blue);width:14px;height:14px;z-index:2;"></div>
+          </div>
+          <div class="gauge-labels">
+            <span>止损 ${s.stop_loss}</span>
+            <span class="dn">低吸 ${s.sup_low}–${s.sup_high}</span>
+            <span class="orange">压力 ${s.res_low}–${s.res_high}</span>
+          </div>
+
+          <div class="row-metrics">
+            <div class="m-box"><div class="m-k">建议仓位</div><div class="m-v">${amt}</div></div>
+            <div class="m-box"><div class="m-k">Q1目标价</div><div class="m-v up">${s.target}元</div></div>
+            <div class="m-box"><div class="m-k">收盘信号</div><div class="m-v" style="font-family:inherit;">${getSignal(s)}</div></div>
+          </div>
+          <div class="t-tip"><strong>做T口诀：</strong>${s.t_rule}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function drawT() {
+      const c = document.getElementById("tCanvas");
+      if (!c || c.offsetParent === null) return;
+      const w = Math.max(260, c.parentElement.clientWidth - 16);
+      const h = 210;
+      const ctx = setupCanvas(c, w, h);
+      const m = TMODES[curTMode];
+      const pad = { l: 42, r: 16, t: 24, b: 26 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const all = [...m.p, ...m.a, 0];
+      const maxV = Math.max(...all) + 1.2, minV = Math.min(...all) - 1.2;
+      const xOf = i => pad.l + (i / (m.p.length - 1)) * pw;
+      const yOf = v => pad.t + ((maxV - v) / (maxV - minV)) * ph;
+
+      ctx.strokeStyle = css("--border");
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(pad.l, yOf(0)); ctx.lineTo(w - pad.r, yOf(0)); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = css("--muted");
+      ctx.font = "11px ui-monospace, monospace";
+      ctx.textAlign = "right";
+      [maxV - 1, 0, minV + 1].forEach(v => ctx.fillText((v >= 0 ? "+" : "") + v.toFixed(1) + "%", pad.l - 6, yOf(v) + 4));
+
+      ctx.textAlign = "center";
+      ["09:30", "10:30", "11:30", "14:00", "15:00"].forEach((t, i) => ctx.fillText(t, pad.l + (i / 4) * pw, h - 6));
+
+      ctx.strokeStyle = css("--orange"); ctx.lineWidth = 2;
+      ctx.beginPath(); m.a.forEach((v, i) => i ? ctx.lineTo(xOf(i), yOf(v)) : ctx.moveTo(xOf(i), yOf(v))); ctx.stroke();
+
+      ctx.strokeStyle = css("--blue"); ctx.lineWidth = 2.5;
+      ctx.beginPath(); m.p.forEach((v, i) => i ? ctx.lineTo(xOf(i), yOf(v)) : ctx.moveTo(xOf(i), yOf(v))); ctx.stroke();
+
+      if (m.b >= 0) {
+        const bx = xOf(m.b), by = yOf(m.p[m.b]);
+        ctx.fillStyle = css("--green"); ctx.beginPath(); ctx.arc(bx, by, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.font = "700 12px -apple-system, sans-serif"; ctx.fillText("B低吸", bx, by + 17);
+      }
+      if (m.s >= 0) {
+        const sx = xOf(m.s), sy = yOf(m.p[m.s]);
+        ctx.fillStyle = css("--red"); ctx.beginPath(); ctx.arc(sx, sy, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.font = "700 12px -apple-system, sans-serif"; ctx.fillText("S高抛", sx, sy - 9);
+      }
+
+      ctx.textAlign = "left"; ctx.font = "12px -apple-system, sans-serif";
+      ctx.fillStyle = css("--blue"); ctx.fillText("— 分时现价", pad.l + 2, 15);
+      ctx.fillStyle = css("--orange"); ctx.fillText("— 均价黄线", pad.l + 80, 15);
+
+      document.getElementById("tDesc").innerHTML = "<strong>" + m.title + "</strong><br>" + m.desc;
+    }
+
+    function calcT() {
+      const hold = Math.max(100, parseFloat(document.getElementById("cHold").value) || 3000);
+      const orig = parseFloat(document.getElementById("cCost").value) || 36.28;
+      const qty = Math.max(100, parseFloat(document.getElementById("cQty").value) || 1000);
+      const feeR = (parseFloat(document.getElementById("cFee").value) || 1.5) / 10000;
+      const b = parseFloat(document.getElementById("cBuy").value) || 34.8;
+      const s = parseFloat(document.getElementById("cSell").value) || 36.6;
+      const fee = Math.max(5, b * qty * feeR) + Math.max(5, s * qty * feeR) + s * qty * 0.0005;
+      const net = (s - b) * qty - fee;
+      const newC = (hold * orig - net) / hold;
+      document.getElementById("cResult").innerHTML = `
+        <div class="m-box"><div class="m-k">扣税净赚</div><div class="m-v ${net >= 0 ? "up" : "dn"}">${net >= 0 ? "+" : ""}${net.toFixed(0)}元</div></div>
+        <div class="m-box"><div class="m-k">税费成本</div><div class="m-v">${fee.toFixed(1)}元</div></div>
+        <div class="m-box"><div class="m-k">新持仓成本</div><div class="m-v blue">${newC.toFixed(2)}元</div></div>
+      `;
+    }
+
+    function renderDaily() {
+      document.getElementById("logList").innerHTML = (WATCHLIST_DATA.daily_logs || []).map(l => `
+        <div class="ios-row">
+          <div class="row-top">
+            <span class="row-name blue">${l.date}</span>
+            <span class="sig-tag" style="margin:0;">${l.hot_sector}</span>
+          </div>
+          <div style="font-size:13px;margin-top:6px;">${l.summary}</div>
+          <div class="t-tip"><strong>操作指令：</strong>${l.action_tip}</div>
+        </div>
+      `).join("");
+
+      const saved = JSON.parse(localStorage.getItem("q1_mob_chk") || "{}");
+      document.getElementById("chkList").innerHTML = CHECKS.map((t, i) => `
+        <label class="ios-row" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;">
+          <input type="checkbox" data-i="${i}" ${saved[i] ? "checked" : ""} style="margin-top:3px;accent-color:var(--blue);" />
+          <span style="font-size:13px;${saved[i] ? "text-decoration:line-through;color:var(--muted);" : ""}">${t}</span>
+        </label>
+      `).join("");
+      document.querySelectorAll("#chkList input").forEach(el => {
+        el.addEventListener("change", () => {
+          const st = JSON.parse(localStorage.getItem("q1_mob_chk") || "{}");
+          st[el.dataset.i] = el.checked;
+          localStorage.setItem("q1_mob_chk", JSON.stringify(st));
+          renderDaily();
+        });
+      });
+    }
+
+    function switchPane(p) {
+      curPane = p;
+      document.querySelectorAll(".view-pane").forEach(el => el.classList.add("hidden"));
+      document.getElementById("pane-" + p).classList.remove("hidden");
+      document.querySelectorAll("#topSeg .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.pane === p));
+      document.querySelectorAll("#botNav .bn-btn").forEach(b => b.classList.toggle("active", b.dataset.pane === p));
+      requestAnimationFrame(() => requestAnimationFrame(redrawAll));
+    }
+
+    function redrawAll() {
+      if (curPane === "alloc") drawDonut(Math.max(1, parseFloat(document.getElementById("capInput").value) || 50));
+      if (curPane === "ttrade") drawT();
+    }
+
+    document.querySelectorAll("#topSeg .seg-btn, #botNav .bn-btn").forEach(b => {
+      b.addEventListener("click", () => switchPane(b.dataset.pane));
+    });
+    document.querySelectorAll(".cap-preset").forEach(b => {
+      b.addEventListener("click", () => {
+        document.getElementById("capInput").value = b.dataset.v;
+        renderAlloc(); renderStocks();
+      });
+    });
+    document.getElementById("capInput").addEventListener("input", () => { renderAlloc(); renderStocks(); });
+    document.querySelectorAll("#filterPills .pill").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#filterPills .pill").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        curFilter = b.dataset.f;
+        renderStocks();
+      });
+    });
+    document.getElementById("searchBox").addEventListener("input", renderStocks);
+    document.querySelectorAll("#tPills .pill").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#tPills .pill").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        curTMode = b.dataset.m;
+        drawT();
+      });
+    });
+    ["cHold","cCost","cQty","cFee","cBuy","cSell"].forEach(id => document.getElementById(id).addEventListener("input", calcT));
+
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      themeBtn.textContent = dark ? "浅色" : "深色";
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#000000" : "#f5f5f7");
+      requestAnimationFrame(() => requestAnimationFrame(redrawAll));
+    });
+    window.addEventListener("resize", redrawAll);
+
+    renderAlloc();
+    renderRoadmap();
+    renderStocks();
+    calcT();
+    renderDaily();
+  </script>
+</body>
+</html>
