@@ -343,29 +343,34 @@
     <!-- PANE 4: T+0 TRADING -->
     <section id="pane-ttrade" class="view-pane hidden">
       <div class="card">
-        <div class="card-title">盘中做T（T+0）四大经典分时模型</div>
-        <p class="card-sub">只动用1/3底仓，主板振幅≥2.5%、20cm≥4%才出手</p>
+        <div class="card-title">推荐个股 · 波段 + 盘中做T真实价位实战教学</div>
+        <p class="card-sub">点击6只核心推荐股切换真实元级分时图，下方计算器自动联动演示降本效果</p>
         <div class="pill-row" id="tPills" style="margin-bottom:10px;">
-          <button class="pill active" data-m="pos">① 急杀正T</button>
-          <button class="pill" data-m="rev">② 冲高反T</button>
-          <button class="pill" data-m="grid">③ 蓝筹网格T</button>
-          <button class="pill" data-m="trap">④ 主升禁忌</button>
+          <button class="pill active" data-m="sanhua">三花智控·正T</button>
+          <button class="pill" data-m="hengli">恒立液压·反T</button>
+          <button class="pill" data-m="naura">北方华创·黄金坑</button>
+          <button class="pill" data-m="fii">工业富联·托底T</button>
+          <button class="pill" data-m="hik">海康威视·网格T</button>
+          <button class="pill" data-m="leader">绿的谐波·防卖飞</button>
         </div>
         <div class="chart-box" style="background:var(--card-sub);border-radius:14px;padding:8px;">
           <canvas id="tCanvas"></canvas>
         </div>
-        <div id="tDesc" class="t-tip" style="margin-top:10px;background:var(--card-sub);"></div>
+        <div id="tDesc" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">做T净收益与成本摊薄计算器</div>
-        <p class="card-sub">自动扣除0.05%印花税 + 双边佣金（最低5元）</p>
+        <div class="row-top" style="margin-bottom:4px;">
+          <div class="card-title" style="margin:0;">做T净收益与成本摊薄计算器</div>
+          <span id="calcTag" class="sig-tag blue" style="margin:0;">三花智控 002050</span>
+        </div>
+        <p class="card-sub">自动扣除0.05%印花税 + 双边佣金（最低5元），支持自由改数试算</p>
         <div class="calc-grid">
           <div class="calc-field"><label>原持仓股数</label><input id="cHold" type="number" value="3000" step="100" /></div>
           <div class="calc-field"><label>原成本价(元)</label><input id="cCost" type="number" value="36.28" step="0.1" /></div>
           <div class="calc-field"><label>做T股数(建议1/3)</label><input id="cQty" type="number" value="1000" step="100" /></div>
           <div class="calc-field"><label>佣金率(万分之)</label><input id="cFee" type="number" value="1.5" step="0.5" /></div>
-          <div class="calc-field"><label>低吸买入价(元)</label><input id="cBuy" type="number" value="34.80" step="0.1" /></div>
+          <div class="calc-field"><label>低吸买入价(元)</label><input id="cBuy" type="number" value="34.50" step="0.1" /></div>
           <div class="calc-field"><label>高抛卖出价(元)</label><input id="cSell" type="number" value="36.60" step="0.1" /></div>
         </div>
         <div class="row-metrics" id="cResult" style="margin-top:12px;"></div>
@@ -375,8 +380,11 @@
     <!-- PANE 5: DAILY TRACKING -->
     <section id="pane-daily" class="view-pane hidden">
       <div class="card">
-        <div class="card-title">每日下午 15:05 收盘跟踪日志</div>
-        <p class="card-sub">每个交易日收盘后更新全板块与21只个股最新价及交易信号</p>
+        <div class="row-top" style="margin-bottom:4px;">
+          <div class="card-title" style="margin:0;">每日下午 15:10 全自动收盘跟踪</div>
+          <span class="sig-tag dn" style="margin:0;">Actions 自动跑</span>
+        </div>
+        <p class="card-sub">周一至周五北京时间 15:10 自动拉取21股最新收盘价、板块强弱与交易信号并刷新本页</p>
         <div class="ios-list" id="logList"></div>
       </div>
       <div class="card">
@@ -411,33 +419,77 @@ const WATCHLIST_DATA = {"meta":{"title":"2026年12月—2027年Q1 跨季板块�
     ];
 
     const TMODES = {
-      pos: {
-        title: "① 早盘急杀正T（先买后卖）",
-        desc: "<strong>买点：</strong>09:35–10:15 白线急杀偏离黄线 -2.5%~-4% 落入日线支撑位且止跌底背离时，用机动现金买1/3；<strong>卖点：</strong>午后反抽触及黄线或红盘滞涨时卖出原有1/3底仓。",
-        p: [0, -0.8, -1.9, -3.2, -3.5, -2.6, -1.8, -1.1, -0.5, 0.4, 1.3, 1.6, 1.1, 0.8],
-        a: [0, -0.4, -1.0, -1.6, -2.0, -2.1, -2.0, -1.8, -1.5, -1.1, -0.6, -0.2, 0.0, 0.1],
-        b: 4, s: 11
+      sanhua: {
+        stock: "三花智控 002050",
+        title: "三花智控（002050）· 急杀正T实战（先买后卖 · 你已持仓）",
+        base: 36.28, sup: 34.50, res: 40.50,
+        wave: "大波段节奏：11/30收36.28元刚放量脱底，12月目标40–42元、Q1目标45–52元；2/3底仓死拿不动。",
+        tact: "日内做T：借12/1–12/2出口管制分歧，早盘白线急杀跌至 34.50元（踩入支撑区34.2–34.8且止跌底背离）用10%机动现金买1/3；午后反抽站稳均价黄线冲36.60元滞涨时卖原有1/3，单次价差+6.1%。",
+        guard: "风控红线：有效跌破 32.50元 停止正T直接减仓止损；突破40–42元强压区可切换为冲高反T。",
+        p: [35.95, 35.40, 34.90, 34.62, 34.50, 34.95, 35.40, 35.75, 36.05, 36.35, 36.60, 36.45, 36.20, 36.32],
+        a: [35.95, 35.68, 35.42, 35.20, 35.06, 35.04, 35.10, 35.22, 35.36, 35.52, 35.68, 35.78, 35.84, 35.90],
+        b: 4, s: 10,
+        calc: { hold: 3000, cost: 36.28, qty: 1000, buy: 34.50, sell: 36.60 }
       },
-      rev: {
-        title: "② 脉冲冲高反T（先卖后买）",
-        desc: "<strong>卖点：</strong>高开或脉冲偏离黄线 +3.5%~+6%、触及第一压力位(如三花40–42、恒立108–112)且量能乏力时先卖1/3底仓；<strong>买点：</strong>午后回落跌破黄线缩量企稳接回。",
-        p: [0.8, 2.2, 4.1, 5.2, 4.8, 3.6, 2.5, 1.8, 1.2, 0.6, 0.2, 0.5, 1.1, 1.4],
-        a: [0.8, 1.5, 2.3, 3.0, 3.3, 3.4, 3.2, 2.9, 2.6, 2.2, 1.9, 1.7, 1.6, 1.6],
-        b: 10, s: 3
+      hengli: {
+        stock: "恒立液压 601100",
+        title: "恒立液压（601100）· 涨停后冲高反T实战（先卖后买）",
+        base: 100.09, sup: 95.50, res: 108.50,
+        wave: "大波段节奏：11/30刚封百元涨停，严禁追高！12/9回踩95元一带建仓，Q1看118–130元挑战前高。",
+        tact: "日内做T：12/1–12/4股东大会前若早盘高开冲至 108.50元（第一压力区108–112且量能乏力）果断先卖1/3底仓；午后获利盘兑现跌破黄线缩量企稳在 101.50元 接回等量股数。",
+        guard: "风控红线：若强势放量秒封涨停则放弃接回，剩余2/3底仓继续吃肉；有效跌破 89.50元 止损。",
+        p: [102.8, 105.2, 107.6, 108.5, 107.2, 105.0, 103.6, 102.5, 101.9, 101.5, 102.2, 103.0, 102.6, 103.1],
+        a: [102.8, 104.0, 105.2, 106.0, 106.2, 105.9, 105.5, 105.0, 104.5, 104.1, 103.8, 103.7, 103.6, 103.5],
+        b: 9, s: 3,
+        calc: { hold: 1500, cost: 100.09, qty: 500, buy: 101.50, sell: 108.50 }
       },
-      grid: {
-        title: "③ 蓝筹箱体网格T（海康/美的/紫金/中船）",
-        desc: "<strong>规则：</strong>设定固定±3%网格（如海康32.8买/36.8卖，紫金23.8买/27.8卖），每跌3%加1笔、每涨3%减1笔，不猜顶底，每月稳增2%–4%收益。",
-        p: [0, 0.9, 1.8, 2.9, 2.1, 0.8, -0.5, -1.8, -2.7, -1.5, -0.2, 1.4, 2.6, 1.9],
-        a: [0, 0.4, 0.8, 1.3, 1.5, 1.4, 1.1, 0.6, 0.1, -0.1, -0.1, 0.1, 0.4, 0.6],
-        b: 8, s: 3
+      naura: {
+        stock: "北方华创 002371",
+        title: "北方华创（002371）· 12/9黄金坑波段 + 高价股正T",
+        base: 580.12, sup: 550.00, res: 625.00,
+        wave: "大波段节奏：11/30特大单狂买7.4亿涨停，国产半导体总龙头；Q1目标680–730元，适合大波段拿稳。",
+        tact: "日内做T：高价股1手约5.5万，严禁频繁小差价折腾！等12/9美联储议息日急杀至 550.00元（5/10日线低吸区545–558）买100股，反抽 586.00元 抛原有100股，单手即可净赚约+3500元。",
+        guard: "风控红线：仅在振幅≥4%时出手，有效跌破 518.00元 严格减仓。",
+        p: [572.0, 563.5, 556.0, 550.0, 554.5, 561.0, 566.5, 571.0, 576.0, 581.5, 586.0, 583.0, 580.5, 582.0],
+        a: [572.0, 567.8, 563.8, 560.4, 559.2, 559.5, 560.6, 562.2, 564.1, 566.4, 568.8, 570.5, 571.8, 572.9],
+        b: 3, s: 10,
+        calc: { hold: 300, cost: 580.12, qty: 100, buy: 550.00, sell: 586.00 }
       },
-      trap: {
-        title: "④ 禁忌：单边缩量主升严禁反T卖飞",
-        desc: "<strong>识别：</strong>白线全程沿黄线上方45°推升、回踩黄线不破即放量拉起——这是机构抢筹主升形态！<strong>纪律：</strong>老实锁仓，绝不凭感觉先卖等回调。",
-        p: [0.5, 1.2, 1.8, 2.6, 2.4, 3.5, 4.4, 4.2, 5.6, 6.8, 7.5, 8.8, 9.6, 10.0],
-        a: [0.5, 0.8, 1.1, 1.5, 1.7, 2.0, 2.4, 2.7, 3.1, 3.6, 4.1, 4.7, 5.3, 5.9],
-        b: -1, s: -1
+      fii: {
+        stock: "工业富联 601138",
+        title: "工业富联（601138）· 员工持股40.2元托底正T实战",
+        base: 45.79, sup: 43.00, res: 50.00,
+        wave: "大波段节奏：11/30公告员工持股以40.20元完成4973万股购入，底部铁锚极硬；Q1看56–62元。",
+        tact: "日内做T：大盘震荡洗盘回踩至 43.00元（支撑区42.0–43.5）果断正T低吸1/3；午后算力回流反抽至 46.20元（红盘偏离黄线）高抛1/3，反复摊薄成本。",
+        guard: "风控红线：40.00元为员工持股心理铁底，跌破则说明基本面或外围算力逻辑突变，必须止损。",
+        p: [45.10, 44.30, 43.55, 43.00, 43.40, 44.05, 44.60, 45.10, 45.55, 46.00, 46.20, 45.95, 45.70, 45.88],
+        a: [45.10, 44.70, 44.32, 43.98, 43.86, 43.89, 44.00, 44.16, 44.34, 44.55, 44.74, 44.88, 44.97, 45.05],
+        b: 3, s: 10,
+        calc: { hold: 3000, cost: 45.79, qty: 1000, buy: 43.00, sell: 46.20 }
+      },
+      hik: {
+        stock: "海康威视 002415",
+        title: "海康威视（002415）· 蓝筹箱体±3%机械网格T（同理适用中船/美的/紫金）",
+        base: 34.25, sup: 33.00, res: 36.80,
+        wave: "大波段节奏：高股息+平价大宗+AI视觉压舱石，单日波动小但周线常走32.8–37.2元规律箱体，Q1稳看40–44元。",
+        tact: "波段网格T：不猜顶底！挂好条件单：每涨至 35.60元（+3.9%）先减1笔，回踩至 33.00元（支撑区32.8–33.4）再接回1笔，每月可额外稳定增厚2%–4%收益。",
+        guard: "风控红线：箱体下沿止损线 31.20元，跌破停止网格加仓。",
+        p: [34.25, 34.80, 35.30, 35.60, 35.10, 34.45, 33.80, 33.25, 33.00, 33.55, 34.20, 34.95, 35.50, 35.20],
+        a: [34.25, 34.52, 34.78, 34.98, 35.01, 34.90, 34.70, 34.48, 34.28, 34.18, 34.18, 34.28, 34.42, 34.51],
+        b: 8, s: 3,
+        calc: { hold: 3000, cost: 34.25, qty: 1000, buy: 33.00, sell: 35.60 }
+      },
+      leader: {
+        stock: "绿的谐波 688017",
+        title: "绿的谐波（688017）· 20cm高弹性波段 & 主升防卖飞禁忌教学",
+        base: 310.00, sup: 288.00, res: 350.00,
+        wave: "大波段节奏：科创20cm标杆（11/30暴涨+18.32%），只用10%机动仓做波段（288下方低吸、350–400分批止盈），不恋战高估值。",
+        tact: "禁忌教学（看图！）：当分时白线全程沿均价黄线上方45°斜率推升、回踩黄线不破即放量拉起时，属于机构逼空主升——严禁凭感觉提前反T卖飞！只有冲上350压力区放巨量且有效跌破黄线时才高抛1/2。",
+        guard: "风控红线：20cm个股单日振幅大，回撤极快；跌破 255.00元 无条件清仓，12月下旬前兑现防业绩季杀估值。",
+        p: [312.0, 317.5, 323.0, 329.0, 326.5, 333.0, 339.5, 337.0, 345.0, 351.0, 356.0, 362.0, 368.0, 372.0],
+        a: [312.0, 314.8, 317.6, 320.5, 321.8, 323.9, 326.4, 328.0, 330.5, 333.2, 336.0, 339.2, 342.4, 345.5],
+        b: -1, s: -1, trap: true,
+        calc: { hold: 600, cost: 310.00, qty: 200, buy: 288.00, sell: 350.00 }
       }
     };
 
@@ -449,7 +501,7 @@ const WATCHLIST_DATA = {"meta":{"title":"2026年12月—2027年Q1 跨季板块�
       "5. 查看明日事件日历，提前挂好次日条件单"
     ];
 
-    let curPane = "alloc", curFilter = "all", curTMode = "pos";
+    let curPane = "alloc", curFilter = "all", curTMode = "sanhua";
 
     function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
 
@@ -601,29 +653,49 @@ const WATCHLIST_DATA = {"meta":{"title":"2026年12月—2027年Q1 跨季板块�
       }).join("");
     }
 
+    function syncTCalc(modeKey) {
+      const m = TMODES[modeKey];
+      if (!m || !m.calc) return;
+      document.getElementById("calcTag").textContent = m.stock;
+      document.getElementById("cHold").value = m.calc.hold;
+      document.getElementById("cCost").value = m.calc.cost.toFixed(2);
+      document.getElementById("cQty").value = m.calc.qty;
+      document.getElementById("cBuy").value = m.calc.buy.toFixed(2);
+      document.getElementById("cSell").value = m.calc.sell.toFixed(2);
+      calcT();
+    }
+
     function drawT() {
       const c = document.getElementById("tCanvas");
       if (!c || c.offsetParent === null) return;
       const w = Math.max(260, c.parentElement.clientWidth - 16);
-      const h = 210;
+      const h = 225;
       const ctx = setupCanvas(c, w, h);
       const m = TMODES[curTMode];
-      const pad = { l: 42, r: 16, t: 24, b: 26 };
+      const pad = { l: 48, r: 16, t: 26, b: 26 };
       const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
-      const all = [...m.p, ...m.a, 0];
-      const maxV = Math.max(...all) + 1.2, minV = Math.min(...all) - 1.2;
+      const all = [...m.p, ...m.a, m.base, m.sup];
+      const maxR = Math.max(...all), minR = Math.min(...all);
+      const span = Math.max(maxR - minR, m.base * 0.04);
+      const maxV = maxR + span * 0.18, minV = minR - span * 0.18;
       const xOf = i => pad.l + (i / (m.p.length - 1)) * pw;
       const yOf = v => pad.t + ((maxV - v) / (maxV - minV)) * ph;
 
       ctx.strokeStyle = css("--border");
       ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.moveTo(pad.l, yOf(0)); ctx.lineTo(w - pad.r, yOf(0)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pad.l, yOf(m.base)); ctx.lineTo(w - pad.r, yOf(m.base)); ctx.stroke();
+      if (m.sup >= minV && m.sup <= maxV) {
+        ctx.strokeStyle = css("--green");
+        ctx.globalAlpha = 0.55;
+        ctx.beginPath(); ctx.moveTo(pad.l, yOf(m.sup)); ctx.lineTo(w - pad.r, yOf(m.sup)); ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
       ctx.setLineDash([]);
 
       ctx.fillStyle = css("--muted");
       ctx.font = "11px ui-monospace, monospace";
       ctx.textAlign = "right";
-      [maxV - 1, 0, minV + 1].forEach(v => ctx.fillText((v >= 0 ? "+" : "") + v.toFixed(1) + "%", pad.l - 6, yOf(v) + 4));
+      [maxR, m.base, minR].forEach(v => ctx.fillText(v.toFixed(v >= 100 ? 1 : 2), pad.l - 5, yOf(v) + 4));
 
       ctx.textAlign = "center";
       ["09:30", "10:30", "11:30", "14:00", "15:00"].forEach((t, i) => ctx.fillText(t, pad.l + (i / 4) * pw, h - 6));
@@ -637,19 +709,33 @@ const WATCHLIST_DATA = {"meta":{"title":"2026年12月—2027年Q1 跨季板块�
       if (m.b >= 0) {
         const bx = xOf(m.b), by = yOf(m.p[m.b]);
         ctx.fillStyle = css("--green"); ctx.beginPath(); ctx.arc(bx, by, 6, 0, Math.PI * 2); ctx.fill();
-        ctx.font = "700 12px -apple-system, sans-serif"; ctx.fillText("B低吸", bx, by + 17);
+        ctx.font = "700 12px -apple-system, sans-serif";
+        ctx.fillText("B " + m.p[m.b].toFixed(m.base >= 100 ? 1 : 2), bx, Math.min(h - 20, by + 17));
       }
       if (m.s >= 0) {
         const sx = xOf(m.s), sy = yOf(m.p[m.s]);
         ctx.fillStyle = css("--red"); ctx.beginPath(); ctx.arc(sx, sy, 6, 0, Math.PI * 2); ctx.fill();
-        ctx.font = "700 12px -apple-system, sans-serif"; ctx.fillText("S高抛", sx, sy - 9);
+        ctx.font = "700 12px -apple-system, sans-serif";
+        ctx.fillText("S " + m.p[m.s].toFixed(m.base >= 100 ? 1 : 2), sx, Math.max(36, sy - 9));
       }
 
       ctx.textAlign = "left"; ctx.font = "12px -apple-system, sans-serif";
-      ctx.fillStyle = css("--blue"); ctx.fillText("— 分时现价", pad.l + 2, 15);
-      ctx.fillStyle = css("--orange"); ctx.fillText("— 均价黄线", pad.l + 80, 15);
+      ctx.fillStyle = css("--blue"); ctx.fillText("— " + m.stock.split(" ")[0], pad.l + 2, 15);
+      ctx.fillStyle = css("--orange"); ctx.fillText("— 黄线", pad.l + 82, 15);
+      if (m.trap) {
+        ctx.fillStyle = css("--red"); ctx.fillText("⛔ 锁仓勿卖飞", pad.l + 136, 15);
+      } else {
+        ctx.fillStyle = css("--green"); ctx.fillText("-- 支撑" + m.sup, pad.l + 136, 15);
+      }
 
-      document.getElementById("tDesc").innerHTML = "<strong>" + m.title + "</strong><br>" + m.desc;
+      document.getElementById("tDesc").innerHTML = `
+        <div class="t-tip" style="margin:0;background:var(--card-sub);">
+          <strong class="blue" style="font-size:13px;">${m.title}</strong><br>
+          <strong>📈 大波段：</strong>${m.wave}
+        </div>
+        <div class="t-tip" style="margin:0;background:var(--card-sub);"><strong>⚡ 盘中做T：</strong>${m.tact}</div>
+        <div class="t-tip" style="margin:0;background:var(--card-sub);"><strong class="up">🛡️ 风控红线：</strong>${m.guard}</div>
+      `;
     }
 
     function calcT() {
@@ -657,7 +743,7 @@ const WATCHLIST_DATA = {"meta":{"title":"2026年12月—2027年Q1 跨季板块�
       const orig = parseFloat(document.getElementById("cCost").value) || 36.28;
       const qty = Math.max(100, parseFloat(document.getElementById("cQty").value) || 1000);
       const feeR = (parseFloat(document.getElementById("cFee").value) || 1.5) / 10000;
-      const b = parseFloat(document.getElementById("cBuy").value) || 34.8;
+      const b = parseFloat(document.getElementById("cBuy").value) || 34.5;
       const s = parseFloat(document.getElementById("cSell").value) || 36.6;
       const fee = Math.max(5, b * qty * feeR) + Math.max(5, s * qty * feeR) + s * qty * 0.0005;
       const net = (s - b) * qty - fee;
@@ -736,6 +822,7 @@ const WATCHLIST_DATA = {"meta":{"title":"2026年12月—2027年Q1 跨季板块�
         document.querySelectorAll("#tPills .pill").forEach(x => x.classList.remove("active"));
         b.classList.add("active");
         curTMode = b.dataset.m;
+        syncTCalc(curTMode);
         drawT();
       });
     });
