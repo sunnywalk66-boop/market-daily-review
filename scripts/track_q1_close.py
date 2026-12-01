@@ -38,6 +38,7 @@ def fetch_tencent_quotes(stocks):
         amount_wan = float(p[37] or 0)  # 万元
         raw_dt = p[30] or ""  # YYYYMMDDHHMMSS
         date_str = f"{raw_dt[:4]}-{raw_dt[4:6]}-{raw_dt[6:8]}" if len(raw_dt) >= 8 else ""
+        time_str = f"{raw_dt[8:10]}:{raw_dt[10:12]}" if len(raw_dt) >= 12 else ""
         if price > 0:
             if chg_pct == 0 and prev_close > 0:
                 chg_pct = round((price - prev_close) / prev_close * 100, 2)
@@ -46,6 +47,7 @@ def fetch_tencent_quotes(stocks):
                 "chg_pct": round(chg_pct, 2),
                 "amount_yi": round(amount_wan / 10000.0, 2),
                 "date": date_str,
+                "time": time_str,
             }
     return quotes
 
@@ -76,6 +78,7 @@ def fetch_sina_quotes(stocks):
         price = float(parts[3] or 0)
         amount = float(parts[9] or 0) / 1e8
         date_str = parts[30]
+        time_str = (parts[31] or "")[:5]
         if price > 0 and prev_close > 0:
             chg_pct = round((price - prev_close) / prev_close * 100, 2)
             quotes[key] = {
@@ -83,6 +86,7 @@ def fetch_sina_quotes(stocks):
                 "chg_pct": chg_pct,
                 "amount_yi": round(amount, 2),
                 "date": date_str,
+                "time": time_str,
             }
     return quotes
 
@@ -98,7 +102,9 @@ def fetch_eastmoney_quotes(stocks):
         payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
 
     quotes = {}
-    today_str = datetime.now(BJT).strftime("%Y-%m-%d")
+    now_bjt = datetime.now(BJT)
+    today_str = now_bjt.strftime("%Y-%m-%d")
+    time_str = now_bjt.strftime("%H:%M")
     for item in (payload.get("data") or {}).get("diff") or []:
         code = str(item.get("f12", ""))
         mkt = "sh" if item.get("f13") == 1 else "sz"
@@ -111,6 +117,7 @@ def fetch_eastmoney_quotes(stocks):
                 "chg_pct": round(float(chg or 0), 2),
                 "amount_yi": round(float(amt or 0) / 1e8, 2),
                 "date": today_str,
+                "time": time_str,
             }
     return quotes
 
@@ -167,6 +174,7 @@ def main():
 
     updated = 0
     dates = []
+    times = []
     alerts = []
     for s in data["stocks"]:
         key = f"{s['market']}{s['code']}"
@@ -179,12 +187,16 @@ def main():
         s["signal"] = calc_signal(s)
         if q.get("date"):
             dates.append(q["date"])
+        if q.get("time"):
+            times.append(q["time"])
         updated += 1
         if any(k in s["signal"] for k in ("低吸", "止损", "高抛", "加速")):
             alerts.append(f"{s['name']}({s['close']:.2f}/{s['chg_pct']:+.2f}%) {s['signal']}")
 
     latest_date = max(dates) if dates else datetime.now(BJT).strftime("%Y-%m-%d")
-    now_label = f"{latest_date} 15:00"
+    latest_time = max(times) if times else datetime.now(BJT).strftime("%H:%M")
+    phase = "收盘" if latest_time >= "15:00" else ("午盘" if "11:29" <= latest_time <= "13:00" else "盘中")
+    now_label = f"{latest_date} {latest_time} ({phase})"
     data["meta"]["as_of"] = now_label
 
     sector_stats = []

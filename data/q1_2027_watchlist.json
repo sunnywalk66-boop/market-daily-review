@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "2026年12月—2027年Q1 跨季板块轮动、仓位配置与做T实战手册",
-    "as_of": "2026-11-30 15:00",
+    "as_of": "2026-12-01 11:38 (午盘)",
     "next_track_time": "每个交易日 15:05–16:00 收盘后更新",
     "total_allocation_pct": 100,
     "cash_reserve_pct": 10
@@ -146,8 +146,8 @@
       "sector": "robotics",
       "tier": "核心白马·已持仓",
       "weight_pct": 10,
-      "close": 36.28,
-      "chg_pct": 8.36,
+      "close": 34.94,
+      "chg_pct": -3.69,
       "sup_low": 34.2,
       "sup_high": 34.8,
       "stop_loss": 32.5,
@@ -156,7 +156,7 @@
       "target": "45–52",
       "t_rule": "回踩34.5正T低吸，冲41附近反T高抛1/3",
       "note": "位置最具性价比，原持仓第一核心，底仓拿稳",
-      "amount_yi": 47.3,
+      "amount_yi": 19.19,
       "signal": "✅ 趋势持有·按均线观察"
     },
     {
@@ -166,8 +166,8 @@
       "sector": "robotics",
       "tier": "核心白马",
       "weight_pct": 8,
-      "close": 98.55,
-      "chg_pct": 8.3,
+      "close": 96.47,
+      "chg_pct": -2.11,
       "sup_low": 94.0,
       "sup_high": 96.5,
       "stop_loss": 89.5,
@@ -176,8 +176,8 @@
       "target": "118–130",
       "t_rule": "11/30刚涨停严禁追高！回踩95一带建仓/正T",
       "note": "Q3扣非+39.1%业绩最硬，丝杠+液压机构总龙头",
-      "amount_yi": 12.41,
-      "signal": "✅ 趋势持有·按均线观察"
+      "amount_yi": 6.85,
+      "signal": "⭐ 落入低吸支撑区·可正T/低吸"
     },
     {
       "code": "300124",
@@ -186,8 +186,8 @@
       "sector": "robotics",
       "tier": "核心白马",
       "weight_pct": 4,
-      "close": 56.4,
-      "chg_pct": 2.17,
+      "close": 55.46,
+      "chg_pct": -1.67,
       "sup_low": 55.5,
       "sup_high": 56.8,
       "stop_loss": 52.5,
@@ -196,7 +196,7 @@
       "target": "70–78",
       "t_rule": "回踩56元附近正T，冲64附近反T",
       "note": "工控+国产人形核心，海外占比仅7%抗出口管制",
-      "amount_yi": 28.27,
+      "amount_yi": 9.44,
       "signal": "⭐ 落入低吸支撑区·可正T/低吸"
     },
     {
@@ -206,8 +206,8 @@
       "sector": "robotics",
       "tier": "核心白马",
       "weight_pct": 2,
-      "close": 42.14,
-      "chg_pct": 10.0,
+      "close": 41.42,
+      "chg_pct": -1.71,
       "sup_low": 38.8,
       "sup_high": 39.8,
       "stop_loss": 36.8,
@@ -216,8 +216,8 @@
       "target": "49.5–55",
       "t_rule": "回踩39.5金叉区低吸，前高49.5附近分批止盈",
       "note": "RV减速器/齿轮隐形冠军，筹码轻趋势顺",
-      "amount_yi": 21.03,
-      "signal": "⚡ 单日加速·切忌追高"
+      "amount_yi": 10.09,
+      "signal": "✅ 趋势持有·按均线观察"
     },
     {
       "code": "300083",
@@ -226,8 +226,8 @@
       "sector": "robotics",
       "tier": "工业母机",
       "weight_pct": 4,
-      "close": 10.62,
-      "chg_pct": 7.38,
+      "close": 10.25,
+      "chg_pct": -3.48,
       "sup_low": 9.3,
       "sup_high": 9.6,
       "stop_loss": 8.7,
@@ -236,7 +236,7 @@
       "target": "13.0–15.1",
       "t_rule": "回踩9.45正T，11.7前高压力区反T",
       "note": "母机业绩最硬(前三季净利+65%)+回购，20cm弹性",
-      "amount_yi": 9.39,
+      "amount_yi": 3.68,
       "signal": "✅ 趋势持有·按均线观察"
     },
     {
@@ -246,8 +246,8 @@
       "sector": "robotics",
       "tier": "工业母机",
       "weight_pct": 2,
-      "close": 10.16,
-      "chg_pct": 9.96,
+      "close": 9.79,
+      "chg_pct": -3.64,
       "sup_low": 9.1,
       "sup_high": 9.35,
       "stop_loss": 8.5,
@@ -256,8 +256,8 @@
       "target": "11.8–13.7",
       "t_rule": "回踩半年线9.2低吸，冲11元附近高抛",
       "note": "11/30放量破半年线，丝杠/减速器磨床国产替代",
-      "amount_yi": 6.97,
-      "signal": "⚡ 单日加速·切忌追高"
+      "amount_yi": 3.53,
+      "signal": "✅ 趋势持有·按均线观察"
     },
     {
       "code": "688017",
@@ -266,8 +266,8 @@
       "sector": "robotics",
       "tier": "高弹性·机动",
       "weight_pct": 0,
-      "close": 310.0,
-      "chg_pct": 18.32,
+      "close": 293.88,
+      "chg_pct": -5.2,
       "sup_low": 280.0,
       "sup_high": 292.0,
       "stop_loss": 255.0,
@@ -276,8 +276,8 @@
       "target": "400–450",
       "t_rule": "昨日+18.3%严禁追高，仅用机动仓在290下方波段",
       "note": "科创20cm标杆，估值高只做波段快进快出",
-      "amount_yi": 46.14,
-      "signal": "⚡ 单日加速·切忌追高"
+      "amount_yi": 21.84,
+      "signal": "✅ 趋势持有·按均线观察"
     },
     {
       "code": "300953",
@@ -286,8 +286,8 @@
       "sector": "robotics",
       "tier": "高弹性·机动",
       "weight_pct": 0,
-      "close": 107.61,
-      "chg_pct": 12.74,
+      "close": 102.76,
+      "chg_pct": -4.51,
       "sup_low": 98.0,
       "sup_high": 101.0,
       "stop_loss": 92.0,
@@ -296,8 +296,8 @@
       "target": "135–155",
       "t_rule": "百元关口回踩低吸，122附近波段高抛",
       "note": "行星滚柱丝杠+回购+可转债落地，20cm弹性",
-      "amount_yi": 15.51,
-      "signal": "⚡ 单日加速·切忌追高"
+      "amount_yi": 8.31,
+      "signal": "✅ 趋势持有·按均线观察"
     },
     {
       "code": "603667",
@@ -306,8 +306,8 @@
       "sector": "robotics",
       "tier": "情绪锚·观察",
       "weight_pct": 0,
-      "close": 53.7,
-      "chg_pct": 10.0,
+      "close": 53.4,
+      "chg_pct": -0.56,
       "sup_low": 48.5,
       "sup_high": 50.0,
       "stop_loss": 45.5,
@@ -316,8 +316,8 @@
       "target": "62–68",
       "t_rule": "2连板不追3板！作情绪风向标，断板回踩49轻仓博反包",
       "note": "丝杠情绪龙头，12月下旬前必须兑现防业绩期回撤",
-      "amount_yi": 15.74,
-      "signal": "⚡ 单日加速·切忌追高"
+      "amount_yi": 16.58,
+      "signal": "✅ 趋势持有·按均线观察"
     },
     {
       "code": "002520",
@@ -326,8 +326,8 @@
       "sector": "robotics",
       "tier": "母机弹性·观察",
       "weight_pct": 0,
-      "close": 7.3,
-      "chg_pct": 8.15,
+      "close": 7.0,
+      "chg_pct": -4.11,
       "sup_low": 6.7,
       "sup_high": 6.9,
       "stop_loss": 6.2,
@@ -336,7 +336,7 @@
       "target": "8.5–9.8",
       "t_rule": "回踩6.8低吸，前高8.22强压区落袋",
       "note": "螺纹磨床核心+三季报扭亏，负债率79%仅轻仓博弈",
-      "amount_yi": 7.77,
+      "amount_yi": 3.73,
       "signal": "✅ 趋势持有·按均线观察"
     },
     {
@@ -346,8 +346,8 @@
       "sector": "tech_hw",
       "tier": "半导体龙头",
       "weight_pct": 8,
-      "close": 580.12,
-      "chg_pct": 10.0,
+      "close": 562.64,
+      "chg_pct": -3.01,
       "sup_low": 545.0,
       "sup_high": 558.0,
       "stop_loss": 518.0,
@@ -356,8 +356,8 @@
       "target": "680–730",
       "t_rule": "11/30涨停不追！等回踩550一带低吸，冲640反T",
       "note": "国产半导体设备总龙头，11/30特大单狂买7.4亿",
-      "amount_yi": 99.71,
-      "signal": "⚡ 单日加速·切忌追高"
+      "amount_yi": 45.24,
+      "signal": "✅ 趋势持有·按均线观察"
     },
     {
       "code": "688981",
@@ -366,8 +366,8 @@
       "sector": "tech_hw",
       "tier": "晶圆代工",
       "weight_pct": 6,
-      "close": 135.68,
-      "chg_pct": 0.94,
+      "close": 130.48,
+      "chg_pct": -3.83,
       "sup_low": 125.0,
       "sup_high": 130.0,
       "stop_loss": 118.0,
@@ -376,7 +376,7 @@
       "target": "160–175",
       "t_rule": "128附近分批低吸，冲148压力区做反T",
       "note": "国产先进制程唯一核心，临近前高137.5蓄势待破",
-      "amount_yi": 121.11,
+      "amount_yi": 41.9,
       "signal": "✅ 趋势持有·按均线观察"
     },
     {
@@ -386,8 +386,8 @@
       "sector": "tech_hw",
       "tier": "AI服务器",
       "weight_pct": 6,
-      "close": 45.79,
-      "chg_pct": 2.35,
+      "close": 44.02,
+      "chg_pct": -3.87,
       "sup_low": 42.0,
       "sup_high": 43.5,
       "stop_loss": 40.0,
@@ -396,7 +396,7 @@
       "target": "56–62",
       "t_rule": "43元下方大胆正T，51附近高抛反T",
       "note": "11/30公告员工持股计划40.2元买完4973万股，强安全垫",
-      "amount_yi": 95.93,
+      "amount_yi": 35.23,
       "signal": "✅ 趋势持有·按均线观察"
     },
     {
@@ -406,8 +406,8 @@
       "sector": "tech_hw",
       "tier": "AI光模块",
       "weight_pct": 5,
-      "close": 532.19,
-      "chg_pct": 3.11,
+      "close": 500.0,
+      "chg_pct": -6.05,
       "sup_low": 495.0,
       "sup_high": 510.0,
       "stop_loss": 475.0,
@@ -416,8 +416,8 @@
       "target": "620–680",
       "t_rule": "500整数关口正T，585附近反T降本",
       "note": "11/30首次回购耗资5009万(496–534元)，机构定价锚",
-      "amount_yi": 349.94,
-      "signal": "✅ 趋势持有·按均线观察"
+      "amount_yi": 143.34,
+      "signal": "⭐ 落入低吸支撑区·可正T/低吸"
     },
     {
       "code": "300750",
@@ -426,8 +426,8 @@
       "sector": "bluechip",
       "tier": "核心底仓·已持仓",
       "weight_pct": 7,
-      "close": 218.8,
-      "chg_pct": 1.35,
+      "close": 219.51,
+      "chg_pct": 0.32,
       "sup_low": 208.0,
       "sup_high": 213.0,
       "stop_loss": 198.0,
@@ -436,7 +436,7 @@
       "target": "260–285",
       "t_rule": "210附近低吸，240附近做T，破198减仓",
       "note": "储能电芯涨价+大宗交易3.5亿居首，创业板压舱石",
-      "amount_yi": 160.95,
+      "amount_yi": 71.79,
       "signal": "✅ 趋势持有·按均线观察"
     },
     {
@@ -446,8 +446,8 @@
       "sector": "bluechip",
       "tier": "核心底仓·已持仓",
       "weight_pct": 6,
-      "close": 35.84,
-      "chg_pct": 1.56,
+      "close": 35.66,
+      "chg_pct": -0.5,
       "sup_low": 34.2,
       "sup_high": 34.8,
       "stop_loss": 32.8,
@@ -456,7 +456,7 @@
       "target": "42–46",
       "t_rule": "34.5网格低吸，39元附近高抛做T",
       "note": "原持仓保留，在手订单饱满+两会军工央企催化",
-      "amount_yi": 34.65,
+      "amount_yi": 11.36,
       "signal": "✅ 趋势持有·按均线观察"
     },
     {
@@ -466,8 +466,8 @@
       "sector": "bluechip",
       "tier": "稳健防守·已持仓",
       "weight_pct": 4,
-      "close": 34.25,
-      "chg_pct": -0.03,
+      "close": 34.07,
+      "chg_pct": -0.53,
       "sup_low": 32.8,
       "sup_high": 33.4,
       "stop_loss": 31.2,
@@ -476,7 +476,7 @@
       "target": "40–44",
       "t_rule": "箱体网格±3%做T，跌破31.2离场",
       "note": "原持仓保留，AI视觉底座+平价大宗+高分红",
-      "amount_yi": 27.08,
+      "amount_yi": 9.02,
       "signal": "✅ 趋势持有·按均线观察"
     },
     {
@@ -486,8 +486,8 @@
       "sector": "bluechip",
       "tier": "高息白马",
       "weight_pct": 4,
-      "close": 92.58,
-      "chg_pct": 0.08,
+      "close": 92.39,
+      "chg_pct": -0.21,
       "sup_low": 89.5,
       "sup_high": 91.5,
       "stop_loss": 86.0,
@@ -496,7 +496,7 @@
       "target": "105–112",
       "t_rule": "90元附近稳健低吸，破百后做反T",
       "note": "持续回购+高股息+库卡机器人，12/9避风港",
-      "amount_yi": 36.34,
+      "amount_yi": 15.37,
       "signal": "✅ 趋势持有·按均线观察"
     },
     {
@@ -506,8 +506,8 @@
       "sector": "bluechip",
       "tier": "资源龙头",
       "weight_pct": 4,
-      "close": 24.9,
-      "chg_pct": 0.2,
+      "close": 24.49,
+      "chg_pct": -1.65,
       "sup_low": 23.6,
       "sup_high": 24.2,
       "stop_loss": 22.4,
@@ -516,7 +516,7 @@
       "target": "30–33",
       "t_rule": "24元下方低吸，28元附近高抛，Q1抗通胀核心",
       "note": "自高点回撤充分+11/25回购1.73亿+邓晓峰重仓7800万股",
-      "amount_yi": 63.16,
+      "amount_yi": 29.39,
       "signal": "✅ 趋势持有·按均线观察"
     },
     {
@@ -526,8 +526,8 @@
       "sector": "media_ai",
       "tier": "AI营销·1月主做",
       "weight_pct": 5,
-      "close": 12.98,
-      "chg_pct": 6.57,
+      "close": 12.42,
+      "chg_pct": -4.31,
       "sup_low": 11.8,
       "sup_high": 12.3,
       "stop_loss": 11.0,
@@ -536,7 +536,7 @@
       "target": "16.0–18.0",
       "t_rule": "12月只低吸不追高，1月中下旬主做，2月初春节前兑现",
       "note": "11/30主力净买入3.15亿，GEO+AI营销龙头",
-      "amount_yi": 50.09,
+      "amount_yi": 21.29,
       "signal": "✅ 趋势持有·按均线观察"
     },
     {
@@ -546,8 +546,8 @@
       "sector": "media_ai",
       "tier": "春节传媒·防守",
       "weight_pct": 5,
-      "close": 5.26,
-      "chg_pct": -0.19,
+      "close": 5.34,
+      "chg_pct": 1.52,
       "sup_low": 5.1,
       "sup_high": 5.22,
       "stop_loss": 4.85,
@@ -556,7 +556,7 @@
       "target": "6.50–7.20",
       "t_rule": "5.15一带潜伏，春节档前6元上方分批兑现",
       "note": "ROE近30%+22家机构强推，吃春节消费+院线广告",
-      "amount_yi": 9.68,
+      "amount_yi": 5.52,
       "signal": "✅ 趋势持有·按均线观察"
     }
   ],
@@ -583,6 +583,12 @@
     }
   ],
   "daily_logs": [
+    {
+      "date": "2026-12-01",
+      "hot_sector": "核心蓝筹底仓 & 原持仓精华 (-0.51%)",
+      "summary": "板块均值：核心蓝筹底仓 -0.51% | AI应用(GEO) -1.39% | 人形机器人 -3.07% | 国产半导体 -4.19%。领涨：分众传媒(+1.52%)、宁德时代(+0.32%)、美的集团(-0.21%)；走弱：中际旭创(-6.05%)、绿的谐波(-5.20%)。",
+      "action_tip": "恒立液压(96.47/-2.11%) ⭐ 落入低吸支撑区·可正T/低吸；汇川技术(55.46/-1.67%) ⭐ 落入低吸支撑区·可正T/低吸；中际旭创(500.00/-6.05%) ⭐ 落入低吸支撑区·可正T/低吸"
+    },
     {
       "date": "2026-11-30",
       "hot_sector": "人形机器人 & 工业母机 (+9.54%)",
