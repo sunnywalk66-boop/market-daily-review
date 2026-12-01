@@ -316,7 +316,7 @@
       </div>
       <div id="chips-1600" class="chip-scroller">
         <a href="#s-sentiment" class="chip accent">🌡️情绪 58分(健)</a>
-        <a href="#s-q1-plan" class="chip" style="background:var(--up-bg);color:var(--up);">🗓️12月-Q1配置&amp;做T</a>
+        <a href="#s-q1-plan" class="chip" style="background:var(--up-bg);color:var(--up);">🎯6股精简(3长+3短)</a>
         <a href="#s-hk" class="chip" style="background:var(--up-bg);color:var(--up);">🇭🇰康方+31%&amp;恒科</a>
         <a href="#s-breaking-jensen" class="chip" style="background:var(--blue-bg);color:var(--blue);">⚡1.92万亿护盘</a>
         <a href="#s-tldr" class="chip">⚡核心观点</a>
@@ -1138,21 +1138,21 @@
         </div>
       </section>
 
-      <!-- 六、🗓️ 2026年12月 → 2027年Q1 跨季板块轮动、个股仓位配置与波段做T详细报告 -->
+      <!-- 六、🎯 12月—明年Q1 精选6股实战手册（3只长线看2027下半年 + 3只中短线当下反弹王 + 每日红绿灯换股机制） -->
       <section id="s-q1-plan">
         <div class="sec-header">
-          <div class="sec-eyebrow">Q1 2027 STRATEGY PLAYBOOK · 2026.12 → 2027.03 跨季详细报告 · 收盘实时同步</div>
-          <h2 class="sec-h2">🗓️ 12月—明年Q1 板块轮动、个股仓位配置 &amp; 波段做T作战手册</h2>
+          <div class="sec-eyebrow">SNIPER 6 PORTFOLIO · 精简至 3 长线 + 3 中短线 · 每日 15:10 自动体检调仓</div>
+          <h2 class="sec-h2">🎯 12月—明年Q1 精选6股配置（3长线看2027H2 + 3中短线反弹王）</h2>
         </div>
 
-        <!-- A. 30秒战略总纲 + 总资金实时折算 + 环形仓位图 -->
+        <!-- A. 30秒精选6股总纲 + 总资金折算 + 每日红绿灯换股铁律 -->
         <div class="card" style="border:1.5px solid var(--blue);margin-bottom:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-            <span class="tag t-blue">🥧 5大板块战略配比 · 总仓位90% + 10%机动做T现金</span>
-            <a href="./q1-2027-plan.html" style="color:var(--blue);font-size:12px;font-weight:700;text-decoration:none;">🧮 独立版做T计算器/打卡页 →</a>
+            <span class="tag t-blue">🥧 55% 长线3股 + 35% 中短线3股 + 10% 机动现金</span>
+            <a href="./q1-2027-plan.html" style="color:var(--blue);font-size:12px;font-weight:700;text-decoration:none;">🧮 独立版做T计算器 →</a>
           </div>
           <p style="font-size:12.5px;color:var(--text-2);margin:0 0 10px;">
-            <b>核心配置总纲</b>：<b>30% 人形机器人&amp;工业母机 + 25% 国产半导体&amp;AI算力硬件 + 25% 核心蓝筹压舱 + 10% AI应用(GEO)&amp;2027春节档传媒(1月加仓) + 10% 机动现金/做T滚动仓</b>。严禁追高连板高潮，紧盯 <b>12/9 美联储议息黄金坑</b> 加仓至 85%–90%！（基准：2026-12-01 16:15 (收盘)）
+            <b>拒绝杂乱分散，只抓 6 只硬核龙头！</b> <b>🏆 长线 3 股 (55%)</b>：<b>三花智控(20%) + 北方华创(20%) + 宁德时代(15%)</b>，拿得住、业绩确定性直通 <b>2027 年下半年</b>；<b>⚡ 中短线 3 股 (35%)</b>：<b>兆易创新(15%) + 中际旭创(10%) + 恒立液压(10%)</b>，当下 12 月–1 月反弹爆发力最强！留 <b>10% 机动现金</b> 专打 12/9 黄金坑与急杀正 T！
           </p>
 
           <!-- 交互式总资金折算条 -->
@@ -1175,17 +1175,48 @@
             <div class="chart-box" style="min-height:190px;"><canvas id="q1DonutCanvas"></canvas></div>
           </div>
 
+          <!-- 每日收盘红绿灯体检 & 立刻调仓换股纪律 -->
+          <div class="inset-box" style="border-left:3px solid var(--up);margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
+              <b style="font-size:13px;" class="up">🚨 每日 15:10 红绿灯体检 &amp;「发现不对立刻调仓换股」铁律</b>
+              <span class="mono muted" id="q1-asof" style="font-size:11px;">2026-12-01 16:15 (收盘)</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-2);line-height:1.6;">
+              • <b>🟢 绿灯持有</b>：守住 MA5/MA20 且逻辑完好 → 2/3 底仓不动，1/3 滚动做 T；<br/>
+              • <b>🟡 黄灯预警</b>：中短线无利好放量跌超 -5.5% 或破 MA20 → 停止正 T 补仓，次日 10:30 收不回先减半；<br/>
+              • <b>🔴 红灯立刻换股（绝不幻想！）</b>：<b>收盘有效跌破红灯止损线（兆易&lt;225 / 中际&lt;470 / 恒立&lt;89.5；长线三花&lt;32.5 / 华创&lt;518 / 宁德&lt;198）</b> → 次日果断清仓，100% 切入下方 <b>「4只替补换股池」</b> 中形态最强一只！
+            </div>
+            <div id="q1-daily-check" style="margin-top:6px;padding-top:6px;border-top:1px solid var(--sep);font-size:12px;"></div>
+          </div>
+
           <details class="ios-acc">
-            <summary><span>🚫 点此展开：坚决换仓 / 1月年报排雷红牌清单（5组避雷）</span></summary>
+            <summary><span>🚫 点此展开：坚决避开 / 1月年报排雷红牌组</span></summary>
             <div class="acc-body" id="q1-avoid-list" style="display:flex;flex-direction:column;gap:6px;font-size:12px;"></div>
           </details>
         </div>
 
-        <!-- B. 几月份看好什么板块（月度热力图 + 4个月作战日历 + 12月四周精确节奏） -->
+        <!-- B. 6只核心股 + 4只替补换股池 · 仓位 / 止损换股线 / 每日信号雷达 -->
+        <div class="card card-tight" style="margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+            <strong style="font-size:15.5px;">📡 精选6股（3长线+3中短线）&amp; 4只替补换股池雷达</strong>
+            <span class="tag t-up mono" id="q1-status-badge">6股体检实时更新</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">金额随上方总资金自动折算 · 每只股均写死「🔴止损换股线」与「🔄不对立刻换哪只」</div>
+          <div id="q1-stock-filters" class="chip-scroller" style="padding:0 0 10px;">
+            <button data-qf="core" onclick="filterQ1Stocks('core')" class="chip active">🎯 全部核心 (6)</button>
+            <button data-qf="long_term" onclick="filterQ1Stocks('long_term')" class="chip">🏆 长线看2027H2 (3)</button>
+            <button data-qf="swing" onclick="filterQ1Stocks('swing')" class="chip" style="color:var(--up);">⚡ 中短线反弹王 (3)</button>
+            <button data-qf="buy" onclick="filterQ1Stocks('buy')" class="chip">⭐ 今日低吸区</button>
+            <button data-qf="standby" onclick="filterQ1Stocks('standby')" class="chip">🔄 替补换股池 (4)</button>
+          </div>
+          <div class="ios-list" id="q1-stock-list"></div>
+        </div>
+
+        <!-- C. 几月份看好什么板块（12月 → 3月热力图 + 逐月作战日历 + 12月四周节奏） -->
         <div class="card" style="margin-bottom:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-            <strong style="font-size:15.5px;">🔥 几月份看好什么板块？（2026.12 → 2027.03 月度热度矩阵）</strong>
-            <span class="tag t-up">按月动态切主线</span>
+            <strong style="font-size:15.5px;">🔥 几月份看好什么板块？（2026.12 → 2027.03 月度节奏）</strong>
+            <span class="tag t-blue">按月动态控仓</span>
           </div>
 
           <div class="inset-box" style="padding:8px 10px;margin-bottom:12px;">
@@ -1195,54 +1226,33 @@
             <div id="q1-heatmap" style="font-size:11.5px;"></div>
           </div>
 
-          <!-- 4个月度详细作战卡 -->
           <div class="grid cols-2" id="q1-month-cards" style="margin-bottom:12px;"></div>
 
-          <!-- 12月四周精确节奏 -->
-          <details class="ios-acc" open>
-            <summary><span>📅 12月四周精确作战节奏（第2周 12/09 美联储议息为最佳黄金坑！）</span></summary>
+          <details class="ios-acc">
+            <summary><span>📅 展开：12月四周精确作战节奏（第2周 12/09 议息为最佳黄金坑）</span></summary>
             <div class="acc-body" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;">
-              <div><b style="color:var(--orange);">• 第1周（12/01–12/05）高潮分歧 · 防卖事实</b>：12/1–2 加州峰会 + 12/3 黄仁勋参院听证 &amp; 特斯拉股东大会 + 12/4 恒科扩容调仓。<b>严禁追暴涨连板股</b>，冲高反T、回踩低吸。</div>
-              <div><b class="blue">• 第2周（12/08–12/12）★ 12月最佳黄金坑低吸窗口</b>：<b>12/9 美联储议息会议</b> + 12/11 科创50调样，借回踩 5/10 日线洗盘用机动现金分批把仓位加至 <b>85%–90%</b>！</div>
-              <div><b class="up">• 第3周（12/15–12/19）中央经济工作会议 · 国产链主升</b>：定调 2027 新质生产力 + 苏州机器人大会，资金向汇川/双环/创世纪/北方华创/中芯集中，底仓稳拿吃主升。</div>
-              <div><b class="down">• 第4周（12/22–12/31）去伪存真 · 切回硬核业绩白马</b>：12/29 第63号出口管制生效 + 备战 1 月 CES 与年报业绩预告，逢高兑现五洲新春/日发等纯题材票，收拢至恒立/三花/宁德/创世纪。</div>
+              <div><b style="color:var(--orange);">• 第1周（12/01–12/05）高潮分歧 · 低吸不追高</b>：12/3 黄仁勋参院听证 &amp; 特斯拉股东会 + 12/4 恒科扩容调仓；只低吸中际(回购托底)/兆易/恒立，不追情绪连板。</div>
+              <div><b class="blue">• 第2周（12/08–12/12）★ 12月最佳黄金坑加仓窗</b>：<b>12/9 美联储议息会议</b> + 12/11 科创50调样，用 10% 机动现金把 6 股仓位补足至 <b>85%–90%</b>！</div>
+              <div><b class="up">• 第3周（12/15–12/19）中央经济工作会议 · 国产链主升</b>：定调 2027 新质生产力，6 只核心股底仓稳拿吃主升。</div>
+              <div><b class="down">• 第4周（12/22–12/31）去弱留强 · 备战 1 月 CES 与年报</b>：12/29 第63号出口管制生效，中短线若触红灯立刻调仓换入替补强势股，长线 3 股拿稳穿越至 2027H2！</div>
             </div>
           </details>
         </div>
 
-        <!-- C. 21只推荐个股仓位配置、支撑压力止损目标价 & 12/01 收盘买卖信号雷达 -->
-        <div class="card card-tight" style="margin-bottom:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-            <strong style="font-size:15.5px;">📡 21只推荐个股 · 仓位配比 / 支撑压力 / 做T口诀雷达</strong>
-            <span class="tag t-up mono">今日 4 股落入低吸区!</span>
-          </div>
-          <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">实时同步 2026-12-01 16:15 (收盘) 收盘价 · 金额随上方总资金自动折算 · 点击胶囊按板块筛选</div>
-          <div id="q1-stock-filters" class="chip-scroller" style="padding:0 0 10px;">
-            <button data-qf="all" onclick="filterQ1Stocks('all')" class="chip active">全部 (21)</button>
-            <button data-qf="buy" onclick="filterQ1Stocks('buy')" class="chip" style="color:var(--up);">⭐今日低吸区 (4)</button>
-            <button data-qf="core" onclick="filterQ1Stocks('core')" class="chip">核心持仓 (17)</button>
-            <button data-qf="robotics" onclick="filterQ1Stocks('robotics')" class="chip">机器人&amp;母机 (10)</button>
-            <button data-qf="tech_hw" onclick="filterQ1Stocks('tech_hw')" class="chip">半导体&amp;算力 (4)</button>
-            <button data-qf="bluechip" onclick="filterQ1Stocks('bluechip')" class="chip">蓝筹压舱 (5)</button>
-            <button data-qf="media_ai" onclick="filterQ1Stocks('media_ai')" class="chip">传媒&amp;AI (2)</button>
-          </div>
-          <div class="ios-list" id="q1-stock-list"></div>
-        </div>
-
-        <!-- D. 跨季波段 + 盘中如何做T 6大典型实战模式教学 -->
+        <!-- D. 6只精选核心股专属：波段 + 盘中如何做T 真实价位图解 -->
         <div class="card" style="border:1.5px solid var(--up);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-            <strong style="font-size:15.5px;">⚡ 波段如何做T？6大推荐股真实价位实战模板</strong>
-            <span class="tag t-up">2/3底仓吃波段 · 1/3滚动做T</span>
+            <strong style="font-size:15.5px;">⚡ 6只精选股专属：波段 + 盘中做T真实价位模板</strong>
+            <span class="tag t-up">2/3底仓不动 · 1/3滚动降本</span>
           </div>
-          <p style="font-size:12px;color:var(--text-2);margin:0 0 8px;">核心原则：<b>① 永远只动 1/3 仓位（或 10% 机动现金），2/3 底仓绝不丢</b>；<b>② 单日振幅 ≥2.5% 才动手，覆盖印花税+佣金</b>；<b>③ 主升 45° 沿黄线逼空时严禁反T卖飞！</b> 点击下方 6 只代表股查看具体价位与分时图解：</p>
+          <p style="font-size:12px;color:var(--text-2);margin:0 0 8px;">铁律：<b>① 长线 3 股（三花/华创/宁德）只做降本 T、绝不丢 2/3 底仓</b>；<b>② 中短线 3 股（兆易/中际/恒立）跌破红灯止损线立刻停 T 换股</b>；<b>③ 振幅 ≥2.5% 才动手！</b>点击 6 只股切换专属剧本：</p>
           <div id="q1-t-tabs" class="chip-scroller" style="padding:0 0 10px;">
-            <button onclick="selectQ1TMode('sanhua')" id="q1t-sanhua" class="chip active">三花智控·急杀正T</button>
-            <button onclick="selectQ1TMode('hengli')" id="q1t-hengli" class="chip">恒立液压·冲高反T</button>
-            <button onclick="selectQ1TMode('naura')" id="q1t-naura" class="chip">北方华创·黄金坑T</button>
-            <button onclick="selectQ1TMode('fii')" id="q1t-fii" class="chip">工业富联·托底正T</button>
-            <button onclick="selectQ1TMode('hik')" id="q1t-hik" class="chip">海康威视·±3%网格T</button>
-            <button onclick="selectQ1TMode('leader')" id="q1t-leader" class="chip">绿的谐波·防卖飞禁忌</button>
+            <button onclick="selectQ1TMode('sanhua')" id="q1t-sanhua" class="chip active">🏆三花·急杀正T</button>
+            <button onclick="selectQ1TMode('naura')" id="q1t-naura" class="chip">🏆华创·黄金坑T</button>
+            <button onclick="selectQ1TMode('catl')" id="q1t-catl" class="chip">🏆宁德·压舱网格T</button>
+            <button onclick="selectQ1TMode('giga')" id="q1t-giga" class="chip">⚡兆易·高换手反T</button>
+            <button onclick="selectQ1TMode('zhongji')" id="q1t-zhongji" class="chip">⚡中际·回购止跌T</button>
+            <button onclick="selectQ1TMode('hengli')" id="q1t-hengli" class="chip">⚡恒立·冲高反T</button>
           </div>
           <div style="font-weight:700;font-size:14px;margin-bottom:6px;" id="q1-t-title"></div>
           <div class="chart-box"><canvas id="q1TCanvas"></canvas></div>
@@ -2115,79 +2125,81 @@
     }
 
 
-    // ==================== 2026.12 -> 2027.Q1 跨季板块轮动、仓位配置 & 波段做T数据与引擎 ====================
-    const Q1_PLAN_DATA = {"meta": {"title": "2026年12月—2027年Q1 跨季板块轮动、仓位配置与做T实战手册", "as_of": "2026-12-01 16:15 (收盘)", "next_track_time": "每个交易日 15:05–16:00 收盘后更新", "total_allocation_pct": 100, "cash_reserve_pct": 10}, "sectors": [{"id": "robotics", "name": "人形机器人 & 工业母机", "weight_pct": 30, "peak_months": ["2026-12", "2027-01", "2027-02"], "stance": "核心进攻主线", "color": "#ff3b30", "catalysts": "12/1-2加州人形机器人峰会(Optimus Gen3) → 12/3-4特斯拉股东大会&收购EMAG机床 → 1月CES 2027 → 2月量产交付验证"}, {"id": "tech_hw", "name": "国产半导体 & AI算力硬件", "weight_pct": 25, "peak_months": ["2026-12", "2027-01", "2027-02"], "stance": "科技双轮核心", "color": "#0071e3", "catalysts": "11/30国产半导体特大单净流入+1446亿 → 12月自主可控+中央经济工作会议 → 1月年报业绩预告(高景气验证)"}, {"id": "bluechip", "name": "核心蓝筹底仓 & 原持仓精华", "weight_pct": 25, "peak_months": ["2026-12", "2027-01", "2027-02", "2027-03"], "stance": "稳健压舱防守", "color": "#248a3d", "catalysts": "高股息+回购潮+社保/汇金托底，12/9美联储议息与1月业绩雷期间抗回撤、3月两会+一季报领跑"}, {"id": "media_ai", "name": "AI应用(GEO) & 2027春节档传媒", "weight_pct": 10, "peak_months": ["2027-01", "2027-02"], "stance": "阶段波段博弈", "color": "#af52de", "catalysts": "2027年2月6日春节档(《流浪地球3(上)》《封神3》《满江红2》)+AI营销商业化；1月中旬加仓、节前兑现"}, {"id": "cash", "name": "机动现金 / 做T滚动仓", "weight_pct": 10, "peak_months": ["2026-12", "2027-01", "2027-02", "2027-03"], "stance": "T+0与黄金坑弹药", "color": "#8e8e93", "catalysts": "专用于12/9美联储议息黄金坑补仓 + 盘中急杀正T低吸，严禁满仓锁死流动性"}], "monthly_roadmap": [{"month": "2026年12月", "theme": "先冲高分歧 → 12/9黄金坑低吸 → 中下旬国产主升 → 月底切业绩", "top_sectors": ["人形机器人(核心白马+母机)", "国产半导体设备/代工", "核心蓝筹防守"], "target_position": "75% → 90%（12/9回踩加仓）", "key_dates": ["12/01-02：美国加州人形机器人峰会(Optimus Gen3) + 消化63号腿式机器人出口管制分歧", "12/03-04：特斯拉股东大会（防利好落地短线兑现）", "12/09：美联储议息会议（12月最佳黄金坑低吸窗口！）", "12/11：科创50调样生效", "12月中旬：中央经济工作会议定调2027新质生产力 + 苏州机器人大会", "12/29：第63号出口管制生效，逢高兑现纯题材连板股，向业绩白马收拢"]}, {"month": "2027年1月", "theme": "上半月CES科技脉冲 → 下半月防年报雷 + 潜伏春节档传媒", "top_sectors": ["CES具身智能/AI硬件", "年报预增半导体/蓝筹", "春节档传媒&AI营销(下半月)"], "target_position": "80%–85%（去伪存真）", "key_dates": ["1月上旬：CES 2027 消费电子与机器人密集发布", "1月15日–31日：A股2026年报业绩预告窗口（严格规避亏损/商誉雷，只拿绩优股）", "1月15日后：逢低将传媒/AI应用仓位从轻仓补足至10%，博弈春节档预售"]}, {"month": "2027年2月", "theme": "节前兑现春节档 → 节后全面春季躁动主升浪", "top_sectors": ["机器人量产订单验证", "国产算力/光模块/半导体", "有色铜金/顺周期蓝筹"], "target_position": "85%–90%（主升持股+高抛做T）", "key_dates": ["2月1日–5日（春节前）：逢高兑现春节档传媒（《流浪地球3(上)》等预期落地）", "2月6日：2027年农历大年初一", "2月中旬–月底：节后流动性回流，春季躁动主升浪，主攻科技+机器人+周期龙头"]}, {"month": "2027年3月", "theme": "两会政策兑现 + 年报/一季报决胜，收拢利润", "top_sectors": ["核心业绩白马(恒立/三花/宁德/美的/紫金)", "工业母机/军工央企(中船)", "高股息防守"], "target_position": "65%–75%（兑现高弹性，锁定Q1利润）", "key_dates": ["3月上旬：全国两会定调2027财政与产业政策（高端制造/国产替代/内需）", "3月中下旬：2026年报正式披露 + 2027一季报业绩预告预热，高估值纯题材全面止盈"]}], "stocks": [{"code": "002050", "market": "sz", "name": "三花智控", "sector": "robotics", "tier": "核心白马·已持仓", "weight_pct": 10, "close": 35.2, "chg_pct": -2.98, "sup_low": 34.2, "sup_high": 34.8, "stop_loss": 32.5, "res_low": 40.0, "res_high": 42.0, "target": "45–52", "t_rule": "回踩34.5正T低吸，冲41附近反T高抛1/3", "note": "位置最具性价比，原持仓第一核心，底仓拿稳", "amount_yi": 27.8, "signal": "✅ 趋势持有·按均线观察"}, {"code": "601100", "market": "sh", "name": "恒立液压", "sector": "robotics", "tier": "核心白马", "weight_pct": 8, "close": 97.58, "chg_pct": -0.98, "sup_low": 94.0, "sup_high": 96.5, "stop_loss": 89.5, "res_low": 108.0, "res_high": 112.0, "target": "118–130", "t_rule": "11/30刚涨停严禁追高！回踩95一带建仓/正T", "note": "Q3扣非+39.1%业绩最硬，丝杠+液压机构总龙头", "amount_yi": 12.1, "signal": "✅ 趋势持有·按均线观察"}, {"code": "300124", "market": "sz", "name": "汇川技术", "sector": "robotics", "tier": "核心白马", "weight_pct": 4, "close": 55.4, "chg_pct": -1.77, "sup_low": 55.5, "sup_high": 56.8, "stop_loss": 52.5, "res_low": 63.0, "res_high": 65.0, "target": "70–78", "t_rule": "回踩56元附近正T，冲64附近反T", "note": "工控+国产人形核心，海外占比仅7%抗出口管制", "amount_yi": 14.6, "signal": "⭐ 落入低吸支撑区·可正T/低吸"}, {"code": "002472", "market": "sz", "name": "双环传动", "sector": "robotics", "tier": "核心白马", "weight_pct": 2, "close": 41.27, "chg_pct": -2.06, "sup_low": 38.8, "sup_high": 39.8, "stop_loss": 36.8, "res_low": 45.0, "res_high": 46.5, "target": "49.5–55", "t_rule": "回踩39.5金叉区低吸，前高49.5附近分批止盈", "note": "RV减速器/齿轮隐形冠军，筹码轻趋势顺", "amount_yi": 14.04, "signal": "✅ 趋势持有·按均线观察"}, {"code": "300083", "market": "sz", "name": "创世纪", "sector": "robotics", "tier": "工业母机", "weight_pct": 4, "close": 10.2, "chg_pct": -3.95, "sup_low": 9.3, "sup_high": 9.6, "stop_loss": 8.7, "res_low": 11.5, "res_high": 12.0, "target": "13.0–15.1", "t_rule": "回踩9.45正T，11.7前高压力区反T", "note": "母机业绩最硬(前三季净利+65%)+回购，20cm弹性", "amount_yi": 6.31, "signal": "✅ 趋势持有·按均线观察"}, {"code": "000837", "market": "sz", "name": "秦川机床", "sector": "robotics", "tier": "工业母机", "weight_pct": 2, "close": 9.85, "chg_pct": -3.05, "sup_low": 9.1, "sup_high": 9.35, "stop_loss": 8.5, "res_low": 10.8, "res_high": 11.2, "target": "11.8–13.7", "t_rule": "回踩半年线9.2低吸，冲11元附近高抛", "note": "11/30放量破半年线，丝杠/减速器磨床国产替代", "amount_yi": 4.63, "signal": "✅ 趋势持有·按均线观察"}, {"code": "688017", "market": "sh", "name": "绿的谐波", "sector": "robotics", "tier": "高弹性·机动", "weight_pct": 0, "close": 290.64, "chg_pct": -6.25, "sup_low": 280.0, "sup_high": 292.0, "stop_loss": 255.0, "res_low": 345.0, "res_high": 360.0, "target": "400–450", "t_rule": "昨日+18.3%严禁追高，仅用机动仓在290下方波段", "note": "科创20cm标杆，估值高只做波段快进快出", "amount_yi": 30.82, "signal": "⭐ 落入低吸支撑区·可正T/低吸"}, {"code": "300953", "market": "sz", "name": "震裕科技", "sector": "robotics", "tier": "高弹性·机动", "weight_pct": 0, "close": 101.98, "chg_pct": -5.23, "sup_low": 98.0, "sup_high": 101.0, "stop_loss": 92.0, "res_low": 120.0, "res_high": 125.0, "target": "135–155", "t_rule": "百元关口回踩低吸，122附近波段高抛", "note": "行星滚柱丝杠+回购+可转债落地，20cm弹性", "amount_yi": 11.73, "signal": "✅ 趋势持有·按均线观察"}, {"code": "603667", "market": "sh", "name": "五洲新春", "sector": "robotics", "tier": "情绪锚·观察", "weight_pct": 0, "close": 53.87, "chg_pct": 0.32, "sup_low": 48.5, "sup_high": 50.0, "stop_loss": 45.5, "res_low": 59.0, "res_high": 62.0, "target": "62–68", "t_rule": "2连板不追3板！作情绪风向标，断板回踩49轻仓博反包", "note": "丝杠情绪龙头，12月下旬前必须兑现防业绩期回撤", "amount_yi": 22.49, "signal": "✅ 趋势持有·按均线观察"}, {"code": "002520", "market": "sz", "name": "日发精机", "sector": "robotics", "tier": "母机弹性·观察", "weight_pct": 0, "close": 6.99, "chg_pct": -4.25, "sup_low": 6.7, "sup_high": 6.9, "stop_loss": 6.2, "res_low": 7.8, "res_high": 8.22, "target": "8.5–9.8", "t_rule": "回踩6.8低吸，前高8.22强压区落袋", "note": "螺纹磨床核心+三季报扭亏，负债率79%仅轻仓博弈", "amount_yi": 5.32, "signal": "✅ 趋势持有·按均线观察"}, {"code": "002371", "market": "sz", "name": "北方华创", "sector": "tech_hw", "tier": "半导体龙头", "weight_pct": 8, "close": 564.08, "chg_pct": -2.76, "sup_low": 545.0, "sup_high": 558.0, "stop_loss": 518.0, "res_low": 625.0, "res_high": 650.0, "target": "680–730", "t_rule": "11/30涨停不追！等回踩550一带低吸，冲640反T", "note": "国产半导体设备总龙头，11/30特大单狂买7.4亿", "amount_yi": 69.49, "signal": "✅ 趋势持有·按均线观察"}, {"code": "688981", "market": "sh", "name": "中芯国际", "sector": "tech_hw", "tier": "晶圆代工", "weight_pct": 6, "close": 131.0, "chg_pct": -3.45, "sup_low": 125.0, "sup_high": 130.0, "stop_loss": 118.0, "res_low": 145.0, "res_high": 152.0, "target": "160–175", "t_rule": "128附近分批低吸，冲148压力区做反T", "note": "国产先进制程唯一核心，临近前高137.5蓄势待破", "amount_yi": 69.18, "signal": "✅ 趋势持有·按均线观察"}, {"code": "601138", "market": "sh", "name": "工业富联", "sector": "tech_hw", "tier": "AI服务器", "weight_pct": 6, "close": 43.88, "chg_pct": -4.17, "sup_low": 42.0, "sup_high": 43.5, "stop_loss": 40.0, "res_low": 50.0, "res_high": 52.0, "target": "56–62", "t_rule": "43元下方大胆正T，51附近高抛反T", "note": "11/30公告员工持股计划40.2元买完4973万股，强安全垫", "amount_yi": 53.77, "signal": "✅ 趋势持有·按均线观察"}, {"code": "300308", "market": "sz", "name": "中际旭创", "sector": "tech_hw", "tier": "AI光模块", "weight_pct": 5, "close": 494.81, "chg_pct": -7.02, "sup_low": 495.0, "sup_high": 510.0, "stop_loss": 475.0, "res_low": 575.0, "res_high": 595.0, "target": "620–680", "t_rule": "500整数关口正T，585附近反T降本", "note": "11/30首次回购耗资5009万(496–534元)，机构定价锚", "amount_yi": 218.68, "signal": "⭐ 落入低吸支撑区·可正T/低吸"}, {"code": "300750", "market": "sz", "name": "宁德时代", "sector": "bluechip", "tier": "核心底仓·已持仓", "weight_pct": 7, "close": 220.0, "chg_pct": 0.55, "sup_low": 208.0, "sup_high": 213.0, "stop_loss": 198.0, "res_low": 235.0, "res_high": 245.0, "target": "260–285", "t_rule": "210附近低吸，240附近做T，破198减仓", "note": "储能电芯涨价+大宗交易3.5亿居首，创业板压舱石", "amount_yi": 117.85, "signal": "✅ 趋势持有·按均线观察"}, {"code": "600150", "market": "sh", "name": "中国船舶", "sector": "bluechip", "tier": "核心底仓·已持仓", "weight_pct": 6, "close": 35.53, "chg_pct": -0.86, "sup_low": 34.2, "sup_high": 34.8, "stop_loss": 32.8, "res_low": 38.5, "res_high": 40.0, "target": "42–46", "t_rule": "34.5网格低吸，39元附近高抛做T", "note": "原持仓保留，在手订单饱满+两会军工央企催化", "amount_yi": 21.78, "signal": "✅ 趋势持有·按均线观察"}, {"code": "002415", "market": "sz", "name": "海康威视", "sector": "bluechip", "tier": "稳健防守·已持仓", "weight_pct": 4, "close": 34.15, "chg_pct": -0.29, "sup_low": 32.8, "sup_high": 33.4, "stop_loss": 31.2, "res_low": 36.8, "res_high": 38.0, "target": "40–44", "t_rule": "箱体网格±3%做T，跌破31.2离场", "note": "原持仓保留，AI视觉底座+平价大宗+高分红", "amount_yi": 14.98, "signal": "✅ 趋势持有·按均线观察"}, {"code": "000333", "market": "sz", "name": "美的集团", "sector": "bluechip", "tier": "高息白马", "weight_pct": 4, "close": 92.5, "chg_pct": -0.09, "sup_low": 89.5, "sup_high": 91.5, "stop_loss": 86.0, "res_low": 99.0, "res_high": 102.0, "target": "105–112", "t_rule": "90元附近稳健低吸，破百后做反T", "note": "持续回购+高股息+库卡机器人，12/9避风港", "amount_yi": 27.79, "signal": "✅ 趋势持有·按均线观察"}, {"code": "601899", "market": "sh", "name": "紫金矿业", "sector": "bluechip", "tier": "资源龙头", "weight_pct": 4, "close": 24.75, "chg_pct": -0.6, "sup_low": 23.6, "sup_high": 24.2, "stop_loss": 22.4, "res_low": 27.5, "res_high": 28.5, "target": "30–33", "t_rule": "24元下方低吸，28元附近高抛，Q1抗通胀核心", "note": "自高点回撤充分+11/25回购1.73亿+邓晓峰重仓7800万股", "amount_yi": 46.1, "signal": "✅ 趋势持有·按均线观察"}, {"code": "300058", "market": "sz", "name": "蓝色光标", "sector": "media_ai", "tier": "AI营销·1月主做", "weight_pct": 5, "close": 12.18, "chg_pct": -6.16, "sup_low": 11.8, "sup_high": 12.3, "stop_loss": 11.0, "res_low": 14.5, "res_high": 15.2, "target": "16.0–18.0", "t_rule": "12月只低吸不追高，1月中下旬主做，2月初春节前兑现", "note": "11/30主力净买入3.15亿，GEO+AI营销龙头", "amount_yi": 34.21, "signal": "⭐ 落入低吸支撑区·可正T/低吸"}, {"code": "002027", "market": "sz", "name": "分众传媒", "sector": "media_ai", "tier": "春节传媒·防守", "weight_pct": 5, "close": 5.3, "chg_pct": 0.76, "sup_low": 5.1, "sup_high": 5.22, "stop_loss": 4.85, "res_low": 5.85, "res_high": 6.1, "target": "6.50–7.20", "t_rule": "5.15一带潜伏，春节档前6元上方分批兑现", "note": "ROE近30%+22家机构强推，吃春节消费+院线广告", "amount_yi": 9.23, "signal": "✅ 趋势持有·按均线观察"}], "avoid_list": [{"name": "晶科科技(601778)", "reason": "光伏盈利承压、机构持续流出，反弹即卖点"}, {"name": "晶盛机电(300316)", "reason": "光伏设备下游扩产周期下行，趋势偏弱建议换仓"}, {"name": "爱尔眼科(300015)", "reason": "消费医疗估值消化+成长降速，缺乏Q1强催化"}, {"name": "贝达药业(300558)", "reason": "2026Q3单季扣非转亏(-4443万)且主力净流出，防年报雷"}, {"name": "机器人避雷组(长盈精密/兆威机电/拓普集团)", "reason": "前三季净利转亏或明显下滑，1月年报预告窗口风险大"}], "daily_logs": [{"date": "2026-12-01", "hot_sector": "核心蓝筹底仓 & 原持仓精华 (-0.26%)", "summary": "板块均值：核心蓝筹底仓 -0.26% | AI应用(GEO) -2.70% | 人形机器人 -3.02% | 国产半导体 -4.35%。领涨：分众传媒(+0.76%)、宁德时代(+0.55%)、五洲新春(+0.32%)；走弱：中际旭创(-7.02%)、绿的谐波(-6.25%)。", "action_tip": "汇川技术(55.40/-1.77%) ⭐ 落入低吸支撑区·可正T/低吸；绿的谐波(290.64/-6.25%) ⭐ 落入低吸支撑区·可正T/低吸；中际旭创(494.81/-7.02%) ⭐ 落入低吸支撑区·可正T/低吸；蓝色光标(12.18/-6.16%) ⭐ 落入低吸支撑区·可正T/低吸"}, {"date": "2026-11-30", "hot_sector": "人形机器人 & 工业母机 (+9.54%)", "summary": "板块均值：人形机器人 +9.54% | 国产半导体 +4.10% | AI应用(GEO) +3.19% | 核心蓝筹底仓 +0.63%。领涨：绿的谐波(+18.32%)、震裕科技(+12.74%)、双环传动(+10.00%)；走弱：分众传媒(-0.19%)、海康威视(-0.03%)。", "action_tip": "汇川技术(56.40/+2.17%) ⭐ 落入低吸支撑区·可正T/低吸；双环传动(42.14/+10.00%) ⚡ 单日加速·切忌追高；秦川机床(10.16/+9.96%) ⚡ 单日加速·切忌追高；绿的谐波(310.00/+18.32%) ⚡ 单日加速·切忌追高；震裕科技(107.61/+12.74%) ⚡ 单日加速·切忌追高"}]};
+    // ==================== 2026.12 -> 2027.Q1 精选6股（3长线+3中短线）+ 每日红绿灯换股引擎 ====================
+    /*__Q1_PLAN_DATA_START__*/
+const Q1_PLAN_DATA = {"meta": {"title": "2026.12—2027.Q1 精选6股实战手册（3长线看2027H2 + 3中短线反弹王）", "as_of": "2026-12-01 16:15 (收盘)", "next_track_time": "每个交易日 15:10 自动收盘体检，触发红灯立刻调仓换股", "total_allocation_pct": 100, "cash_reserve_pct": 10}, "sectors": [{"id": "long_term", "name": "🏆 3只长线核心（看到2027下半年）", "weight_pct": 55, "peak_months": ["2026-12", "2027-01", "2027-02", "2027-03"], "stance": "2/3底仓死拿穿越周期", "color": "#0071e3", "catalysts": "三花智控(20%·人形机器人量产) + 北方华创(20%·国产芯片设备扩产) + 宁德时代(15%·全球AI储能+12/7纳恒科)，三大确定性直通2027H2"}, {"id": "swing", "name": "⚡ 3只中短线反弹王（12月–1月主攻）", "weight_pct": 35, "peak_months": ["2026-12", "2027-01"], "stance": "每日跟踪·走坏秒换股", "color": "#ff3b30", "catalysts": "兆易创新(15%·存储逆势140亿中军) + 中际旭创(10%·回踩支撑+盘后回购4998万) + 恒立液压(10%·Q3扣非+39%抗跌王)，紧盯红灯止损线不对立刻调仓"}, {"id": "cash", "name": "💵 机动现金 / 做T滚动仓", "weight_pct": 10, "peak_months": ["2026-12", "2027-01", "2027-02", "2027-03"], "stance": "12/9黄金坑+正T弹药", "color": "#8e8e93", "catalysts": "专用于12/9美联储议息黄金坑低吸补仓 + 盘中急杀正T，永不满仓锁死主动权"}], "monthly_roadmap": [{"month": "2026年12月", "theme": "先消化82分分歧 → 12/9黄金坑加仓 → 中下旬国产主升 → 月底去弱留强", "top_sectors": ["存储芯片(兆易)", "AI算力反包(中际/华创)", "人形机器人白马(三花/恒立)"], "target_position": "75% → 90%（12/9低吸加满）", "key_dates": ["12/01–02：消化82分过热与572亿融资浮筹，借回踩低吸中际旭创(回购托底)与兆易创新", "12/03–04：黄仁勋参院公开听证 + 特斯拉股东大会 + 12/4恒科扩容371亿美元调仓", "12/09：美联储议息会议（12月最佳黄金坑！用10%机动现金低吸加仓）", "12月中旬：中央经济工作会议定调2027新质生产力，聚焦6只核心股吃主升", "12/29：美第63号出口管制生效，中短线若走弱立刻按红灯换入替补强势股"]}, {"month": "2027年1月", "theme": "上半月CES科技脉冲 → 下半月严防年报雷（6股全业绩硬核！）", "top_sectors": ["CES具身智能(三花/恒立)", "存储+设备预增(兆易/华创)", "储能压舱(宁德)"], "target_position": "80%–90%（紧盯业绩预告）", "key_dates": ["1月上旬：CES 2027 消费电子与人形机器人催化密集，中短线冲压力区做反T降本", "1月15日–31日：2026年报业绩预告窗口，6只核心股均为真业绩龙头，规避题材亏损雷", "1月下旬：若中短线3股阶段达目标价，可分批止盈切向替补池或春节档/顺周期"]}, {"month": "2027年2月", "theme": "2/6春节后流动性回流 → 全面春季躁动主升浪", "top_sectors": ["机器人量产订单(三花/恒立)", "国产算力/半导体(华创/中际)", "储能周期(宁德)"], "target_position": "85%–90%（主升格局持股+做T）", "key_dates": ["2月6日：2027年农历大年初一，节前防缩量震荡、节后资金集中回流科技与制造龙头", "2月中旬–月底：3只长线底仓稳拿冲刺，3只中短线随板块强度动态轮动调仓"]}, {"month": "2027年3月", "theme": "全国两会 + 年报/一季报决胜 → 兑现中短线、长线3股穿越至2027H2", "top_sectors": ["长线三巨头(三花/华创/宁德)", "高确定性一季报预增"], "target_position": "65%–75%（兑现短线锁利·长线不动）", "key_dates": ["3月上旬：全国两会定调2027产业政策（AI算力/国产替代/高端制造/新能源储能）", "3月中下旬：中短线3股逢高兑现锁定Q1超额利润，3只长线核心股继续持有看至2027下半年！"]}], "stocks": [{"code": "002050", "market": "sz", "name": "三花智控", "sector": "long_term", "tier": "🏆长线1 · 看2027H2", "horizon": "2027下半年", "weight_pct": 20, "close": 35.2, "chg_pct": -2.98, "ma5": 33.57, "ma20": 33.87, "sup_low": 33.8, "sup_high": 34.8, "stop_loss": 32.5, "res_low": 38.5, "res_high": 41.0, "target": "27H2看52–62", "swap_to": "汇川技术(300124)", "swap_rule": "有效跌破32.50元(失守MA60箱体底)或大客户执行器份额明显丢失→立刻换汇川技术", "t_rule": "2/3底仓拿到2027H2！回踩34.0–34.8正T买1/3，冲38.5–41反T卖1/3", "note": "全球热管理现金牛+Optimus执行器核心卡位+社保Q3新进7.5亿，稳站全均线多头", "amount_yi": 27.8, "signal": "✅ 绿灯持有·按均线做T"}, {"code": "002371", "market": "sz", "name": "北方华创", "sector": "long_term", "tier": "🏆长线2 · 看2027H2", "horizon": "2027下半年", "weight_pct": 20, "close": 564.08, "chg_pct": -2.76, "ma5": 529.2, "ma20": 549.71, "sup_low": 545.0, "sup_high": 558.0, "stop_loss": 518.0, "res_low": 625.0, "res_high": 650.0, "target": "27H2看750–850", "swap_to": "中芯国际(688981)", "swap_rule": "有效跌破518.00元或国内晶圆厂扩产招标增速明显失速→立刻换中芯国际", "t_rule": "高价股勿乱T！等12/9黄金坑回踩545–558正T买100股，冲625+反T", "note": "国产半导体设备绝对总龙头，出口管制越严订单越硬，业绩直通2027下半年", "amount_yi": 69.49, "signal": "✅ 绿灯持有·按均线做T"}, {"code": "300750", "market": "sz", "name": "宁德时代", "sector": "long_term", "tier": "🏆长线3 · 看2027H2", "horizon": "2027下半年", "weight_pct": 15, "close": 220.0, "chg_pct": 0.55, "ma5": 213.47, "ma20": 234.93, "sup_low": 210.0, "sup_high": 216.0, "stop_loss": 198.0, "res_low": 236.0, "res_high": 248.0, "target": "27H2看295–330", "swap_to": "紫金矿业(601899)", "swap_rule": "有效跌破198.00元或海外储能/欧洲市占率明显恶化→立刻换紫金矿业", "t_rule": "212附近正T低吸，反抽MA20(235)–245压力区做反T，底仓看2027H2全球AI储能", "note": "今日大跌逆势红盘+0.55%！全球AI缺电储能大周期+碳酸锂低位高毛利+12/7纳恒科", "amount_yi": 117.85, "signal": "✅ 绿灯持有·按均线做T"}, {"code": "603986", "market": "sh", "name": "兆易创新", "sector": "swing", "tier": "⚡中短线1 · 存储反弹王", "horizon": "12月–1月", "weight_pct": 15, "close": 242.63, "chg_pct": 1.49, "ma5": 218.98, "ma20": 231.28, "sup_low": 230.0, "sup_high": 238.0, "stop_loss": 225.0, "res_low": 275.0, "res_high": 295.0, "target": "短波看285–315", "swap_to": "北方稀土(600111)", "swap_rule": "收盘有效跌破MA20(231)且次日不反包，或跌破225元/美股美光转弱→立刻换北方稀土！", "t_rule": "盘中急拉偏离黄线+2%+(如今日252)果断反T卖1/3，回踩232–238接回", "note": "🔥当下全A最强抗跌科技股！今日科技大跌逆势+1.49%狂轰140亿，美股存储暴涨直接映射", "amount_yi": 139.96, "signal": "✅ 绿灯持有·按均线做T"}, {"code": "300308", "market": "sz", "name": "中际旭创", "sector": "swing", "tier": "⚡中短线2 · 算力反包王", "horizon": "12月–1月", "weight_pct": 10, "close": 494.81, "chg_pct": -7.02, "ma5": 476.47, "ma20": 456.56, "sup_low": 482.0, "sup_high": 500.0, "stop_loss": 470.0, "res_low": 555.0, "res_high": 585.0, "target": "短波看580–650", "swap_to": "光迅科技(002281)", "swap_rule": "放量有效跌破470.00元(破MA5及回购下沿)或12/3听证出超预期禁令→立刻换光迅科技！", "t_rule": "不急接早盘第一跌，等482–495缩量止跌阳低吸，冲550–575反T高抛", "note": "⭐今日精准踩入低吸区且盘后公告斥资4,998万(493–516元)亲自回购护盘+12/7纳恒科！", "amount_yi": 218.68, "signal": "⭐ 落入低吸支撑区·可正T/低吸"}, {"code": "601100", "market": "sh", "name": "恒立液压", "sector": "swing", "tier": "⚡中短线3 · 机器人业绩王", "horizon": "12月–1月", "weight_pct": 10, "close": 97.58, "chg_pct": -0.98, "ma5": 92.1, "ma20": 90.63, "sup_low": 93.5, "sup_high": 96.5, "stop_loss": 89.5, "res_low": 106.0, "res_high": 112.0, "target": "短波看115–128", "swap_to": "恒生科技ETF(513180)", "swap_rule": "有效跌破89.50元(破MA20/MA60共振位)或连3日跑输机器人板块→立刻换恒生科技ETF！", "t_rule": "回踩94–96低吸正T，冲106–112前高压力区反T卖1/3", "note": "今日全市场大跌仅微调-0.98%极度抗跌！Q3扣非+39.1%绝无1月年报雷，逼近突破103.85前高", "amount_yi": 12.1, "signal": "✅ 绿灯持有·按均线做T"}, {"code": "600111", "market": "sh", "name": "北方稀土", "sector": "standby", "tier": "🔄替补1 · 稀土突发主线", "horizon": "随时替补上场", "weight_pct": 0, "close": 35.83, "chg_pct": 10.01, "ma5": 32.64, "ma20": 34.13, "sup_low": 33.8, "sup_high": 34.6, "stop_loss": 32.0, "res_low": 39.5, "res_high": 41.0, "target": "替补看42–46", "swap_to": "—", "swap_rule": "兆易创新跌破225元或稀土持续领涨全市场时，作为第1顺位替补切入", "t_rule": "今日刚涨停勿追高，回踩MA20(34.1)缩量企稳方可替补建仓", "note": "12/01午后放量37.9亿光头涨停暴力破MA20，带动有色金属净流入全市场第1", "amount_yi": 37.95, "signal": "⚡ 单日涨停加速·勿追高"}, {"code": "300124", "market": "sz", "name": "汇川技术", "sector": "standby", "tier": "🔄替补2 · 国产工控人形", "horizon": "随时替补上场", "weight_pct": 0, "close": 55.4, "chg_pct": -1.77, "ma5": 54.21, "ma20": 54.6, "sup_low": 54.0, "sup_high": 55.8, "stop_loss": 52.0, "res_low": 62.5, "res_high": 65.0, "target": "替补看68–75", "swap_to": "—", "swap_rule": "三花智控破32.50或美出口管制冲击出海链时，立刻切换至内需占比93%的汇川", "t_rule": "当前已落入54–55.8低吸支撑带，稳守MA20(54.6)抗跌性极佳", "note": "工控+国产人形核心，海外占比仅7%完美免疫出口管制", "amount_yi": 14.6, "signal": "⭐ 替补已进低吸区·随时可切入"}, {"code": "688981", "market": "sh", "name": "中芯国际", "sector": "standby", "tier": "🔄替补3 · 晶圆代工核心", "horizon": "随时替补上场", "weight_pct": 0, "close": 131.0, "chg_pct": -3.45, "ma5": 127.92, "ma20": 117.58, "sup_low": 124.0, "sup_high": 128.0, "stop_loss": 116.0, "res_low": 142.0, "res_high": 150.0, "target": "替补看160–175", "swap_to": "—", "swap_rule": "北方华创走弱破518或H股中芯获南向持续爆买带动A股破前高140时切入", "t_rule": "回踩125–128(MA5)企稳可替补切入，今港股中芯获南向单日爆买逾13亿港元", "note": "国产先进制程唯一绝对龙头，20日大涨+28.3%势头极猛", "amount_yi": 69.18, "signal": "✅ 替补蓄势待命"}, {"code": "513180", "market": "sh", "name": "恒生科技ETF", "sector": "standby", "tier": "🔄替补4 · 12/7扩容低吸", "horizon": "随时替补上场", "weight_pct": 0, "close": 0.446, "chg_pct": -2.62, "ma5": 0.442, "ma20": 0.466, "sup_low": 0.435, "sup_high": 0.448, "stop_loss": 0.415, "res_low": 0.485, "res_high": 0.51, "target": "替补看0.54–0.58", "swap_to": "—", "swap_rule": "若A股中短线任一只破位止损，优先切换至12/7扩容50股的恒科低位补涨洼地", "t_rule": "0.438–0.448分批低吸吃12/4尾盘371亿美元被动调仓红利", "note": "恒科动态PE仅12.4x(历史2%分位)+今日精准回踩3587支撑+南向逆势净买53亿港元", "amount_yi": 23.51, "signal": "⭐ 替补已进低吸区·随时可切入"}], "avoid_list": [{"name": "光伏组件/设备(晶科科技/晶盛机电)", "reason": "盈利承压、机构持续流出，反弹即换仓卖点"}, {"name": "消费医疗/亏损医药(爱尔眼科/贝达药业)", "reason": "成长降速或Q3单季扣非转亏，严防1月年报预告雷"}, {"name": "纯题材高标/亏损机器人(五洲新春高位追板/长盈/兆威等)", "reason": "情绪波动极大(如今日九阳直接核跌停)，1月业绩预告窗口风险远高于3长线+3中短线真业绩龙头"}], "daily_logs": [{"date": "2026-12-01", "hot_sector": "长线3股 -1.73% | 中短线3股 -2.17%", "summary": "6只精选核心股：长线均值 -1.73%、中短线均值 -2.17%。最强：兆易创新(+1.49%)、宁德时代(+0.55%)；回踩：中际旭创(-7.02%)、三花智控(-2.98%)。", "action_tip": "6股全部守住红灯止损线（无需换股）。重点信号：中际旭创(494.81/-7.02%) ⭐ 落入低吸支撑区·可正T/低吸"}]};
+/*__Q1_PLAN_DATA_END__*/
     const Q1_HM = [
-      { n: "机器人 & 母机", v: [5, 5, 4, 3] },
-      { n: "国产半导体", v: [5, 4, 4, 3] },
-      { n: "AI算力硬件", v: [4, 5, 4, 3] },
-      { n: "蓝筹防守压舱", v: [4, 4, 4, 5] },
-      { n: "AI应用 & 春节传媒", v: [2, 4, 4, 2] }
+      { n: "存储芯片(兆易)", v: [5, 5, 4, 3] },
+      { n: "人形机器人(三花/恒立)", v: [5, 5, 4, 4] },
+      { n: "国产设备(北方华创)", v: [5, 4, 4, 4] },
+      { n: "AI光模块(中际旭创)", v: [4, 5, 4, 3] },
+      { n: "AI储能压舱(宁德)", v: [4, 4, 4, 5] }
     ];
     const Q1_TMODES = {
       sanhua: {
-        title: "三花智控 (002050) · 急杀正T实战（先买后卖 · 已持仓核心）",
-        sup: 34.50, res: 40.50,
-        wave: "12月目标 40–42元、Q1 目标 45–52元；2/3 底仓死拿吃主升，绝不因洗盘丢筹码。",
-        tact: "早盘白线急杀踩进支撑区 34.2–34.8（止跌底背离）用 10% 机动现金买 1/3；午后反抽站稳均价黄线冲 36.60 滞涨时卖原有 1/3，单次降本约 +6%！",
-        guard: "有效跌破 32.50 元停止正T直接减仓止损；突破 40–42 元强压区切换为冲高反T。",
-        p: [35.95, 35.40, 34.90, 34.62, 34.50, 34.95, 35.40, 35.75, 36.05, 36.35, 36.60, 36.45, 36.20, 36.32],
-        a: [35.95, 35.68, 35.42, 35.20, 35.06, 35.04, 35.10, 35.22, 35.36, 35.52, 35.68, 35.78, 35.84, 35.90],
-        b: 4, s: 10
-      },
-      hengli: {
-        title: "恒立液压 (601100) · 大涨后冲高反T实战（先卖后买）",
-        sup: 95.50, res: 108.50,
-        wave: "Q3扣非 +39.1% 业绩最硬，12/9 回踩 94–96.5 元低吸建仓，Q1 看 118–130 元挑战前高。",
-        tact: "重大催化前后若早盘高开冲至 108.50 元（第一压力区 108–112 且量能衰减）果断先卖 1/3 底仓；午后获利回吐跌破黄线缩量企稳在 101.50 元接回！",
-        guard: "若强势放量秒封涨停则放弃接回，剩余 2/3 底仓继续吃肉；有效跌破 89.50 元止损。",
-        p: [102.8, 105.2, 107.6, 108.5, 107.2, 105.0, 103.6, 102.5, 101.9, 101.5, 102.2, 103.0, 102.6, 103.1],
-        a: [102.8, 104.0, 105.2, 106.0, 106.2, 105.9, 105.5, 105.0, 104.5, 104.1, 103.8, 103.7, 103.6, 103.5],
-        b: 9, s: 3
+        title: "🏆 长线1 · 三花智控 (002050 · 20%) · 急杀正T实战（看2027H2）",
+        sup: 34.30, res: 39.50,
+        wave: "2027下半年看 52–62 元（Optimus 量产 + 全球热管理现金牛），2/3 底仓死拿穿越周期！",
+        tact: "早盘急杀踩进支撑区 33.8–34.8（止跌缩量）用机动现金买 1/3；午后反抽站稳均价黄线冲 36.6–38.5 滞涨时卖原有 1/3，单次降本 +4%~+6%！",
+        guard: "🔴 红灯换股线 32.50 元：有效跌破失守 MA60 箱体底 → 立刻调仓换入替补池 汇川技术 (300124)！",
+        p: [35.40, 34.95, 34.55, 34.30, 34.65, 35.10, 35.55, 35.90, 36.25, 36.60, 36.90, 36.65, 36.40, 36.55],
+        a: [35.40, 35.18, 34.95, 34.78, 34.75, 34.81, 34.92, 35.06, 35.22, 35.40, 35.58, 35.70, 35.78, 35.86],
+        b: 3, s: 10
       },
       naura: {
-        title: "北方华创 (002371) · 12/9 黄金坑波段 + 高价股正T",
+        title: "🏆 长线2 · 北方华创 (002371 · 20%) · 12/9 黄金坑波段正T（看2027H2）",
         sup: 550.00, res: 625.00,
-        wave: "国产半导体设备总龙头，Q1 目标 680–730 元；高价股 1 手约 5.6 万，严禁频繁小差价折腾。",
-        tact: "耐心等 12/9 美联储议息黄金坑急杀至 545–558 元低吸区买 100 股，反抽 586 元抛原有 100 股，单手即可净赚约 +3,500 元！",
-        guard: "仅在日振幅 ≥4% 时才做 T，有效跌破 518.00 元严格减仓。",
-        p: [572.0, 563.5, 556.0, 550.0, 554.5, 561.0, 566.5, 571.0, 576.0, 581.5, 586.0, 583.0, 580.5, 582.0],
-        a: [572.0, 567.8, 563.8, 560.4, 559.2, 559.5, 560.6, 562.2, 564.1, 566.4, 568.8, 570.5, 571.8, 572.9],
+        wave: "国产半导体设备绝对总龙头，出口管制越紧订单越爆，2027下半年看 750–850 元！",
+        tact: "高价股 1 手约 5.6 万，严禁小波动乱折腾！耐心等 12/9 美联储议息急杀至 545–558 元买 100 股，反抽 588–610 抛原有 100 股，单手稳赚 +3,500 元+！",
+        guard: "🔴 红灯换股线 518.00 元：有效跌破或晶圆厂招标失速 → 立刻调仓换入替补池 中芯国际 (688981)！",
+        p: [565.0, 559.0, 553.5, 550.0, 554.5, 561.0, 567.0, 573.0, 579.0, 585.0, 590.0, 587.0, 584.5, 586.0],
+        a: [565.0, 562.0, 559.2, 556.8, 556.2, 557.0, 558.6, 560.7, 563.2, 566.0, 569.0, 571.2, 572.8, 574.1],
         b: 3, s: 10
       },
-      fii: {
-        title: "工业富联 (601138) · 员工持股 40.2 元强托底正T实战",
-        sup: 43.00, res: 50.00,
-        wave: "员工持股以 40.20 元完成 4,973 万股买入形成强安全垫，Q1 目标 56–62 元。",
-        tact: "大盘洗盘回踩至 42.0–43.5 元支撑区大胆正T低吸 1/3；算力回流反抽至 46.20 元偏离黄线时高抛 1/3，反复摊薄成本。",
-        guard: "40.00 元为员工持股心理铁底，有效跌破说明外围算力逻辑突变，必须止损。",
-        p: [45.10, 44.30, 43.55, 43.00, 43.40, 44.05, 44.60, 45.10, 45.55, 46.00, 46.20, 45.95, 45.70, 45.88],
-        a: [45.10, 44.70, 44.32, 43.98, 43.86, 43.89, 44.00, 44.16, 44.34, 44.55, 44.74, 44.88, 44.97, 45.05],
+      catl: {
+        title: "🏆 长线3 · 宁德时代 (300750 · 15%) · 稳健压舱网格T（看2027H2）",
+        sup: 212.00, res: 240.00,
+        wave: "全球动力 + AI 算力储能双霸主 + 下周一 12/7 纳入恒科，2027下半年看 295–330 元，全组合压舱石！",
+        tact: "大盘回调时极抗跌（今逆势 +0.55%），挂好波段条件单：回踩 210–215 低吸 1/3，反抽 MA20(235)–245 区域高抛 1/3，稳步降本。",
+        guard: "🔴 红灯换股线 198.00 元：有效跌破或海外储能市占恶化 → 立刻调仓换入 紫金矿业 (601899)！",
+        p: [219.5, 217.0, 214.2, 212.0, 214.5, 218.0, 221.5, 224.8, 228.0, 231.5, 234.5, 232.8, 230.5, 231.8],
+        a: [219.5, 218.2, 216.9, 215.6, 215.4, 215.9, 216.8, 218.0, 219.4, 221.0, 222.7, 224.0, 224.8, 225.5],
         b: 3, s: 10
       },
-      hik: {
-        title: "海康威视 (002415) · 蓝筹箱体 ±3% 机械网格T（同理适用中船/美的/紫金）",
-        sup: 33.00, res: 36.80,
-        wave: "高股息 + AI 视觉底座压舱石，周线常走 32.8–37.2 元规律箱体，Q1 稳看 40–44 元。",
-        tact: "不猜顶底！挂好券商条件单：每涨至 35.60 元 (+3.9%) 先减 1 笔，回踩至 33.00 元支撑区自动接回 1 笔，每月稳增厚 2%–4% 收益。",
-        guard: "箱体下沿止损线 31.20 元，跌破即暂停网格加仓防止单边阴跌。",
-        p: [34.25, 34.80, 35.30, 35.60, 35.10, 34.45, 33.80, 33.25, 33.00, 33.55, 34.20, 34.95, 35.50, 35.20],
-        a: [34.25, 34.52, 34.78, 34.98, 35.01, 34.90, 34.70, 34.48, 34.28, 34.18, 34.18, 34.28, 34.42, 34.51],
+      giga: {
+        title: "⚡ 中短线1 · 兆易创新 (603986 · 15%) · 140亿高换手反T实战",
+        sup: 232.00, res: 275.00,
+        wave: "当下全 A 最强抗跌科技股（12/01 逆势 +1.49% 成交 140 亿），12月–1月反弹目标 285–315 元！",
+        tact: "早盘急拉偏离黄线 +2% 以上（如今日冲 252.4）果断先卖 1/3 做反 T；午后回踩均价黄线下方 234–240 缩量企稳再接回，单日轻松降本 +3.5%~+4.5%！",
+        guard: "🔴 红灯换股线 225.00 元：收盘有效跌破 MA20(231) 且次日不反包或破 225 → 立刻换入 北方稀土 (600111)！",
+        p: [243.0, 248.5, 253.5, 256.0, 252.0, 247.5, 243.5, 240.0, 237.5, 236.0, 238.5, 241.0, 242.0, 243.5],
+        a: [243.0, 245.8, 248.4, 250.3, 250.6, 250.0, 248.9, 247.6, 246.3, 245.1, 244.4, 244.0, 243.8, 243.8],
+        b: 9, s: 3
+      },
+      zhongji: {
+        title: "⚡ 中短线2 · 中际旭创 (300308 · 10%) · 回购护盘缩量止跌正T",
+        sup: 485.00, res: 560.00,
+        wave: "今日踩进 482–500 低吸区 + 盘后公告斥资 4,998 万(493–516元)亲自回购 + 12/7 纳恒科，12月–1月看 580–650 元！",
+        tact: "严禁在放量急杀第一腿硬接！等早盘回踩 485–495 缩量收止跌阳/5m MACD 底背离时买 1/3，反抽 525–545 滞涨抛 1/3！",
+        guard: "🔴 红灯换股线 470.00 元：放量跌破 MA5(476) 及 470 或 12/3 听证出超预期禁令 → 立刻换入 光迅科技 (002281)！",
+        p: [494.0, 489.5, 486.0, 485.0, 491.0, 498.5, 506.0, 512.5, 518.0, 524.0, 528.5, 524.0, 520.5, 522.0],
+        a: [494.0, 491.8, 489.8, 488.6, 489.1, 490.8, 493.3, 496.2, 499.1, 502.2, 505.2, 507.4, 508.9, 510.2],
+        b: 3, s: 10
+      },
+      hengli: {
+        title: "⚡ 中短线3 · 恒立液压 (601100 · 10%) · 破前高冲高反T实战",
+        sup: 94.50, res: 108.00,
+        wave: "Q3 扣非 +39.1% 绝无 1 月年报雷，今日大跌仅跌 -0.98% 逼近 103.85 前高，12月–1月看 115–128 元！",
+        tact: "冲破 103.85 后若早盘急拉至 108 附近量能背离，果断先卖 1/3 做反 T；午后回踩 101.5–102.5 均线企稳接回（若放量秒封板则保留 2/3 底仓绝不乱追回）。",
+        guard: "🔴 红灯换股线 89.50 元：有效跌破 MA20/MA60 共振位或连 3 日跑输板块 → 立刻换入 恒生科技ETF (513180)！",
+        p: [99.2, 102.5, 105.8, 108.0, 106.2, 104.0, 102.5, 101.6, 101.2, 101.8, 102.8, 103.5, 103.1, 103.8],
+        a: [99.2, 100.8, 102.5, 103.9, 104.3, 104.2, 103.9, 103.6, 103.3, 103.1, 103.0, 103.1, 103.1, 103.2],
         b: 8, s: 3
-      },
-      leader: {
-        title: "绿的谐波 (688017) · 20cm 高弹性波段 & 主升防卖飞禁忌",
-        sup: 288.00, res: 350.00,
-        wave: "科创 20cm 标杆（今日回踩 290.64 落入低吸区），只用 10% 机动仓做波段（290 下低吸、350–400 止盈），不恋战高估值。",
-        tact: "🚫 禁忌教学（看图！）：分时白线全程沿黄线上方 45° 推升、回踩黄线不破即放量拉起＝机构逼空主升，严禁凭感觉提前反T卖飞！冲上 350 放巨量破黄线再高抛！",
-        guard: "20cm 个股回撤极快，跌破 255.00 元无条件清仓，12月下旬前兑现防年报杀估值。",
-        p: [312.0, 317.5, 323.0, 329.0, 326.5, 333.0, 339.5, 337.0, 345.0, 351.0, 356.0, 362.0, 368.0, 372.0],
-        a: [312.0, 314.8, 317.6, 320.5, 321.8, 323.9, 326.4, 328.0, 330.5, 333.2, 336.0, 339.2, 342.4, 345.5],
-        b: -1, s: -1, trap: true
       }
     };
 
-    let q1Cap = 50, q1Filter = 'all', q1TMode = 'sanhua';
+    let q1Cap = 50, q1Filter = 'core', q1TMode = 'sanhua';
 
     function setQ1Cap(v) {
       q1Cap = Math.max(1, Number(v) || 50);
@@ -2200,6 +2212,10 @@
       q1Cap = Math.max(1, Number(v) || 50);
       renderQ1Allocation();
       filterQ1Stocks(q1Filter);
+    }
+
+    function fmtQ1Px(v) {
+      return Number(v) < 2 ? Number(v).toFixed(3) : Number(v).toFixed(2);
     }
 
     function drawQ1Donut() {
@@ -2223,27 +2239,43 @@
       ctx.font = '800 18px ui-monospace, SFMono-Regular, monospace';
       ctx.fillText(q1Cap.toFixed(0) + '万', cx, cy + 2);
       ctx.fillStyle = C.muted;
-      ctx.font = '600 11px -apple-system, sans-serif';
-      ctx.fillText('90%持仓 · 10%现金', cx, cy + 19);
+      ctx.font = '600 10.5px -apple-system, sans-serif';
+      ctx.fillText('55%长·35%短·10%现', cx, cy + 19);
       ctx.textAlign = 'left';
     }
 
     function renderQ1Allocation() {
       const el = document.getElementById('q1-sector-list');
-      if (!el) return;
-      el.innerHTML = Q1_PLAN_DATA.sectors.map(s => {
-        const amt = (q1Cap * s.weight_pct / 100).toFixed(1);
-        return `<div class="ios-row" style="padding:9px 10px;">
-          <div class="row-top">
-            <div class="row-left"><span style="display:inline-block;width:9px;height:9px;border-radius:99px;background:${s.color};flex-shrink:0;"></span><b style="font-size:13.5px;">${s.name}</b></div>
-            <span class="mono" style="font-weight:800;font-size:13px;color:${s.color};">${s.weight_pct}% · ${amt}万</span>
-          </div>
-          <div style="font-size:11.5px;color:var(--text-2);margin-top:3px;"><b>${s.stance}</b>：${s.catalysts}</div>
-        </div>`;
-      }).join('');
+      if (el) {
+        el.innerHTML = Q1_PLAN_DATA.sectors.map(s => {
+          const amt = (q1Cap * s.weight_pct / 100).toFixed(1);
+          return `<div class="ios-row" style="padding:9px 10px;">
+            <div class="row-top">
+              <div class="row-left"><span style="display:inline-block;width:9px;height:9px;border-radius:99px;background:${s.color};flex-shrink:0;"></span><b style="font-size:13.5px;">${s.name}</b></div>
+              <span class="mono" style="font-weight:800;font-size:13px;color:${s.color};">${s.weight_pct}% · ${amt}万</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--text-2);margin-top:3px;"><b>${s.stance}</b>：${s.catalysts}</div>
+          </div>`;
+        }).join('');
+      }
       const av = document.getElementById('q1-avoid-list');
       if (av) {
         av.innerHTML = Q1_PLAN_DATA.avoid_list.map(x => `<div><b class="down">🚫 ${x.name}</b>：${x.reason}</div>`).join('');
+      }
+      const asof = document.getElementById('q1-asof');
+      if (asof && Q1_PLAN_DATA.meta) asof.textContent = Q1_PLAN_DATA.meta.as_of;
+      const dc = document.getElementById('q1-daily-check');
+      if (dc && Q1_PLAN_DATA.daily_logs && Q1_PLAN_DATA.daily_logs.length) {
+        const latest = Q1_PLAN_DATA.daily_logs[0];
+        dc.innerHTML = `<b>📋 最新收盘体检 (${latest.date})</b>：${latest.summary}<br/><span class="blue"><b>👉 调仓判定</b>：${latest.action_tip}</span>`;
+      }
+      const badge = document.getElementById('q1-status-badge');
+      if (badge) {
+        const core = Q1_PLAN_DATA.stocks.filter(x => x.sector !== 'standby');
+        const redCnt = core.filter(x => (x.signal || '').includes('红灯')).length;
+        const buyCnt = core.filter(x => (x.signal || '').includes('低吸')).length;
+        badge.textContent = redCnt > 0 ? `🚨 ${redCnt}股触红灯需换股!` : `🟢 6股全守红线 · ${buyCnt}股在低吸区`;
+        badge.className = redCnt > 0 ? 'tag t-down mono' : 'tag t-up mono';
       }
       drawQ1Donut();
     }
@@ -2275,34 +2307,43 @@
       q1Filter = f;
       document.querySelectorAll('#q1-stock-filters button').forEach(b => b.classList.toggle('active', b.dataset.qf === f));
       const list = Q1_PLAN_DATA.stocks.filter(s => {
-        if (f === 'all') return true;
+        if (f === 'core') return s.sector !== 'standby';
         if (f === 'buy') return (s.signal || '').includes('低吸');
-        if (f === 'core') return s.weight_pct > 0;
         return s.sector === f;
       });
       const box = document.getElementById('q1-stock-list');
       if (!box) return;
       box.innerHTML = list.map(s => {
-        const amt = s.weight_pct > 0 ? (q1Cap * s.weight_pct / 100).toFixed(1) + '万' : '机动仓';
+        const amt = s.weight_pct > 0 ? (q1Cap * s.weight_pct / 100).toFixed(1) + '万' : '替补待命';
+        const isRed = (s.signal || '').includes('红灯');
         const isBuy = (s.signal || '').includes('低吸');
-        return `<div class="ios-row" style="${isBuy ? 'border-color:var(--up);' : ''}">
+        const isLong = s.sector === 'long_term';
+        const bCol = isRed ? 'var(--down)' : (isBuy ? 'var(--up)' : (isLong ? 'var(--blue)' : 'var(--sep)'));
+        const badgeCls = isLong ? 't-blue' : (s.sector === 'swing' ? 't-up' : 't-gray');
+        return `<div class="ios-row" style="border-color:${bCol};">
           <div class="row-top">
             <div class="row-left">
-              <b style="font-size:14.5px;">${s.name}</b>
+              <b style="font-size:15px;">${s.name}</b>
               <span class="mono muted" style="font-size:11.5px;">${s.code}</span>
-              <span class="tag ${s.weight_pct>0?'t-blue':'t-gray'}">${s.weight_pct>0 ? s.weight_pct+'% · '+amt : s.tier}</span>
+              <span class="tag ${badgeCls}">${s.tier}</span>
+              ${s.weight_pct > 0 ? `<span class="tag t-gray mono">${s.weight_pct}% · ${amt}</span>` : ''}
             </div>
             <div class="row-right mono">
-              <span style="font-weight:700;margin-right:6px;">${s.close.toFixed(2)}</span>
+              <span style="font-weight:700;margin-right:6px;">${fmtQ1Px(s.close)}</span>
               <span class="price-pill ${s.chg_pct>=0?'t-up':'t-down'}">${s.chg_pct>=0?'+':''}${s.chg_pct.toFixed(2)}%</span>
             </div>
           </div>
           <div class="row-metrics mono">
-            <div><span class="muted">低吸支撑区</span><br/><b class="down">${s.sup_low}–${s.sup_high}</b></div>
-            <div><span class="muted">第一压力区</span><br/><b style="color:var(--orange);">${s.res_low}–${s.res_high}</b></div>
-            <div><span class="muted">止损 / Q1目标</span><br/><b>${s.stop_loss} / <span class="up">${s.target}</span></b></div>
+            <div><span class="muted">低吸支撑区</span><br/><b class="down">${fmtQ1Px(s.sup_low)}–${fmtQ1Px(s.sup_high)}</b></div>
+            <div><span class="muted">第一压力区</span><br/><b style="color:var(--orange);">${fmtQ1Px(s.res_low)}–${fmtQ1Px(s.res_high)}</b></div>
+            <div><span class="muted">🔴换股止损 / 目标</span><br/><b class="down">${fmtQ1Px(s.stop_loss)}</b> / <b class="up">${s.target}</b></div>
           </div>
-          <div class="row-note"><span class="tag ${isBuy?'t-up':'t-gray'}" style="margin-right:5px;">${s.signal}</span><b>做T口诀</b>：${s.t_rule} <span class="muted">（${s.note}）</span></div>
+          <div class="row-note">
+            <span class="tag ${isRed?'t-down':(isBuy?'t-up':'t-gray')}" style="margin-right:5px;">${s.signal}</span>
+            <b>⚡做T</b>：${s.t_rule}<br/>
+            <span style="display:inline-block;margin-top:3px;"><b class="down">🔄换股预案</b>：${s.swap_rule}</span>
+            <div class="muted" style="margin-top:2px;">💡 ${s.note}</div>
+          </div>
         </div>`;
       }).join('');
     }
@@ -2322,37 +2363,31 @@
       const xAt = i => padL + (i / (n - 1)) * plotW;
       const yP = v => padT + (maxP - v) / (maxP - minP) * plotH;
 
-      // Grid
       ctx.strokeStyle = C.sep; ctx.lineWidth = 0.8; ctx.fillStyle = C.muted; ctx.font = '9.5px ui-monospace, monospace';
       for (let g = 0; g <= 3; g++) {
         const y = padT + (plotH / 3) * g, v = maxP - ((maxP - minP) / 3) * g;
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
         ctx.fillText(v >= 100 ? v.toFixed(0) : v.toFixed(1), 2, y + 3);
       }
-      // Support & Resistance dashed lines
       ctx.save(); ctx.setLineDash([4, 3]); ctx.lineWidth = 1.1;
       ctx.strokeStyle = C.down; ctx.beginPath(); ctx.moveTo(padL, yP(d.sup)); ctx.lineTo(w - padR, yP(d.sup)); ctx.stroke();
       ctx.strokeStyle = C.up; ctx.beginPath(); ctx.moveTo(padL, yP(d.res)); ctx.lineTo(w - padR, yP(d.res)); ctx.stroke();
       ctx.restore();
 
-      // Avg yellow line
       ctx.strokeStyle = '#ff9500'; ctx.lineWidth = 1.6; ctx.beginPath();
       d.a.forEach((v, i) => { if (i === 0) ctx.moveTo(xAt(i), yP(v)); else ctx.lineTo(xAt(i), yP(v)); });
       ctx.stroke();
 
-      // Price blue line
       ctx.strokeStyle = C.blue; ctx.lineWidth = 2.2; ctx.beginPath();
       d.p.forEach((v, i) => { if (i === 0) ctx.moveTo(xAt(i), yP(v)); else ctx.lineTo(xAt(i), yP(v)); });
       ctx.stroke();
 
-      // Legend
       ctx.font = '600 10px -apple-system, sans-serif';
       ctx.fillStyle = C.blue; ctx.fillText('— 分时价', padL + 2, 12);
       ctx.fillStyle = '#ff9500'; ctx.fillText('— 均价黄线', padL + 54, 12);
       ctx.fillStyle = C.down; ctx.fillText('-- 支撑' + d.sup, padL + 116, 12);
       ctx.fillStyle = C.up; ctx.fillText('-- 压力' + d.res, padL + 186, 12);
 
-      // Buy / Sell / Trap markers
       if (d.b >= 0) {
         const bx = xAt(d.b), by = yP(d.p[d.b]);
         ctx.fillStyle = C.down; ctx.beginPath(); ctx.arc(bx, by, 4.5, 0, Math.PI * 2); ctx.fill();
@@ -2367,10 +2402,6 @@
         ctx.fillStyle = C.up; ctx.font = '700 10px -apple-system, sans-serif';
         ctx.fillText('🔴卖T ' + d.p[d.s], Math.max(padL, Math.min(sx - 24, w - 76)), Math.max(padT + 11, sy - 9));
       }
-      if (d.trap) {
-        ctx.fillStyle = C.up; ctx.font = '700 11px -apple-system, sans-serif';
-        ctx.fillText('⚠️ 45°沿黄线逼空主升 · 严禁提前反T卖飞!', padL + 10, padT + 26);
-      }
       ctx.fillStyle = C.muted; ctx.font = '9.5px ui-monospace, monospace';
       ctx.fillText('09:30', padL, h - 4); ctx.fillText('11:30', padL + plotW * 0.45, h - 4); ctx.fillText('15:00', w - 38, h - 4);
     }
@@ -2384,9 +2415,9 @@
       const d = Q1_TMODES[key];
       document.getElementById('q1-t-title').textContent = d.title;
       document.getElementById('q1-t-cards').innerHTML = `
-        <div class="inset-box"><div style="font-weight:700;font-size:12.5px;margin-bottom:4px;" class="blue">🌊 大波段节奏</div><div style="font-size:12px;color:var(--text-2);">${d.wave}</div></div>
+        <div class="inset-box"><div style="font-weight:700;font-size:12.5px;margin-bottom:4px;" class="blue">🌊 波段逻辑</div><div style="font-size:12px;color:var(--text-2);">${d.wave}</div></div>
         <div class="inset-box"><div style="font-weight:700;font-size:12.5px;margin-bottom:4px;" class="up">⚡ 日内做T动作</div><div style="font-size:12px;color:var(--text-2);">${d.tact}</div></div>
-        <div class="inset-box"><div style="font-weight:700;font-size:12.5px;margin-bottom:4px;" class="down">🛡️ 风控红线</div><div style="font-size:12px;color:var(--text-2);">${d.guard}</div></div>
+        <div class="inset-box"><div style="font-weight:700;font-size:12.5px;margin-bottom:4px;" class="down">🚨 止损/换股红线</div><div style="font-size:12px;color:var(--text-2);">${d.guard}</div></div>
       `;
       drawQ1TChart(key);
     }
@@ -2429,7 +2460,7 @@
       renderStockChips();
       renderQ1Allocation();
       renderQ1Roadmap();
-      filterQ1Stocks('all');
+      filterQ1Stocks('core');
       redrawAll();
     });
     window.addEventListener('resize', () => { clearTimeout(window._rt); window._rt = setTimeout(redrawAll, 100); });
