@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-每日下午收盘（北京时间 15:10 GitHub Actions 自动运行）跟踪 6只精选核心股（3长线看2027H2 + 3中短线反弹王）+ 4只替补换股池
-发现触发红灯止损线立刻标红提示「调仓换股→替补股」，自动同步 q1-2027-plan.html 与 index.html！
-内置三源自动容灾：腾讯财经 (qt.gtimg.cn) -> 新浪财经 (hq.sinajs.cn) -> 东方财富 (push2.eastmoney.com)
+每日下午收盘（北京时间 15:10 GitHub Actions 自动运行）全量跟踪：
+1. 精选6核心股 + 4替补池（同步 index.html 与 q1-2027-plan.html）
+2. 完整20股实战池（11只实际持仓体检 + 9只国产替代最强/AI/机器人推荐）
+发现破位红灯或抵达高抛/换仓目标区立刻预警，内置腾讯 -> 新浪 -> 东方财富三源自动容灾！
 """
 import json
 import re
@@ -27,6 +28,16 @@ BJT = timezone(timedelta(hours=8))
 
 def round_px(val):
     return round(float(val), 3) if float(val) < 2.0 else round(float(val), 2)
+
+
+def dedupe_stocks(stock_lists):
+    seen = {}
+    for lst in stock_lists:
+        for s in lst:
+            key = f"{s['market']}{s['code']}"
+            if key not in seen:
+                seen[key] = s
+    return list(seen.values())
 
 
 def fetch_tencent_quotes(stocks):
@@ -151,8 +162,19 @@ def fetch_quotes_with_fallback(stocks):
 
 def calc_signal(stock):
     p = stock["close"]
+    grp = stock.get("group", "")
     is_standby = stock.get("sector") == "standby"
-    swap_to = stock.get("swap_to") or "替补强势股"
+    swap_to = stock.get("swap_to") or "国产替代强势股"
+
+    if grp == "holding_rotate":
+        if p <= stock["stop_loss"]:
+            return f"🔴 红灯破位！立刻止损换→{swap_to}"
+        if p >= stock["res_low"]:
+            return f"🎯 抵达换仓/锁盈区！执行高抛换→{swap_to}"
+        if stock["chg_pct"] <= -5.0:
+            return f"🚨 破位急跌预警·反抽清/破{stock['stop_loss']}止损"
+        return f"⚠️ 待换仓观察·借反抽切→{swap_to}"
+
     if p <= stock["stop_loss"]:
         if is_standby:
             return "🚫 替补破位·暂不考虑"
@@ -162,8 +184,8 @@ def calc_signal(stock):
     if p >= stock["res_low"]:
         return "🔥 触及压力区·可反T高抛1/3"
     if stock["chg_pct"] >= 8.5:
-        return "⚡ 单日涨停加速·勿追高"
-    if not is_standby and stock.get("sector") == "swing" and stock["chg_pct"] <= -5.5:
+        return "⚡ 单日加速·切忌追高"
+    if not is_standby and stock["chg_pct"] <= -5.5:
         return "🟡 黄灯急跌预警·紧盯明日承接"
     return "✅ 替补蓄势待命" if is_standby else "✅ 绿灯持有·按均线做T"
 
@@ -190,13 +212,17 @@ def sync_html_payload(data):
 def main():
     dry_run = "--dry-run" in sys.argv
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    quotes = fetch_quotes_with_fallback(data["stocks"])
+    core_stocks = data.get("stocks", [])
+    full_stocks = data.get("full_portfolio", [])
+    unique_stocks = dedupe_stocks([core_stocks, full_stocks])
+    quotes = fetch_quotes_with_fallback(unique_stocks)
 
-    updated = 0
-    dates, times, alerts, swap_alerts = [], [], [], []
-    for s in data["stocks"]:
-        key = f"{s['market']}{s['code']}"
-        q = quotes.get(key)
+    dates, times = [], []
+    updated_core, updated_full = 0, 0
+    swap_alerts, rotate_alerts, buy_alerts = [], [], []
+
+    for s in core_stocks:
+        q = quotes.get(f"{s['market']}{s['code']}")
         if not q:
             continue
         s["close"] = q["close"]
@@ -207,12 +233,28 @@ def main():
             dates.append(q["date"])
         if q.get("time"):
             times.append(q["time"])
-        updated += 1
+        updated_core += 1
+
+    for s in full_stocks:
+        q = quotes.get(f"{s['market']}{s['code']}")
+        if not q:
+            continue
+        s["close"] = q["close"]
+        s["chg_pct"] = q["chg_pct"]
+        s["amount_yi"] = q["amount_yi"]
+        s["signal"] = calc_signal(s)
+        if q.get("date"):
+            dates.append(q["date"])
+        if q.get("time"):
+            times.append(q["time"])
+        updated_full += 1
         px_fmt = f"{s['close']:.3f}" if s["close"] < 2 else f"{s['close']:.2f}"
-        if "红灯破位" in s["signal"]:
+        if "红灯破位" in s["signal"] or "破位急跌" in s["signal"]:
             swap_alerts.append(f"{s['name']}({px_fmt}/{s['chg_pct']:+.2f}%) {s['signal']}")
-        elif s.get("sector") != "standby" and any(k in s["signal"] for k in ("低吸", "预警", "高抛", "加速")):
-            alerts.append(f"{s['name']}({px_fmt}/{s['chg_pct']:+.2f}%) {s['signal']}")
+        elif "抵达换仓" in s["signal"]:
+            rotate_alerts.append(f"{s['name']}({px_fmt}/{s['chg_pct']:+.2f}%) {s['signal']}")
+        elif "低吸" in s["signal"] or "压力区" in s["signal"]:
+            buy_alerts.append(f"{s['name']}({px_fmt}/{s['chg_pct']:+.2f}%) {s['signal']}")
 
     latest_date = max(dates) if dates else datetime.now(BJT).strftime("%Y-%m-%d")
     latest_time = max(times) if times else datetime.now(BJT).strftime("%H:%M")
@@ -220,39 +262,42 @@ def main():
     now_label = f"{latest_date} {latest_time} ({phase})"
     data["meta"]["as_of"] = now_label
 
-    core_long = [x for x in data["stocks"] if x["sector"] == "long_term"]
-    core_swing = [x for x in data["stocks"] if x["sector"] == "swing"]
-    avg_long = round(sum(x["chg_pct"] for x in core_long) / max(1, len(core_long)), 2)
-    avg_swing = round(sum(x["chg_pct"] for x in core_swing) / max(1, len(core_swing)), 2)
+    dom5 = [x for x in full_stocks if x.get("group") == "rec_domestic"]
+    hold11 = [x for x in full_stocks if x.get("holding")]
+    avg_dom = round(sum(x["chg_pct"] for x in dom5) / max(1, len(dom5)), 2)
+    avg_hold = round(sum(x["chg_pct"] for x in hold11) / max(1, len(hold11)), 2)
 
-    core_all = core_long + core_swing
-    top_up = sorted(core_all, key=lambda x: x["chg_pct"], reverse=True)[:2]
-    top_dn = sorted(core_all, key=lambda x: x["chg_pct"])[:2]
+    top_up = sorted(full_stocks, key=lambda x: x["chg_pct"], reverse=True)[:3]
+    top_dn = sorted(full_stocks, key=lambda x: x["chg_pct"])[:2]
     up_str = "、".join(f"{x['name']}({x['chg_pct']:+.2f}%)" for x in top_up)
     dn_str = "、".join(f"{x['name']}({x['chg_pct']:+.2f}%)" for x in top_dn)
 
+    tips = []
     if swap_alerts:
-        tip = "🚨 触发换股警报：" + "；".join(swap_alerts)
-    elif alerts:
-        tip = "6股全部守住红灯止损线（无需换股）。重点信号：" + "；".join(alerts[:4])
-    else:
-        tip = "6只核心股全部绿灯安全运行（无破位换股信号），继续执行2/3底仓+1/3滚动做T纪律。"
+        tips.append("🚨 破位警报：" + "；".join(swap_alerts[:3]))
+    if rotate_alerts:
+        tips.append("🎯 换仓/锁盈触发：" + "；".join(rotate_alerts[:3]))
+    if buy_alerts:
+        tips.append("⭐ 关键做T信号：" + "；".join(buy_alerts[:4]))
+    if not tips:
+        tips.append("核心池全部绿灯运行，坚持国产替代主线+2/3底仓不动+1/3滚动做T，留现金等12/9黄金坑。")
+    tip_text = " | ".join(tips)
 
     logs = [x for x in data.get("daily_logs", []) if x.get("date") != latest_date]
     logs.insert(
         0,
         {
             "date": latest_date,
-            "hot_sector": f"长线3股 {avg_long:+.2f}% | 中短线3股 {avg_swing:+.2f}%",
-            "summary": f"6只精选核心股：长线均值 {avg_long:+.2f}%、中短线均值 {avg_swing:+.2f}%。最强：{up_str}；回踩：{dn_str}。",
-            "action_tip": tip,
+            "hot_sector": f"国产替代5虎 {avg_dom:+.2f}% | 现持仓11股 {avg_hold:+.2f}%",
+            "summary": f"20股收盘体检：国产替代5虎均值 {avg_dom:+.2f}%、现持仓11股均值 {avg_hold:+.2f}%。领涨：{up_str}；回撤：{dn_str}。",
+            "action_tip": tip_text,
         },
     )
     data["daily_logs"] = logs[:45]
 
-    print(f"[INFO] 更新完成 {updated}/{len(data['stocks'])} 只 ({now_label})")
-    print(f"[INFO] 长线3股 {avg_long:+.2f}% | 中短线3股 {avg_swing:+.2f}%")
-    for line in swap_alerts + alerts:
+    print(f"[INFO] 更新完成 核心{updated_core}/{len(core_stocks)} | 全量20股 {updated_full}/{len(full_stocks)} ({now_label})")
+    print(f"[INFO] 国产替代5虎 {avg_dom:+.2f}% | 现持仓11股 {avg_hold:+.2f}%")
+    for line in swap_alerts + rotate_alerts + buy_alerts:
         print("  ", line)
 
     if not dry_run:
