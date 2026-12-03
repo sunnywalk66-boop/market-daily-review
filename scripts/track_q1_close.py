@@ -263,9 +263,11 @@ def main():
     data["meta"]["as_of"] = now_label
 
     dom5 = [x for x in full_stocks if x.get("group") == "rec_domestic"]
-    hold11 = [x for x in full_stocks if x.get("holding")]
+    hold_stocks = [x for x in full_stocks if x.get("holding")]
     avg_dom = round(sum(x["chg_pct"] for x in dom5) / max(1, len(dom5)), 2)
-    avg_hold = round(sum(x["chg_pct"] for x in hold11) / max(1, len(hold11)), 2)
+    avg_hold = round(sum(x["chg_pct"] for x in hold_stocks) / max(1, len(hold_stocks)), 2)
+    n_hold = len(hold_stocks)
+    n_full = len(full_stocks)
 
     top_up = sorted(full_stocks, key=lambda x: x["chg_pct"], reverse=True)[:3]
     top_dn = sorted(full_stocks, key=lambda x: x["chg_pct"])[:2]
@@ -288,15 +290,15 @@ def main():
         0,
         {
             "date": latest_date,
-            "hot_sector": f"国产替代5虎 {avg_dom:+.2f}% | 现持仓11股 {avg_hold:+.2f}%",
-            "summary": f"20股收盘体检：国产替代5虎均值 {avg_dom:+.2f}%、现持仓11股均值 {avg_hold:+.2f}%。领涨：{up_str}；回撤：{dn_str}。",
+            "hot_sector": f"国产替代5虎 {avg_dom:+.2f}% | 现持仓{n_hold}股 {avg_hold:+.2f}%",
+            "summary": f"{n_full}股盘面体检：国产替代5虎均值 {avg_dom:+.2f}%、现持仓{n_hold}股均值 {avg_hold:+.2f}%。领涨：{up_str}；回撤：{dn_str}。",
             "action_tip": tip_text,
         },
     )
     data["daily_logs"] = logs[:45]
 
-    print(f"[INFO] 更新完成 核心{updated_core}/{len(core_stocks)} | 全量20股 {updated_full}/{len(full_stocks)} ({now_label})")
-    print(f"[INFO] 国产替代5虎 {avg_dom:+.2f}% | 现持仓11股 {avg_hold:+.2f}%")
+    print(f"[INFO] 更新完成 核心{updated_core}/{len(core_stocks)} | 全量{n_full}股 {updated_full}/{n_full} ({now_label})")
+    print(f"[INFO] 国产替代5虎 {avg_dom:+.2f}% | 现持仓{n_hold}股 {avg_hold:+.2f}%")
     for line in swap_alerts + rotate_alerts + buy_alerts:
         print("  ", line)
 
