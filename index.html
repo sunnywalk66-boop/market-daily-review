@@ -1014,6 +1014,23 @@
           <div class="ios-list" id="top20-list"></div>
         </div>
 
+        
+        <!-- 📡 主力资金异动预警 & 利空出尽「连续3日回流」归队雷达 -->
+        <div id="mf-radar-box" class="card card-tight" style="margin-top:12px;border:1.5px solid var(--blue);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+            <strong style="font-size:14.5px;">📡 主力异动预警 &amp; 利空出尽「连续3日回流」归队雷达</strong>
+            <span class="tag t-blue mono">实时跟踪 · 达标自动换股!</span>
+          </div>
+          <div class="inset-box" style="margin-bottom:8px;background:var(--blue-bg);font-size:11.5px;color:var(--text-1);line-height:1.5;">
+            <b>⚙️ 三条自动换股铁律</b>：① <b>🚨大幅流出踢出</b>：在榜10强单日净流出 ≤ -3亿(或占比 ≤ -8%) 或 连续3日净流出/5日 ≤ -2亿 → 预警换股；② <b>🔥大幅流入提醒</b>：单日净流入 ≥ +3亿(或占比 ≥ +8%) 标红加码；③ <b>🎯连续3日回流归队</b>：观察池（中芯/中际/兆易/宁德/紫金/三花/拓普等）利空出尽后 <b>连续3个交易日主力大幅净流入(3日累计 ≥ +3亿)</b> → 自动加入主力10强追踪！
+          </div>
+          <div id="mf-radar-tabs" class="chip-scroller" style="padding:0 0 8px;">
+            <button data-rt="COMEBACK" onclick="renderMfRadar('COMEBACK')" class="chip active">🎯 利空出尽归队进度(10只观察池)</button>
+            <button data-rt="ACTIVE" onclick="renderMfRadar('ACTIVE')" class="chip">⚡ 在榜10强今日异动监控</button>
+          </div>
+          <div class="ios-list" id="mf-radar-list"></div>
+        </div>
+
         <!-- 15日累计成交量折线图 -->
         <div class="card" style="margin-top:12px;">
           <div style="font-weight:700;font-size:14.5px;margin-bottom:6px;">📈 细分板块 15 日累计成交量折线（基准 11-03 = 1x）</div>
@@ -1979,6 +1996,31 @@
       `).join('');
     }
 
+    
+    const MF_RADAR = {"active": [{"sym": "sz002371", "n": "北方华创", "sec": "半导体设备", "pool": "ACTIVE", "dt": "2026-12-07", "p": 534.0, "chg": -2.71, "d1": 3.08, "d1_ratio": 5.9, "net3": 7.52, "net5": 7.69, "net20": 45.3, "last3": [3.08, 1.02, 3.42], "consec_in": 4, "consec_out": 0, "status": "🔥强势加码", "alerts": ["🔥单日大幅流入 +3.08亿(+5.9%)"], "catalyst": ""}, {"sym": "sh688012", "n": "中微公司", "sec": "刻蚀设备", "pool": "ACTIVE", "dt": "2026-12-07", "p": 272.0, "chg": -3.2, "d1": -2.08, "d1_ratio": -4.0, "net3": 5.77, "net5": 3.36, "net20": 36.13, "last3": [-2.08, 7.25, 0.6], "consec_in": 0, "consec_out": 1, "status": "🟢主力锁仓", "alerts": [], "catalyst": ""}, {"sym": "sh600519", "n": "贵州茅台", "sec": "大消费", "pool": "ACTIVE", "dt": "2026-12-07", "p": 1529.0, "chg": 1.06, "d1": 5.17, "d1_ratio": 8.1, "net3": 26.6, "net5": 45.0, "net20": 82.06, "last3": [5.17, 20.41, 1.02], "consec_in": 5, "consec_out": 0, "status": "🔥强势加码", "alerts": ["🔥单日大幅流入 +5.17亿(+8.1%)"], "catalyst": ""}, {"sym": "sh601100", "n": "恒立液压", "sec": "机器人丝杠", "pool": "ACTIVE", "dt": "2026-12-07", "p": 95.96, "chg": -1.26, "d1": -0.7, "d1_ratio": -14.5, "net3": 0.39, "net5": 2.03, "net20": 5.48, "last3": [-0.7, 0.72, 0.36], "consec_in": 0, "consec_out": 1, "status": "🚨流出预警", "alerts": ["🚨单日大幅流出 -0.70亿(-14.5%)"], "catalyst": ""}, {"sym": "sz000333", "n": "美的集团", "sec": "白电出海", "pool": "ACTIVE", "dt": "2026-12-07", "p": 94.68, "chg": 1.2, "d1": 1.25, "d1_ratio": 3.7, "net3": 8.64, "net5": 8.84, "net20": 32.74, "last3": [1.25, 6.68, 0.71], "consec_in": 4, "consec_out": 0, "status": "🟢主力锁仓", "alerts": [], "catalyst": ""}, {"sym": "sz002028", "n": "思源电气", "sec": "特高压电网", "pool": "ACTIVE", "dt": "2026-12-07", "p": 110.34, "chg": -2.35, "d1": 0.6, "d1_ratio": 7.0, "net3": 1.6, "net5": 1.53, "net20": 7.12, "last3": [0.6, 0.72, 0.29], "consec_in": 4, "consec_out": 0, "status": "🟢主力锁仓", "alerts": [], "catalyst": ""}, {"sym": "sz300760", "n": "迈瑞医疗", "sec": "医疗器械", "pool": "ACTIVE", "dt": "2026-12-07", "p": 188.6, "chg": 2.5, "d1": -1.54, "d1_ratio": -6.0, "net3": 1.15, "net5": 1.34, "net20": 15.14, "last3": [-1.54, 2.82, -0.14], "consec_in": 0, "consec_out": 1, "status": "🟢主力锁仓", "alerts": [], "catalyst": ""}, {"sym": "sh600406", "n": "国电南瑞", "sec": "特高压电网", "pool": "ACTIVE", "dt": "2026-12-07", "p": 24.85, "chg": 0.93, "d1": 1.01, "d1_ratio": 8.7, "net3": 1.71, "net5": 2.3, "net20": 10.15, "last3": [1.01, 0.14, 0.57], "consec_in": 5, "consec_out": 0, "status": "🔥强势加码", "alerts": ["🔥单日大幅流入 +1.01亿(+8.7%)"], "catalyst": ""}, {"sym": "sz300124", "n": "汇川技术", "sec": "工控机器人", "pool": "ACTIVE", "dt": "2026-12-07", "p": 53.9, "chg": -2.09, "d1": -0.46, "d1_ratio": -3.5, "net3": 1.68, "net5": 0.48, "net20": 5.76, "last3": [-0.46, 2.03, 0.11], "consec_in": 0, "consec_out": 1, "status": "🟢主力锁仓", "alerts": [], "catalyst": ""}, {"sym": "sz300628", "n": "亿联网络", "sec": "AI通信", "pool": "ACTIVE", "dt": "2026-12-07", "p": 43.52, "chg": 3.94, "d1": 1.01, "d1_ratio": 15.9, "net3": 1.4, "net5": 0.65, "net20": 4.31, "last3": [1.01, 0.05, 0.34], "consec_in": 4, "consec_out": 0, "status": "🔥强势加码", "alerts": ["🔥单日大幅流入 +1.01亿(+15.9%)"], "catalyst": ""}], "comeback": [{"sym": "sh688981", "n": "中芯国际", "sec": "国产晶圆", "pool": "COMEBACK", "dt": "2026-12-07", "p": 127.28, "chg": -1.52, "d1": -2.15, "d1_ratio": -4.5, "net3": -4.21, "net5": -6.46, "net20": 41.7, "last3": [-2.15, 0.55, -2.61], "consec_in": 0, "consec_out": 1, "status": "⏳等待回流(0/3天)", "alerts": [], "catalyst": "盯外盘芯片企稳+主力3连回流即归队"}, {"sym": "sz300308", "n": "中际旭创", "sec": "光模块CPO", "pool": "COMEBACK", "dt": "2026-12-07", "p": 409.56, "chg": -6.92, "d1": -11.46, "d1_ratio": -6.2, "net3": -31.1, "net5": -53.21, "net20": -61.58, "last3": [-11.46, -15.25, -4.38], "consec_in": 0, "consec_out": 3, "status": "🔴仍在出逃", "alerts": ["🔴今日仍大幅流出 -11.46亿，继续回避"], "catalyst": "等12/09 NVDA 10-Q利空出尽+主力3连回流"}, {"sym": "sh603986", "n": "兆易创新", "sec": "国产存储", "pool": "COMEBACK", "dt": "2026-12-07", "p": 217.6, "chg": -6.16, "d1": -2.71, "d1_ratio": -3.2, "net3": -16.51, "net5": -21.41, "net20": 11.67, "last3": [-2.71, -10.16, -3.64], "consec_in": 0, "consec_out": 4, "status": "⏳等待回流(0/3天)", "alerts": [], "catalyst": "等12/18富时A50剔除+伯恩斯坦存储情绪出清"}, {"sym": "sz300750", "n": "宁德时代", "sec": "锂电储能", "pool": "COMEBACK", "dt": "2026-12-07", "p": 205.8, "chg": 0.38, "d1": 2.89, "d1_ratio": 3.4, "net3": -2.86, "net5": -16.62, "net20": 3.91, "last3": [2.89, -9.02, 3.28], "consec_in": 1, "consec_out": 0, "status": "⏳等待回流(1/3天)", "alerts": [], "catalyst": "今日已翻红，盯连续3日主力净流入确认归队"}, {"sym": "sh601899", "n": "紫金矿业", "sec": "黄金铜矿", "pool": "COMEBACK", "dt": "2026-12-07", "p": 24.35, "chg": 1.25, "d1": -0.72, "d1_ratio": -1.8, "net3": -4.23, "net5": -7.09, "net20": -16.59, "last3": [-0.72, -8.32, 4.8], "consec_in": 0, "consec_out": 2, "status": "⏳等待回流(0/3天)", "alerts": [], "catalyst": "央行25连买黄金催化，盯主力由出转3连买"}, {"sym": "sz002050", "n": "三花智控", "sec": "机器人T链", "pool": "COMEBACK", "dt": "2026-12-07", "p": 31.92, "chg": -1.57, "d1": -1.77, "d1_ratio": -9.8, "net3": -8.07, "net5": -12.85, "net20": -1.21, "last3": [-1.77, -3.58, -2.72], "consec_in": 0, "consec_out": 5, "status": "⏳等待回流(0/3天)", "alerts": [], "catalyst": "等TSLA合并破裂情绪出清+站回MA5+主力3连买"}, {"sym": "sh601689", "n": "拓普集团", "sec": "机器人T链", "pool": "COMEBACK", "dt": "2026-12-07", "p": 44.75, "chg": -3.89, "d1": -1.22, "d1_ratio": -8.9, "net3": -5.93, "net5": -7.53, "net20": 11.94, "last3": [-1.22, -2.35, -2.37], "consec_in": 0, "consec_out": 4, "status": "⏳等待回流(0/3天)", "alerts": [], "catalyst": "等12/10 Cybercab节点与箱底44.50企稳+3连买"}, {"sym": "sz300502", "n": "新易盛", "sec": "光模块CPO", "pool": "COMEBACK", "dt": "2026-12-07", "p": 180.62, "chg": -8.08, "d1": -4.34, "d1_ratio": -2.4, "net3": -18.38, "net5": -43.07, "net20": -33.72, "last3": [-4.34, -14.46, 0.43], "consec_in": 0, "consec_out": 2, "status": "🔴仍在出逃", "alerts": ["🔴今日仍大幅流出 -4.34亿，继续回避"], "catalyst": "等12/09 NVDA 10-Q明朗+止跌缩量+主力3连买"}, {"sym": "sz300476", "n": "胜宏科技", "sec": "AI-PCB", "pool": "COMEBACK", "dt": "2026-12-07", "p": 122.81, "chg": -6.76, "d1": -1.86, "d1_ratio": -4.0, "net3": -2.95, "net5": -3.0, "net20": -22.85, "last3": [-1.86, -3.5, 2.41], "consec_in": 0, "consec_out": 2, "status": "⏳等待回流(0/3天)", "alerts": [], "catalyst": "等12/18富时A50剔除落地出清+主力3连买"}, {"sym": "sh688041", "n": "海光信息", "sec": "国产CPU", "pool": "COMEBACK", "dt": "2026-12-07", "p": 192.7, "chg": -3.26, "d1": 1.72, "d1_ratio": 4.1, "net3": 0.03, "net5": -0.14, "net20": 11.69, "last3": [1.72, -0.63, -1.06], "consec_in": 1, "consec_out": 0, "status": "⏳等待回流(1/3天)", "alerts": [], "catalyst": "近5日仅微流-0.14亿，距3连回流归队最近!"}]};
+    function renderMfRadar(tab) {
+      document.querySelectorAll('#mf-radar-tabs button').forEach(b => b.classList.toggle('active', b.dataset.rt === tab));
+      const el = document.getElementById('mf-radar-list');
+      if (!el) return;
+      const list = tab === 'ACTIVE' ? MF_RADAR.active : MF_RADAR.comeback;
+      el.innerHTML = list.map(x => {
+        const cls = x.status.includes('强势') || x.status.includes('达标') ? 't-up' : (x.status.includes('出逃') || x.status.includes('流出') || x.status.includes('换股') ? 't-down' : (x.consec_in >= 1 ? 't-warn' : 't-gray'));
+        const prog = tab === 'COMEBACK' ? `连买 ${x.consec_in}/3天` : (x.consec_in > 0 ? `连买 ${x.consec_in}天` : `连出 ${x.consec_out}天`);
+        return `<div class="ios-row" style="padding:7px 0;">
+          <div class="row-top" style="margin-bottom:3px;">
+            <div class="row-left"><b style="font-size:13.5px;">${x.n}</b> <span class="mono muted" style="font-size:11px;">${x.sym.slice(2)}</span> <span class="tag ${cls}">${x.status}</span></div>
+            <div class="row-right mono"><span style="font-weight:700;margin-right:4px;">${x.p.toFixed(2)}</span><span class="price-pill ${x.d1>=0?'t-up':'t-down'}">今${x.d1>=0?'+':''}${x.d1.toFixed(2)}亿</span></div>
+          </div>
+          <div class="row-metrics mono" style="margin-bottom:3px;">
+            <div><span style="display:block;font-size:10px;color:var(--text-3);">近3日主力净</span><b class="${x.net3>=0?'up':'down'}" style="display:block;font-size:11px;">${x.net3>=0?'+':''}${x.net3.toFixed(2)}亿</b></div>
+            <div><span style="display:block;font-size:10px;color:var(--text-3);">近5日主力净</span><b class="${x.net5>=0?'up':'down'}" style="display:block;font-size:11px;">${x.net5>=0?'+':''}${x.net5.toFixed(2)}亿</b></div>
+            <div><span style="display:block;font-size:10px;color:var(--text-3);">回流计数</span><b style="display:block;font-size:11px;color:var(--blue);">${prog}</b></div>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-2);line-height:1.4;">${x.catalyst ? '🎯 ' + x.catalyst + ' · ' : ''}近3日逐日：[${x.last3.map(v => (v>=0?'+':'')+v+'亿').join(' / ')}]</div>
+        </div>`;
+      }).join('');
+    }
+
     function filterTop20(cat) {
       document.querySelectorAll('#top20-filters button').forEach(b => b.classList.toggle('active', b.dataset.f === cat));
       const list = cat === 'ALL' ? TOP20 : TOP20.filter(x => x.m === cat || x.sg === cat);
@@ -2392,6 +2434,7 @@ const Q1_PLAN_DATA = {"meta": {"title": "2026.12—2027.02 终极定稿：6只�
       renderHkTop5();
       renderLiveFlowStocks('IN');
       filterTop20('ALL');
+      renderMfRadar('COMEBACK');
       filterSsf('ALL');
       renderStockChips();
       renderQ1Allocation();
