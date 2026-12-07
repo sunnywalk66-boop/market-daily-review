@@ -180,14 +180,14 @@ def calc_signal(stock):
             return "🚫 替补破位·暂不考虑"
         return f"🔴 红灯破位！立刻调仓换→{swap_to}"
     if p <= stock["sup_high"]:
-        return "⭐ 替补已进低吸区·随时可切入" if is_standby else "⭐ 落入低吸支撑区·可正T/低吸"
+        return "⭐ 替补已进低吸区·随时可切入" if is_standby else "⭐ 落入支撑区·可分批低吸"
     if p >= stock["res_low"]:
-        return "🔥 触及压力区·可反T高抛1/3"
+        return "🔥 触及压力位·可逢高锁利"
     if stock["chg_pct"] >= 8.5:
         return "⚡ 单日加速·切忌追高"
     if not is_standby and stock["chg_pct"] <= -5.5:
-        return "🟡 黄灯急跌预警·紧盯明日承接"
-    return "✅ 替补蓄势待命" if is_standby else "✅ 绿灯持有·按均线做T"
+        return "🟡 黄灯急跌预警·紧盯强支撑"
+    return "✅ 替补蓄势待命" if is_standby else "✅ 绿灯持股·严守强支撑"
 
 
 def sync_html_payload(data):
@@ -253,7 +253,7 @@ def main():
             swap_alerts.append(f"{s['name']}({px_fmt}/{s['chg_pct']:+.2f}%) {s['signal']}")
         elif "抵达换仓" in s["signal"]:
             rotate_alerts.append(f"{s['name']}({px_fmt}/{s['chg_pct']:+.2f}%) {s['signal']}")
-        elif "低吸" in s["signal"] or "压力区" in s["signal"]:
+        elif "低吸" in s["signal"] or "压力位" in s["signal"]:
             buy_alerts.append(f"{s['name']}({px_fmt}/{s['chg_pct']:+.2f}%) {s['signal']}")
 
     latest_date = max(dates) if dates else datetime.now(BJT).strftime("%Y-%m-%d")
@@ -262,7 +262,7 @@ def main():
     now_label = f"{latest_date} {latest_time} ({phase})"
     data["meta"]["as_of"] = now_label
 
-    dom_core = [x for x in full_stocks if x.get("group") == "rec_domestic" or x.get("code") == "002371"]
+    dom_core = [x for x in full_stocks if x.get("group") == "rec_domestic" or x.get("code") in ("002371", "300124")]
     hold_stocks = [x for x in full_stocks if x.get("holding")]
     avg_dom = round(sum(x["chg_pct"] for x in dom_core) / max(1, len(dom_core)), 2)
     avg_hold = round(sum(x["chg_pct"] for x in hold_stocks) / max(1, len(hold_stocks)), 2)
@@ -281,9 +281,9 @@ def main():
     if rotate_alerts:
         tips.append("🎯 清仓/换股触发：" + "；".join(rotate_alerts[:3]))
     if buy_alerts:
-        tips.append("⭐ 关键做T信号：" + "；".join(buy_alerts[:4]))
+        tips.append("⭐ 支撑/压力触发：" + "；".join(buy_alerts[:4]))
     if not tips:
-        tips.append("终极5股核心绿灯运行，严控最多5只持股+15%现金，借12/9议息黄金坑配齐！")
+        tips.append("终极5股核心绿灯持股，严控最多5只股票+15%现金，借12/9议息黄金坑配齐！")
     tip_text = " | ".join(tips)
 
     logs = [x for x in data.get("daily_logs", []) if x.get("date") != latest_date]
@@ -291,8 +291,8 @@ def main():
         0,
         {
             "date": latest_date,
-            "hot_sector": f"国产替代{n_dom}核 {avg_dom:+.2f}% | 现持仓{n_hold}股 {avg_hold:+.2f}%",
-            "summary": f"{n_full}股精简雷达体检：国产替代{n_dom}核均值 {avg_dom:+.2f}%、现持仓{n_hold}股均值 {avg_hold:+.2f}%。领涨：{up_str}；回撤：{dn_str}。",
+            "hot_sector": f"国产主线{n_dom}核 {avg_dom:+.2f}% | 现持仓{n_hold}股 {avg_hold:+.2f}%",
+            "summary": f"{n_full}股精简雷达体检：国产主线{n_dom}核均值 {avg_dom:+.2f}%、现持仓{n_hold}股均值 {avg_hold:+.2f}%。领涨：{up_str}；回撤：{dn_str}。",
             "action_tip": tip_text,
         },
     )
