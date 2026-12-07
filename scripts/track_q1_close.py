@@ -262,7 +262,7 @@ def main():
     now_label = f"{latest_date} {latest_time} ({phase})"
     data["meta"]["as_of"] = now_label
 
-    dom5 = [x for x in full_stocks if x.get("group") == "rec_domestic"]
+    dom5 = [x for x in full_stocks if x.get("group") == "rec_domestic" or x.get("code") == "002371"]
     hold_stocks = [x for x in full_stocks if x.get("holding")]
     avg_dom = round(sum(x["chg_pct"] for x in dom5) / max(1, len(dom5)), 2)
     avg_hold = round(sum(x["chg_pct"] for x in hold_stocks) / max(1, len(hold_stocks)), 2)
