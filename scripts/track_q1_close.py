@@ -262,12 +262,13 @@ def main():
     now_label = f"{latest_date} {latest_time} ({phase})"
     data["meta"]["as_of"] = now_label
 
-    dom5 = [x for x in full_stocks if x.get("group") == "rec_domestic" or x.get("code") == "002371"]
+    dom_core = [x for x in full_stocks if x.get("group") == "rec_domestic" or x.get("code") == "002371"]
     hold_stocks = [x for x in full_stocks if x.get("holding")]
-    avg_dom = round(sum(x["chg_pct"] for x in dom5) / max(1, len(dom5)), 2)
+    avg_dom = round(sum(x["chg_pct"] for x in dom_core) / max(1, len(dom_core)), 2)
     avg_hold = round(sum(x["chg_pct"] for x in hold_stocks) / max(1, len(hold_stocks)), 2)
     n_hold = len(hold_stocks)
     n_full = len(full_stocks)
+    n_dom = len(dom_core)
 
     top_up = sorted(full_stocks, key=lambda x: x["chg_pct"], reverse=True)[:3]
     top_dn = sorted(full_stocks, key=lambda x: x["chg_pct"])[:2]
@@ -278,11 +279,11 @@ def main():
     if swap_alerts:
         tips.append("🚨 破位警报：" + "；".join(swap_alerts[:3]))
     if rotate_alerts:
-        tips.append("🎯 换仓/锁盈触发：" + "；".join(rotate_alerts[:3]))
+        tips.append("🎯 清仓/换股触发：" + "；".join(rotate_alerts[:3]))
     if buy_alerts:
         tips.append("⭐ 关键做T信号：" + "；".join(buy_alerts[:4]))
     if not tips:
-        tips.append("核心池全部绿灯运行，坚持国产替代主线+2/3底仓不动+1/3滚动做T，留现金等12/9黄金坑。")
+        tips.append("终极5股核心绿灯运行，严控最多5只持股+15%现金，借12/9议息黄金坑配齐！")
     tip_text = " | ".join(tips)
 
     logs = [x for x in data.get("daily_logs", []) if x.get("date") != latest_date]
@@ -290,15 +291,15 @@ def main():
         0,
         {
             "date": latest_date,
-            "hot_sector": f"国产替代5虎 {avg_dom:+.2f}% | 现持仓{n_hold}股 {avg_hold:+.2f}%",
-            "summary": f"{n_full}股盘面体检：国产替代5虎均值 {avg_dom:+.2f}%、现持仓{n_hold}股均值 {avg_hold:+.2f}%。领涨：{up_str}；回撤：{dn_str}。",
+            "hot_sector": f"国产替代{n_dom}核 {avg_dom:+.2f}% | 现持仓{n_hold}股 {avg_hold:+.2f}%",
+            "summary": f"{n_full}股精简雷达体检：国产替代{n_dom}核均值 {avg_dom:+.2f}%、现持仓{n_hold}股均值 {avg_hold:+.2f}%。领涨：{up_str}；回撤：{dn_str}。",
             "action_tip": tip_text,
         },
     )
     data["daily_logs"] = logs[:45]
 
     print(f"[INFO] 更新完成 核心{updated_core}/{len(core_stocks)} | 全量{n_full}股 {updated_full}/{n_full} ({now_label})")
-    print(f"[INFO] 国产替代5虎 {avg_dom:+.2f}% | 现持仓{n_hold}股 {avg_hold:+.2f}%")
+    print(f"[INFO] 国产替代{n_dom}核 {avg_dom:+.2f}% | 现持仓{n_hold}股 {avg_hold:+.2f}%")
     for line in swap_alerts + rotate_alerts + buy_alerts:
         print("  ", line)
 
