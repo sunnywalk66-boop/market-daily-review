@@ -288,22 +288,101 @@ def main():
         tips.append("5股+3ETF全部绿灯运行，严守强支撑与15%现金纪律！")
     tip_text = " | ".join(tips)
 
+    anomalies = []
+    for s in full_stocks:
+        p = s["close"]
+        chg = s["chg_pct"]
+        grp = s.get("group", "")
+        is_etf = str(s["code"]).startswith(("159", "51", "56", "58"))
+        px_fmt = f"{p:.3f}" if (is_etf or p < 2) else f"{p:.2f}"
+        s_sup = s.get("strong_sup") or s.get("stop_loss") or 0
+        w_sup = s.get("weak_sup") or s.get("sup_high") or 0
+        w_res = s.get("weak_res") or s.get("res_low") or 0
+        s_res = s.get("strong_res") or s.get("res_high") or 0
+        swap_to = s.get("swap_to") or "替补池标的"
+
+        if p <= s_sup and s_sup > 0:
+            anomalies.append({
+                "level": "danger",
+                "tag": "🔴 破强支撑异动",
+                "name": s["name"],
+                "code": s["code"],
+                "price": px_fmt,
+                "chg_pct": chg,
+                "msg": f"现价 {px_fmt} 跌破强支撑 {s_sup}！触发止损/1换1换仓预警，建议切换→{swap_to}。"
+            })
+        elif grp == "holding_rotate" and p >= (s.get("res_low") or w_res):
+            anomalies.append({
+                "level": "warn",
+                "tag": "🎯 旧股反抽清仓触发",
+                "name": s["name"],
+                "code": s["code"],
+                "price": px_fmt,
+                "chg_pct": chg,
+                "msg": f"旧持仓现价 {px_fmt} 已进入反抽清仓区({s.get('res_low')}–{s.get('res_high')})，按计划果断清仓归拢主线！"
+            })
+        elif chg <= -3.5:
+            anomalies.append({
+                "level": "danger",
+                "tag": "⚡ 急跌异动预警",
+                "name": s["name"],
+                "code": s["code"],
+                "price": px_fmt,
+                "chg_pct": chg,
+                "msg": f"单日急跌 {chg:+.2f}%（收 {px_fmt}），紧盯强支撑 {s_sup}，严禁盲目抄底，先核查消息面与资金流向！"
+            })
+        elif chg >= 4.0 or (is_etf and chg >= 2.5):
+            anomalies.append({
+                "level": "hot",
+                "tag": "🚀 放量急涨异动",
+                "name": s["name"],
+                "code": s["code"],
+                "price": px_fmt,
+                "chg_pct": chg,
+                "msg": f"单日大涨 {chg:+.2f}%（收 {px_fmt}，额 {s.get('amount_yi', '-')}亿），严禁次日早盘情绪追高，回踩弱支撑 {w_sup} 附近再分批！"
+            })
+        elif grp in ("holding_keep", "rec_domestic", "rec_etf") and p >= w_res and w_res > 0:
+            anomalies.append({
+                "level": "hot",
+                "tag": "🔥 触及弱压力区",
+                "name": s["name"],
+                "code": s["code"],
+                "price": px_fmt,
+                "chg_pct": chg,
+                "msg": f"现价 {px_fmt} 逼近弱压力 {w_res}（强压 {s_res}），关注量能能否有效放量突破，滞涨可先锁部分利润。"
+            })
+        elif grp in ("holding_keep", "rec_domestic", "rec_etf") and p <= (s.get("sup_high") or w_sup) and w_sup > 0:
+            anomalies.append({
+                "level": "buy",
+                "tag": "⭐ 落入支撑低吸区",
+                "name": s["name"],
+                "code": s["code"],
+                "price": px_fmt,
+                "chg_pct": chg,
+                "msg": f"现价 {px_fmt} 回踩至弱支撑 {w_sup} 附近（强支撑 {s_sup}），符合分批建仓/加仓条件，守强支撑即可。"
+            })
+
+    # Sort anomalies by severity: danger -> warn -> hot -> buy
+    sev_rank = {"danger": 0, "warn": 1, "hot": 2, "buy": 3}
+    anomalies.sort(key=lambda x: sev_rank.get(x["level"], 9))
+    data["anomalies"] = anomalies
+
     logs = [x for x in data.get("daily_logs", []) if x.get("date") != latest_date]
     logs.insert(
         0,
         {
             "date": latest_date,
             "hot_sector": f"核心{n_c5}股 {avg_c5:+.2f}% | 精选{n_etf}ETF {avg_etf:+.2f}%",
-            "summary": f"{n_full}标的收盘体检：核心{n_c5}股均值 {avg_c5:+.2f}%、精选{n_etf}ETF均值 {avg_etf:+.2f}%、现持仓{n_hold}股均值 {avg_hold:+.2f}%。领涨：{up_str}；回撤：{dn_str}。",
+            "summary": f"{n_full}标的收盘体检：核心{n_c5}股均值 {avg_c5:+.2f}%、精选{n_etf}ETF均值 {avg_etf:+.2f}%、现持仓{n_hold}股均值 {avg_hold:+.2f}%。领涨：{up_str}；回撤：{dn_str}。异动提醒：{len(anomalies)}条。",
             "action_tip": tip_text,
         },
     )
     data["daily_logs"] = logs[:45]
 
     print(f"[INFO] 更新完成 核心{updated_core}/{len(core_stocks)} | 全量{n_full}标的 {updated_full}/{n_full} ({now_label})")
-    print(f"[INFO] 核心{n_c5}股 {avg_c5:+.2f}% | 精选{n_etf}ETF {avg_etf:+.2f}% | 现持仓{n_hold}股 {avg_hold:+.2f}%")
-    for line in swap_alerts + rotate_alerts + buy_alerts:
-        print("  ", line)
+    print(f"[INFO] 核心{n_c5}股 {avg_c5:+.2f}% | 精选{n_etf}ETF {avg_etf:+.2f}% | 现持仓{n_hold}股 {avg_hold:+.2f}% | 异动{len(anomalies)}条")
+    for a in anomalies:
+        print(f"  [{a['tag']}] {a['name']}({a['price']}/{a['chg_pct']:+.2f}%) {a['msg']}")
 
     if not dry_run:
         DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
