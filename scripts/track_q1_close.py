@@ -50,27 +50,36 @@ def fetch_tencent_quotes(stocks):
 
     quotes = {}
     for line in raw.strip().splitlines():
-        m = re.match(r'v_([a-z]{2}\d{6})="(.*)";', line.strip())
+        m = re.match(r'v_(us[A-Za-z.]+|hk\d{5}|[a-z]{2}\d{6})="(.*)";', line.strip())
         if not m or not m.group(2):
             continue
         key, body = m.group(1), m.group(2)
         p = body.split("~")
-        if len(p) < 38:
+        if len(p) < 35:
             continue
         price = float(p[3] or 0)
         prev_close = float(p[4] or 0)
         chg_pct = float(p[32] or 0)
-        amount_wan = float(p[37] or 0)
+        amt_raw = float(p[37] or 0) if len(p) > 37 and p[37] else 0.0
+        if key.startswith("us"):
+            amount_yi = round(amt_raw / 1e8, 2) if amt_raw > 1e6 else round(amt_raw / 10000.0, 2)
+        elif key.startswith("hk"):
+            amount_yi = round(amt_raw / 1e8, 2) if amt_raw > 1e6 else round(amt_raw / 10000.0, 2)
+        else:
+            amount_yi = round(amt_raw / 10000.0, 2)
         raw_dt = p[30] or ""
-        date_str = f"{raw_dt[:4]}-{raw_dt[4:6]}-{raw_dt[6:8]}" if len(raw_dt) >= 8 else ""
-        time_str = f"{raw_dt[8:10]}:{raw_dt[10:12]}" if len(raw_dt) >= 12 else ""
+        if key.startswith(("sh", "sz")) and len(raw_dt) >= 12 and raw_dt[:8].isdigit():
+            date_str = f"{raw_dt[:4]}-{raw_dt[4:6]}-{raw_dt[6:8]}"
+            time_str = f"{raw_dt[8:10]}:{raw_dt[10:12]}"
+        else:
+            date_str, time_str = "", ""
         if price > 0:
             if chg_pct == 0 and prev_close > 0:
                 chg_pct = round((price - prev_close) / prev_close * 100, 2)
             quotes[key] = {
-                "close": round_px(price, key[2:]),
+                "close": round_px(price, key[2:]) if key.startswith(("sh", "sz")) else round(price, 2),
                 "chg_pct": round(chg_pct, 2),
-                "amount_yi": round(amount_wan / 10000.0, 2),
+                "amount_yi": amount_yi,
                 "date": date_str,
                 "time": time_str,
             }
@@ -215,8 +224,17 @@ def main():
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     core_stocks = data.get("stocks", [])
     full_stocks = data.get("full_portfolio", [])
-    unique_stocks = dedupe_stocks([core_stocks, full_stocks])
-    quotes = fetch_quotes_with_fallback(unique_stocks)
+    us_core = data.get("us_core", [])
+    hk_core = data.get("hk_core", [])
+    unique_cn = dedupe_stocks([core_stocks, full_stocks])
+    quotes = fetch_quotes_with_fallback(unique_cn)
+    if us_core or hk_core:
+        try:
+            global_quotes = fetch_tencent_quotes(us_core + hk_core)
+            quotes.update(global_quotes)
+            print(f"[INFO] 美港股行情同步: {len(global_quotes)}/{len(us_core)+len(hk_core)}只")
+        except Exception as exc:
+            print(f"[WARN] 美港股行情拉取失败(保留上次数据): {exc}")
 
     dates, times = [], []
     updated_core, updated_full = 0, 0
@@ -258,6 +276,16 @@ def main():
         elif "低吸" in s["signal"] or "压力位" in s["signal"]:
             buy_alerts.append(f"{s['name']}({px_fmt}/{s['chg_pct']:+.2f}%) {s['signal']}")
 
+    for s in us_core + hk_core:
+        q = quotes.get(f"{s['market']}{s['code']}")
+        if not q:
+            continue
+        s["close"] = q["close"]
+        s["chg_pct"] = q["chg_pct"]
+        if q.get("amount_yi"):
+            s["amount_yi"] = q["amount_yi"]
+        s["signal"] = calc_signal(s)
+
     latest_date = max(dates) if dates else datetime.now(BJT).strftime("%Y-%m-%d")
     latest_time = max(times) if times else datetime.now(BJT).strftime("%H:%M")
     phase = "收盘" if latest_time >= "15:00" else ("午盘" if "11:29" <= latest_time <= "13:00" else "盘中")
@@ -285,16 +313,19 @@ def main():
     if buy_alerts:
         tips.append("⭐ 支撑/压力触发：" + "；".join(buy_alerts[:4]))
     if not tips:
-        tips.append("5股+3ETF全部绿灯运行，严守强支撑与15%现金纪律！")
+        tips.append("6股+3ETF全部绿灯运行，严守强支撑与15%现金纪律！")
     tip_text = " | ".join(tips)
 
     anomalies = []
-    for s in full_stocks:
+    for s in full_stocks + us_core + hk_core:
         p = s["close"]
         chg = s["chg_pct"]
         grp = s.get("group", "")
+        mkt = s.get("market", "")
         is_etf = str(s["code"]).startswith(("159", "51", "56", "58"))
-        px_fmt = f"{p:.3f}" if (is_etf or p < 2) else f"{p:.2f}"
+        cur_pfx = "$" if mkt == "us" else ("HK$" if mkt == "hk" else "")
+        mkt_tag = "🇺🇸" if mkt == "us" else ("🇭🇰" if mkt == "hk" else "")
+        px_fmt = f"{cur_pfx}{p:.3f}" if (is_etf or p < 2) else f"{cur_pfx}{p:.2f}"
         s_sup = s.get("strong_sup") or s.get("stop_loss") or 0
         w_sup = s.get("weak_sup") or s.get("sup_high") or 0
         w_res = s.get("weak_res") or s.get("res_low") or 0
@@ -304,12 +335,12 @@ def main():
         if p <= s_sup and s_sup > 0:
             anomalies.append({
                 "level": "danger",
-                "tag": "🔴 破强支撑异动",
+                "tag": f"🔴 {mkt_tag}破强支撑异动",
                 "name": s["name"],
                 "code": s["code"],
                 "price": px_fmt,
                 "chg_pct": chg,
-                "msg": f"现价 {px_fmt} 跌破强支撑 {s_sup}！触发止损/1换1换仓预警，建议切换→{swap_to}。"
+                "msg": f"现价 {px_fmt} 跌破强支撑 {cur_pfx}{s_sup}！触发止损/换仓预警，建议切换→{swap_to}。"
             })
         elif grp == "holding_rotate" and p >= (s.get("res_low") or w_res):
             anomalies.append({
@@ -324,42 +355,42 @@ def main():
         elif chg <= -3.5:
             anomalies.append({
                 "level": "danger",
-                "tag": "⚡ 急跌异动预警",
+                "tag": f"⚡ {mkt_tag}急跌异动预警",
                 "name": s["name"],
                 "code": s["code"],
                 "price": px_fmt,
                 "chg_pct": chg,
-                "msg": f"单日急跌 {chg:+.2f}%（收 {px_fmt}），紧盯强支撑 {s_sup}，严禁盲目抄底，先核查消息面与资金流向！"
+                "msg": f"单日急跌 {chg:+.2f}%（现价 {px_fmt}），紧盯强支撑 {cur_pfx}{s_sup}，严禁盲目抄底！"
             })
         elif chg >= 4.0 or (is_etf and chg >= 2.5):
             anomalies.append({
                 "level": "hot",
-                "tag": "🚀 放量急涨异动",
+                "tag": f"🚀 {mkt_tag}放量急涨异动",
                 "name": s["name"],
                 "code": s["code"],
                 "price": px_fmt,
                 "chg_pct": chg,
-                "msg": f"单日大涨 {chg:+.2f}%（收 {px_fmt}，额 {s.get('amount_yi', '-')}亿），严禁次日早盘情绪追高，回踩弱支撑 {w_sup} 附近再分批！"
+                "msg": f"单日大涨 {chg:+.2f}%（现价 {px_fmt}），严禁次日早盘情绪追高，回踩弱支撑 {cur_pfx}{w_sup} 附近再分批！"
             })
-        elif grp in ("holding_keep", "rec_domestic", "rec_etf") and p >= w_res and w_res > 0:
+        elif grp in ("holding_keep", "rec_domestic", "rec_etf", "us_core", "hk_core") and p >= w_res and w_res > 0:
             anomalies.append({
                 "level": "hot",
-                "tag": "🔥 触及弱压力区",
+                "tag": f"🔥 {mkt_tag}触及弱压力区",
                 "name": s["name"],
                 "code": s["code"],
                 "price": px_fmt,
                 "chg_pct": chg,
-                "msg": f"现价 {px_fmt} 逼近弱压力 {w_res}（强压 {s_res}），关注量能能否有效放量突破，滞涨可先锁部分利润。"
+                "msg": f"现价 {px_fmt} 逼近弱压力 {cur_pfx}{w_res}（强压 {cur_pfx}{s_res}），关注放量突破或先锁部分利润。"
             })
         elif grp in ("holding_keep", "rec_domestic", "rec_etf") and p <= (s.get("sup_high") or w_sup) and w_sup > 0:
             anomalies.append({
                 "level": "buy",
-                "tag": "⭐ 落入支撑低吸区",
+                "tag": f"⭐ {mkt_tag}落入支撑低吸区",
                 "name": s["name"],
                 "code": s["code"],
                 "price": px_fmt,
                 "chg_pct": chg,
-                "msg": f"现价 {px_fmt} 回踩至弱支撑 {w_sup} 附近（强支撑 {s_sup}），符合分批建仓/加仓条件，守强支撑即可。"
+                "msg": f"现价 {px_fmt} 回踩至弱支撑 {cur_pfx}{w_sup} 附近（强支撑 {cur_pfx}{s_sup}），符合分批建仓/加仓条件，守强支撑即可。"
             })
 
     # Sort anomalies by severity: danger -> warn -> hot -> buy
