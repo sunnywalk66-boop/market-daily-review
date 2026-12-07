@@ -26,8 +26,9 @@ INDEX_HTML_FILE = ROOT / "index.html"
 BJT = timezone(timedelta(hours=8))
 
 
-def round_px(val):
-    return round(float(val), 3) if float(val) < 2.0 else round(float(val), 2)
+def round_px(val, code=""):
+    is_etf = str(code).startswith(("159", "51", "56", "58"))
+    return round(float(val), 3) if (is_etf or float(val) < 2.0) else round(float(val), 2)
 
 
 def dedupe_stocks(stock_lists):
@@ -67,7 +68,7 @@ def fetch_tencent_quotes(stocks):
             if chg_pct == 0 and prev_close > 0:
                 chg_pct = round((price - prev_close) / prev_close * 100, 2)
             quotes[key] = {
-                "close": round_px(price),
+                "close": round_px(price, key[2:]),
                 "chg_pct": round(chg_pct, 2),
                 "amount_yi": round(amount_wan / 10000.0, 2),
                 "date": date_str,
@@ -103,7 +104,7 @@ def fetch_sina_quotes(stocks):
         if price > 0 and prev_close > 0:
             chg_pct = round((price - prev_close) / prev_close * 100, 2)
             quotes[key] = {
-                "close": round_px(price),
+                "close": round_px(price, key[2:]),
                 "chg_pct": chg_pct,
                 "amount_yi": round(amount, 2),
                 "date": date_str,
@@ -134,7 +135,7 @@ def fetch_eastmoney_quotes(stocks):
         amt = item.get("f6")
         if isinstance(price, (int, float)) and price > 0:
             quotes[f"{mkt}{code}"] = {
-                "close": round_px(price),
+                "close": round_px(price, code),
                 "chg_pct": round(float(chg or 0), 2),
                 "amount_yi": round(float(amt or 0) / 1e8, 2),
                 "date": today_str,
@@ -248,7 +249,8 @@ def main():
         if q.get("time"):
             times.append(q["time"])
         updated_full += 1
-        px_fmt = f"{s['close']:.3f}" if s["close"] < 2 else f"{s['close']:.2f}"
+        is_etf = str(s["code"]).startswith(("159", "51", "56", "58"))
+        px_fmt = f"{s['close']:.3f}" if (is_etf or s["close"] < 2) else f"{s['close']:.2f}"
         if "红灯破位" in s["signal"] or "破位急跌" in s["signal"]:
             swap_alerts.append(f"{s['name']}({px_fmt}/{s['chg_pct']:+.2f}%) {s['signal']}")
         elif "抵达换仓" in s["signal"]:
@@ -262,13 +264,13 @@ def main():
     now_label = f"{latest_date} {latest_time} ({phase})"
     data["meta"]["as_of"] = now_label
 
-    dom_core = [x for x in full_stocks if x.get("group") == "rec_domestic" or x.get("code") in ("002371", "300124")]
+    core5 = [x for x in full_stocks if x.get("group") in ("holding_keep", "rec_domestic")]
+    etf3 = [x for x in full_stocks if x.get("group") == "rec_etf"]
     hold_stocks = [x for x in full_stocks if x.get("holding")]
-    avg_dom = round(sum(x["chg_pct"] for x in dom_core) / max(1, len(dom_core)), 2)
+    avg_c5 = round(sum(x["chg_pct"] for x in core5) / max(1, len(core5)), 2)
+    avg_etf = round(sum(x["chg_pct"] for x in etf3) / max(1, len(etf3)), 2)
     avg_hold = round(sum(x["chg_pct"] for x in hold_stocks) / max(1, len(hold_stocks)), 2)
-    n_hold = len(hold_stocks)
-    n_full = len(full_stocks)
-    n_dom = len(dom_core)
+    n_c5, n_etf, n_hold, n_full = len(core5), len(etf3), len(hold_stocks), len(full_stocks)
 
     top_up = sorted(full_stocks, key=lambda x: x["chg_pct"], reverse=True)[:3]
     top_dn = sorted(full_stocks, key=lambda x: x["chg_pct"])[:2]
@@ -283,7 +285,7 @@ def main():
     if buy_alerts:
         tips.append("⭐ 支撑/压力触发：" + "；".join(buy_alerts[:4]))
     if not tips:
-        tips.append("终极5股核心绿灯持股，严控最多5只股票+15%现金，借12/9议息黄金坑配齐！")
+        tips.append("5股+3ETF全部绿灯运行，严守强支撑与15%现金纪律！")
     tip_text = " | ".join(tips)
 
     logs = [x for x in data.get("daily_logs", []) if x.get("date") != latest_date]
@@ -291,15 +293,15 @@ def main():
         0,
         {
             "date": latest_date,
-            "hot_sector": f"国产主线{n_dom}核 {avg_dom:+.2f}% | 现持仓{n_hold}股 {avg_hold:+.2f}%",
-            "summary": f"{n_full}股精简雷达体检：国产主线{n_dom}核均值 {avg_dom:+.2f}%、现持仓{n_hold}股均值 {avg_hold:+.2f}%。领涨：{up_str}；回撤：{dn_str}。",
+            "hot_sector": f"核心{n_c5}股 {avg_c5:+.2f}% | 精选{n_etf}ETF {avg_etf:+.2f}%",
+            "summary": f"{n_full}标的收盘体检：核心{n_c5}股均值 {avg_c5:+.2f}%、精选{n_etf}ETF均值 {avg_etf:+.2f}%、现持仓{n_hold}股均值 {avg_hold:+.2f}%。领涨：{up_str}；回撤：{dn_str}。",
             "action_tip": tip_text,
         },
     )
     data["daily_logs"] = logs[:45]
 
-    print(f"[INFO] 更新完成 核心{updated_core}/{len(core_stocks)} | 全量{n_full}股 {updated_full}/{n_full} ({now_label})")
-    print(f"[INFO] 国产替代{n_dom}核 {avg_dom:+.2f}% | 现持仓{n_hold}股 {avg_hold:+.2f}%")
+    print(f"[INFO] 更新完成 核心{updated_core}/{len(core_stocks)} | 全量{n_full}标的 {updated_full}/{n_full} ({now_label})")
+    print(f"[INFO] 核心{n_c5}股 {avg_c5:+.2f}% | 精选{n_etf}ETF {avg_etf:+.2f}% | 现持仓{n_hold}股 {avg_hold:+.2f}%")
     for line in swap_alerts + rotate_alerts + buy_alerts:
         print("  ", line)
 
