@@ -273,6 +273,13 @@
     }
 
     footer { text-align: center; font-size: 11.5px; color: var(--muted); padding: 20px 12px 10px; }
+      .cal-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;}
+    .cal-head{margin-bottom:4px;}
+    .cal-head div{text-align:center;font-size:11px;font-weight:700;color:var(--muted);}
+    .cal-cell{min-height:54px;border-radius:10px;padding:4px 5px;display:flex;flex-direction:column;gap:1px;font-size:10px;line-height:1.25;cursor:pointer;overflow:hidden;box-sizing:border-box;}
+    .cal-cell .cal-d{font-size:12px;font-weight:800;color:var(--text);}
+    .cal-cell .cal-ev{font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .cal-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px;vertical-align:-1px;}
   </style>
 </head>
 <body>
@@ -324,7 +331,7 @@
         <a href="#s-index" class="chip">📊大盘/成交</a>
         <a href="#s-4beacons" class="chip">🧭四大风向标</a>
         <a href="#s-ssf-watch" class="chip">🛡️社保10核心股</a>
-        <a href="#s-plan" class="chip">📅12/09 FOMC夜</a>
+        <a href="#s-plan" class="chip" style="background:var(--blue-bg);color:var(--blue);">🗓️日历推演</a>
         <a href="#s-teach" class="chip" style="background:var(--up-bg);color:var(--up);">🎓价格行为学</a>
       </div>
     </div>
@@ -1162,25 +1169,45 @@
         </div>
       </section>
 
-      <!-- 八、跨月主线（2026.11 → 2027.03） & 未来3天推演 -->
+      <!-- 八、🗓️ 日历推演（只做 2026.12 → 2027.01 → 2027.02 年前行情 · 未来3天详推 + 其余粗推 · 每日收盘滚动更新） -->
       <section id="s-plan">
         <div class="sec-header">
-          <div class="sec-eyebrow">NEXT KEY EVENTS &amp; TACTICAL ROADMAP · 2026-12-09 → 12-18</div>
-          <h2 class="sec-h2">📅 明日周三 12/09 决战日历（FOMC 议息夜 + NVDA 10-Q）&amp; 操作铁律</h2>
+          <div class="sec-eyebrow" id="cal-eyebrow">CALENDAR PROJECTION · 每日 16:00 收盘后滚动更新</div>
+          <h2 class="sec-h2">🗓️ 日历推演：12月 → 2027年1月 → 2月年前行情</h2>
         </div>
 
-        <div class="grid cols-4 cols-2-mob" style="margin-bottom:12px;">
-          <div class="card card-tight" style="border:1.5px solid var(--down);"><span class="tag t-down">周三 12/09 双雷夜!</span><div style="font-size:12px;color:var(--text-2);margin-top:6px;"><b>明晚 FOMC 利率决议+2027点阵图</b> + <b>NVDA 10-Q 截止日</b>！A股早盘忌追高，高抛1/3控仓至 <b>70%–75%</b> 留足现金！</div></div>
-          <div class="card card-tight" style="border:1.5px solid var(--up);"><span class="tag t-up">周四 12/10 落地变盘!</span><div style="font-size:12px;color:var(--text-2);margin-top:6px;">议息靴子落地 + TSLA Cybercab 催化！若借鹰派点阵图低开，直接用预留现金抄底 <b>跨年10大猛虎 + 588780</b>！</div></div>
-          <div class="card card-tight" style="border:1.5px solid var(--blue);"><span class="tag t-blue">周一 12/14 588780调样!</span><div style="font-size:12px;color:var(--text-2);margin-top:6px;">您持有的 <b>588780 科创芯片设计ETF</b> 迎来半年度指数定期调样生效，关注新晋科创芯片设计龙头纳入催化！</div></div>
-          <div class="card card-tight"><span class="tag t-warn">12/18 富时A50生效</span><div style="font-size:12px;color:var(--text-2);margin-top:6px;">富时A50剔除兆易/胜宏落地出清；盯紧归队雷达：<b>海光(2/3天)、兆易/紫金(1/3天)</b> 满 3 连买自动归队！</div></div>
+        <!-- A. 未来3天详细推演 -->
+        <div class="card" style="border:1.5px solid var(--blue);margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+            <strong style="font-size:15.5px;">🔭 未来3个交易日详细推演</strong>
+            <span class="tag t-blue mono" id="cal-asof">--</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;" id="cal-base-line">--</div>
+          <div id="cal-detail-tabs" class="chip-scroller" style="padding:0 0 10px;"></div>
+          <div id="cal-detail-body"></div>
         </div>
 
-        <div class="grid cols-3">
-          <div class="card" style="border:1.5px solid var(--up);"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>基准：周三冲高回踩 3,615–3,630 蓄势</b><span class="tag t-up mono">55%</span></div><div style="font-size:12.5px;color:var(--text-2);">今日阳包阴情绪暴冲至 62 分，明日 12/09 议息前大盘温和换手消化浮筹；盯 <b>润和软件 (39.5-40.5)、北方华创 (525-532)、精测电子 (112-115)、盛达资源 (26.2-26.8)</b> 回踩低吸，严禁追高连板股！</div></div>
-          <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>强势：今晚美股反攻 → 明早高开冲 3,660</b><span class="tag t-blue mono">25%</span></div><div style="font-size:12.5px;color:var(--text-2);">若今晚纳指 QQQ 站回 620+ 带动明日高开，<b>千万别追高</b>，借冲高把今日已爆赚的 <b>瑞芯微 / 拓维 / 盛达 / 招金</b> 高抛 1/3 锁定利润，等周四议息落地回接！</div></div>
-          <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>弱势：NVDA 10-Q 爆雷 → 回踩 3,590</b><span class="tag t-down mono">20%</span></div><div style="font-size:12.5px;color:var(--text-2);">若海外算力再出黑天鹅引发急杀，反而再次利好 <b>国产替代（588780 + 北方华创 + 精测 + 瑞芯微）+ 贵金属（盛达资源/招金）</b>，急杀即是绝佳二次黄金坑！</div></div>
+        <!-- B. 月历推演（12月 / 1月 / 2月年前） -->
+        <div class="card" style="margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+            <strong style="font-size:15.5px;">📆 月历推演（点日期看当日推演）</strong>
+            <span class="tag t-warn">粗推·按周滚动修正</span>
+          </div>
+          <div id="cal-month-tabs" class="chip-scroller" style="padding:0 0 8px;"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin-bottom:8px;">
+            <span><i class="cal-dot" style="background:var(--up);"></i>偏强</span>
+            <span><i class="cal-dot" style="background:var(--orange);"></i>震荡</span>
+            <span><i class="cal-dot" style="background:var(--down);"></i>偏弱</span>
+            <span><i class="cal-dot" style="background:var(--muted);"></i>休市</span>
+            <span><b class="blue">★</b>未来3天</span>
+            <span>灰底=已收盘(实际涨跌)</span>
+          </div>
+          <div class="cal-grid cal-head"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div></div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div id="cal-day-detail" class="inset-box" style="margin-top:10px;font-size:12.5px;"></div>
+          <div id="cal-month-summary" style="margin-top:10px;"></div>
         </div>
+        <div style="font-size:10.5px;color:var(--muted);text-align:center;margin-bottom:4px;">推演为概率情景，非投资建议；节假日/会议日期标「预计」者以官方公告为准。</div>
       </section>
 
       <!-- 九、每日中长线系统教学：价格行为学（Price Action）+ 每日2只真实股票K线案例 + 交互测验 -->
@@ -2288,6 +2315,246 @@ const Q1_PLAN_DATA = {"meta": {"title": "2026.12—2027.02 实盘最新持仓（
       }
     }
 
+    /* ====================== 🗓️ 日历推演（12月 → 2027.01 → 2027.02年前）· 每日收盘滚动更新 ====================== */
+    const CAL_FORECAST = {
+      asof: '2026-12-08 16:50 BJT',
+      base: '基准：沪指 12/08 收 3,639.60 (+1.08% 阳包阴) · 情绪 62 · 成交 1.56万亿 · 关键位：上周五收 3,618.7（周线保阳线）/ 12/07 低点 3,578（防守线）/ 12/02 高点 3,682.6（突破线）',
+      detail: [
+        { d: '2026-12-09', wd: '周三', title: 'FOMC 议息夜 · 冲高回踩蓄势', bias: 'flat', biasTxt: '震荡蓄势', range: '3,615 – 3,665', vol: '1.45–1.55万亿',
+          events: [
+            ['全天', 'FOMC 议息第 2 日，决议在 BJT 12/10 周四 03:00（市场定价 95% 加息 25bp 至 4.00%–4.25%）'],
+            ['美东盘后', 'NVDA 10-Q 截止日：董事会考虑再度延期，A股海外链继续回避'],
+            ['A股', '588780 指数调样生效前第 3 个交易日；主力雷达今日踢出 10 只净流出股（宁德/长城/神码/茅台等）']
+          ],
+          sc: [
+            ['基准', 55, 'flat', '早盘惯性冲高 3,650–3,660 后回踩 3,615–3,630 缩量消化浮筹，收小阴/小阳十字星。'],
+            ['强势', 25, 'up', '今晚纳指 QQQ 站回 620+ → 高开直冲 3,665–3,680；千万别追，借冲高高抛已爆赚品种。'],
+            ['弱势', 20, 'down', 'NVDA 10-Q 再延期引发海外算力急杀 → 回踩 3,590–3,600；国产替代+贵金属反而是二次黄金坑。']
+          ],
+          plan: '仓位 <b>70%–75%</b>，留 25% 现金给周四议息落地。<b>09:30–10:00 冲高</b>把今日涨停/大涨的 <b>瑞芯微 / 拓维信息 / 盛达资源</b> 高抛 1/3；<b>13:30 后回踩</b>低吸，不追连板。',
+          watch: '润和软件 39.5–40.5 · 精测电子 112–115 · 盛达资源 26.2–26.8 · 北方华创 525–532（今日主力 −1.71 亿已被雷达踢出，只在支撑位接，不加重仓）· 588780 回踩 0.72 附近接',
+          risk: '收盘跌破 <b>3,600</b>（12/07 收盘）→ 仓位降至 60%，等周四再接。'
+        },
+        { d: '2026-12-10', wd: '周四', title: '议息靴子落地 · 变盘日', bias: 'flat', biasTxt: '变盘·先抑后扬', range: '3,600 – 3,680', vol: '1.5–1.7万亿',
+          events: [
+            ['03:00', 'FOMC 利率决议 + 2027 点阵图；03:30 鲍威尔记者会'],
+            ['09:30', '中国 11 月 CPI / PPI（预计本周公布，以统计局为准）'],
+            ['21:30', '美国 11 月 CPI；同日黄仁勋出席众议院情报委员会闭门作证（美东时间）'],
+            ['催化', 'TSLA Cybercab 量产预期 → 国产机器人/端侧链（拓斯达 / 柯力传感 / 瑞芯微）']
+          ],
+          sc: [
+            ['基准', 45, 'flat', '加息符合预期、点阵图中性 → 小幅低开后翻红，3,630–3,670 震荡，国产设备/软件领涨。'],
+            ['弱势', 35, 'down', '点阵图暗示 2027 还要加息（鹰派）→ 低开探 3,600–3,610，日内是全周最佳抄底点。'],
+            ['强势', 20, 'up', '鲍威尔暗示暂停加息（鸽派）→ 放量突破 3,682 前高，冲 3,700。']
+          ],
+          plan: '<b>鹰派低开 = 抄底日</b>：用预留的 25% 现金分两笔（10:00 / 14:30）买回 <b>588780 + 跨年10大猛虎</b>中回踩到支撑位的品种，仓位补到 <b>85%</b>。符合预期高开则只做 T 不加仓。<b>晚上 21:30 美 CPI 前不追高。</b>',
+          watch: '588780 · 北方华创 · 精测电子 · 瑞芯微 · 拓斯达 · 盛达资源（同步看 COMEX 白银能否守住 MA20 $45.66）',
+          risk: '若跌破 <b>3,578</b>（12/07 低点）且放量 → 不抄底，等周五确认。'
+        },
+        { d: '2026-12-11', wd: '周五', title: '周线收官 · 调样前夜 · 偏强', bias: 'up', biasTxt: '震荡偏强', range: '3,630 – 3,700', vol: '1.5–1.6万亿',
+          events: [
+            ['全天', '科创 50 / 科创芯片设计指数调样生效前最后交易日（12/14 周一生效），被动资金尾盘调仓'],
+            ['预计', '中国 11 月社融 / 信贷数据（12/10–12/15 窗口）'],
+            ['外围', '消化美国 11 月 CPI；周末中央经济工作会议预期升温（预计下周，以官宣为准）']
+          ],
+          sc: [
+            ['基准', 55, 'up', '议息+CPI 双靴子落地，周五收阳，周线站上 3,618.7 收阳线，指数 3,650–3,680。'],
+            ['震荡', 30, 'flat', '美 CPI 偏热 → 早盘回落 3,630 后尾盘被动资金拉回，周线小阳。'],
+            ['弱势', 15, 'down', '外围双杀 → 周线收阴跌回 3,600 下方，跨年行情推迟至中央经济工作会议后。']
+          ],
+          plan: '尾盘 <b>14:30 若站稳 3,650</b> → 仓位加回 <b>85%–90%</b> 持股过周末，博下周 588780 调样 + 中央经济工作会议双催化；若收在 3,620 下方则维持 75% 不加。',
+          watch: '588780（调样前夜持有）· 润和软件 / 拓维信息（国产软件）· 三只松鼠（消费弹性，年货节预期）· 长川科技 / 常山北明（雷达≥3日连买归队）',
+          risk: '本周三天共同防守线 <b>3,578</b>；跌破即降至 60% 仓位。'
+        }
+      ],
+      months: [
+        { key: '2026-12', label: '12月', tag: '震荡上行', tone: 'up',
+          title: '12月：FOMC 变盘 → 中央经济工作会议主升 → 跨年行情启动',
+          range: '3,580 – 3,760', pos: '75% → 90%',
+          theme: '纯国产替代（半导体设备 / 国产软件 / 端侧芯片）+ 588780 + 贵金属（只盯盛达资源）+ 消费弹性（三只松鼠）',
+          risk: 'FOMC 鹰派点阵图；NVDA 10-Q 再延期 / 黄仁勋作证；12/28 出口管制生效前避险',
+          weeks: [
+            ['第1周 12/01–12/04', 'past', '实际：高位分歧 3,682 → 3,619，四天三阴（已收盘）'],
+            ['第2周 12/07–12/11', 'flat', '探底 3,578 后阳包阴；FOMC + NVDA 双雷周，周四鹰派低开 = 全月最佳加仓窗'],
+            ['第3周 12/14–12/18', 'up', '588780 调样生效 + 中央经济工作会议（预计）定调新质生产力 → 国产链主升，冲 3,700+'],
+            ['第4周 12/21–12/25', 'flat', 'LPR + 圣诞外资休假，量能萎缩，高位震荡消化，按计划调仓'],
+            ['第5周 12/28–12/31', 'up', '12/29 第 63 号出口管制生效强化国产替代 + 年末排名战，收官日大概率收阳迎跨年']
+          ] },
+        { key: '2027-01', label: '2027年1月', tag: '前高后低·V型', tone: 'flat',
+          title: '1月：开门红 + CES 冲高 → 中旬年报排雷回调 → 月末议息落地见底',
+          range: '3,560 – 3,800', pos: '85% → 65% → 80%',
+          theme: '上旬 CES 端侧 AI / 机器人链（瑞芯微 / 拓斯达 / 柯力传感）→ 下旬切换业绩确定性（设备 / 软件订单兑现）',
+          risk: '年报业绩预告雷集中释放；限售解禁高峰；1/27 FOMC 议息（预计）',
+          weeks: [
+            ['第1周 01/04–01/08', 'up', '元旦后开门红 + 公募开年建仓 + CES 2027（预计 1/6 起），冲全年新高 3,750–3,800，高开不追'],
+            ['第2周 01/11–01/15', 'flat', '中国 12 月通胀/外贸数据 + 台积电 Q4 财报（预计）定调半导体资本开支，高位震荡分化'],
+            ['第3周 01/18–01/22', 'down', '年报预告密集期 + Q4 GDP + LPR，题材高位股回撤，仓位降至 65% 防雷'],
+            ['第4周 01/25–01/29', 'flat', 'FOMC 落地 + 年报预告截止（1/31，雷基本出清）→ 二次探底后见底回升，低吸布局红包行情']
+          ] },
+        { key: '2027-02', label: '2月年前', tag: '节前偏强', tone: 'up',
+          title: '2月年前：春节红包行情（2/1–2/4，预计 2/4 为节前最后交易日）',
+          range: '3,620 – 3,780', pos: '80% → 60%–70% 持股过节',
+          theme: '消费弹性（三只松鼠 / 春节消费）+ 588780 + 长线核心持股过节',
+          risk: '节前缩量；春节长假海外不确定性（美股照常交易）→ 控制持股过节比例',
+          weeks: [
+            ['节前周 02/01–02/04', 'up', '节前效应：前两天资金提前布局偏强；后两天持币过节、缩量，2/4 收盘前把仓位降至 60%–70%'],
+            ['02/05 起', 'off', '除夕（2/5）起春节休市，节后开市日以交易所公告为准']
+          ] }
+      ],
+      /* 每日粗推：b = up 偏强 / flat 震荡 / down 偏弱 / off 休市 / past 已收盘(a=实际涨跌%) / det 未来3天详推 */
+      days: {
+        '2026-12-01': { b: 'past', a: -0.58, ev: '高位分歧', n: '沪指收 3,653.22，自 3,674 高位回落。' },
+        '2026-12-02': { b: 'past', a: 0.40, ev: '冲3682', n: '盘中高点 3,682.58（本轮突破线），收 3,667.76。' },
+        '2026-12-03': { b: 'past', a: -0.10, ev: '黄仁勋听证', n: '黄仁勋参院听证日，收 3,664.02。' },
+        '2026-12-04': { b: 'past', a: -1.24, ev: '恒科调仓', n: '高开低走大阴线，收 3,618.69（周线保阳关键位）。' },
+        '2026-12-07': { b: 'past', a: -0.50, ev: '探底3578', n: '盘中探 3,578.00（本周防守线），收 3,600.62。' },
+        '2026-12-08': { b: 'past', a: 1.08, ev: '阳包阴', n: '阳包阴收 3,639.60，45/48 行业净流入 +561 亿，情绪 62（+38）。' },
+        '2026-12-09': { b: 'det', p: 'flat', ev: 'FOMC夜' },
+        '2026-12-10': { b: 'det', p: 'flat', ev: '议息落地' },
+        '2026-12-11': { b: 'det', p: 'up', ev: '周线收官' },
+        '2026-12-14': { b: 'up', ev: '588780调样', n: '科创芯片设计指数调样生效，588780 迎新晋龙头纳入；中央经济工作会议预期升温，国产链偏强。' },
+        '2026-12-15': { b: 'up', ev: '经济数据', n: '11 月工业/社零数据（预计）；中央经济工作会议窗口（预计本周，以官宣为准），新质生产力定调推升国产替代。' },
+        '2026-12-16': { b: 'up', ev: '经济工作会', n: '会议进行中，政策预期最浓，半导体设备/国产软件主升，指数冲 3,700。' },
+        '2026-12-17': { b: 'flat', ev: '通稿见光', n: '会议通稿落地后“见光”分化，高位题材兑现，低位国产设备/软件承接。' },
+        '2026-12-18': { b: 'flat', ev: 'A50+四巫日', n: '富时 A50 调整生效 + 美股四巫日，被动资金尾盘放量调仓；兆易被剔除出清后反成低吸点。' },
+        '2026-12-21': { b: 'flat', ev: 'LPR', n: '12 月 LPR 报价（20 日逢周日顺延，预计）；外资圣诞休假，量能回落至 1.2–1.3 万亿。' },
+        '2026-12-22': { b: 'flat', ev: '缩量整固', n: '高位缩量整固，去弱留强，红灯股按铁律换入替补。' },
+        '2026-12-23': { b: 'flat', ev: '缩量整固', n: '窄幅震荡，适合做 T 降成本，不追不杀。' },
+        '2026-12-24': { b: 'flat', ev: '平安夜', n: '美股/港股半日市，A股缩量窄幅震荡。' },
+        '2026-12-25': { b: 'flat', ev: '圣诞', n: '美股/港股休市，外资缺席、内资主导，小盘题材活跃。' },
+        '2026-12-28': { b: 'down', ev: '管制前避险', n: '12/29 第 63 号出口管制生效前夜，出口链/海外链避险；借跌低吸 588780 / 北方华创 / 精测。' },
+        '2026-12-29': { b: 'up', ev: '63号管制', n: '出口管制生效 → 国产替代逻辑强化，半导体设备/国产软件领涨。' },
+        '2026-12-30': { b: 'up', ev: '年末排名', n: '公募年末排名战 + 跨年资金提前布局，强势股加速。' },
+        '2026-12-31': { b: 'up', ev: '年末收官', n: '2026 收官日，大概率收阳迎跨年；港股半日市。' },
+        '2027-01-01': { b: 'off', ev: '元旦休市', n: '元旦休市。' },
+        '2027-01-04': { b: 'up', ev: '开门红', n: '2027 首个交易日，新年增量资金 + 公募开年建仓，历史开门红概率高；高开不追，回踩接。' },
+        '2027-01-05': { b: 'up', ev: 'CES前夜', n: 'CES 预热，端侧 AI / 机器人链提前抢跑。' },
+        '2027-01-06': { b: 'up', ev: 'CES开幕', n: 'CES 2027（预计 1/6 起，拉斯维加斯）：AI 终端/机器人/智驾催化，利好瑞芯微/拓斯达/柯力传感。' },
+        '2027-01-07': { b: 'flat', ev: 'CES发酵', n: '利好持续发酵但分化，冲高减仓 1/3。' },
+        '2027-01-08': { b: 'flat', ev: '周线兑现', n: 'CES 利好兑现 + 周五获利了结，题材高位降温。' },
+        '2027-01-11': { b: 'flat', ev: '通胀数据', n: '中国 12 月 CPI/PPI（预计本周），震荡。' },
+        '2027-01-12': { b: 'flat', ev: '高位震荡', n: '高位震荡，板块轮动加快。' },
+        '2027-01-13': { b: 'flat', ev: '外贸数据', n: '中国 12 月外贸数据（预计），出口链波动。' },
+        '2027-01-14': { b: 'flat', ev: '台积电财报', n: '台积电 Q4 财报（预计 1/14–1/15）定调 2027 资本开支，影响设备/存储情绪。' },
+        '2027-01-15': { b: 'flat', ev: '美财报季', n: '美股 Q4 财报季开启（大行打头阵），外围波动加大。' },
+        '2027-01-18': { b: 'down', ev: '年报预告', n: '年报业绩预告密集期，业绩雷集中释放，题材高位股回撤；同期解禁高峰（以实际为准）。' },
+        '2027-01-19': { b: 'down', ev: 'Q4 GDP', n: '中国 Q4 GDP 与 12 月经济数据（预计），利好兑现。' },
+        '2027-01-20': { b: 'down', ev: 'LPR', n: '1 月 LPR（预计），排雷继续，仓位降至 65%。' },
+        '2027-01-21': { b: 'down', ev: '排雷', n: '业绩不及预期个股补跌，只留预告大增的核心股。' },
+        '2027-01-22': { b: 'flat', ev: '缩量企稳', n: '缩量企稳，第一次试探性低吸。' },
+        '2027-01-25': { b: 'down', ev: '二次探底', n: 'FOMC 前避险 + 预告尾声，二次探底（目标 3,560–3,600）。' },
+        '2027-01-26': { b: 'down', ev: 'FOMC前夜', n: 'FOMC 议息首日（预计 1/26–27），观望。' },
+        '2027-01-27': { b: 'flat', ev: 'FOMC', n: '议息决议在 BJT 1/28 03:00（预计），日内缩量等待。' },
+        '2027-01-28': { b: 'up', ev: '议息落地', n: '靴子落地，见底回升，仓位补回 80%。' },
+        '2027-01-29': { b: 'up', ev: '预告截止', n: '年报预告截止（1/31 逢周日），利空出尽，布局春节红包行情。' },
+        '2027-02-01': { b: 'up', ev: '红包行情', n: '春节前最后一周，节前效应历史上涨概率较高，资金布局节后消费/科技。' },
+        '2027-02-02': { b: 'up', ev: '红包行情', n: '延续偏强，消费弹性股（三只松鼠）活跃。' },
+        '2027-02-03': { b: 'flat', ev: '节前减仓', n: '部分资金持币过节，量能萎缩，开始降仓。' },
+        '2027-02-04': { b: 'flat', ev: '年前收官', n: '预计为节前最后交易日（以交易所公告为准）：仓位降至 60%–70%，留 588780 + 长线核心持股过节。' },
+        '2027-02-05': { b: 'off', ev: '除夕休市', n: '除夕，春节休市开始。' }
+      }
+    };
+    let calMonth = '2026-12', calDetailIdx = 0, calSel = null;
+    const CAL_B = {
+      up: { c: 'var(--up)', bg: 'var(--up-bg)', t: '偏强', tag: 't-up' },
+      flat: { c: 'var(--orange)', bg: 'var(--orange-bg)', t: '震荡', tag: 't-warn' },
+      down: { c: 'var(--down)', bg: 'var(--down-bg)', t: '偏弱', tag: 't-down' },
+      off: { c: 'var(--muted)', bg: 'var(--seg-bg)', t: '休市', tag: 't-blue' }
+    };
+    function renderCalDetail(i) {
+      const tabs = document.getElementById('cal-detail-tabs'), body = document.getElementById('cal-detail-body');
+      if (!tabs || !body) return;
+      calDetailIdx = i;
+      const asof = document.getElementById('cal-asof'); if (asof) asof.textContent = '更新 ' + CAL_FORECAST.asof;
+      const bl = document.getElementById('cal-base-line'); if (bl) bl.textContent = CAL_FORECAST.base;
+      tabs.innerHTML = CAL_FORECAST.detail.map((x, k) => `<button onclick="renderCalDetail(${k})" class="chip${k === i ? ' active' : ''}">★ ${x.d.slice(5).replace('-', '/')} ${x.wd} · ${x.biasTxt}</button>`).join('');
+      const x = CAL_FORECAST.detail[i], B = CAL_B[x.bias];
+      body.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <b style="font-size:14.5px;">${x.d.slice(5).replace('-', '/')} ${x.wd} · ${x.title}</b>
+          <span class="tag ${B.tag}">${x.biasTxt}</span>
+        </div>
+        <div class="grid cols-2" style="gap:8px;margin-bottom:8px;">
+          <div class="inset-box" style="padding:8px 10px;"><div class="muted" style="font-size:11px;">沪指预测区间</div><div class="mono" style="font-size:15px;font-weight:800;color:${B.c};">${x.range}</div></div>
+          <div class="inset-box" style="padding:8px 10px;"><div class="muted" style="font-size:11px;">预计两市成交</div><div class="mono" style="font-size:15px;font-weight:800;">${x.vol}</div></div>
+        </div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:4px;">⏰ 关键事件（北京时间）</div>
+        <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:10px;">${x.events.map(e => `<div style="display:flex;gap:8px;font-size:12px;line-height:1.5;"><span class="mono" style="flex:0 0 58px;color:var(--blue);font-weight:700;">${e[0]}</span><span style="color:var(--text-2);">${e[1]}</span></div>`).join('')}</div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:4px;">🎲 三情景概率</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">${x.sc.map(s => `<div class="inset-box" style="padding:7px 10px;border-left:3px solid ${CAL_B[s[2]].c};">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;"><b style="font-size:12.5px;color:${CAL_B[s[2]].c};">${s[0]}</b><span class="mono" style="font-size:12px;font-weight:800;">${s[1]}%</span></div>
+            <div style="height:4px;border-radius:2px;background:var(--seg-bg);margin-bottom:4px;"><div style="height:4px;border-radius:2px;width:${s[1]}%;background:${CAL_B[s[2]].c};"></div></div>
+            <div style="font-size:12px;color:var(--text-2);line-height:1.5;">${s[3]}</div></div>`).join('')}</div>
+        <div class="inset-box" style="border-left:3px solid var(--blue);font-size:12.5px;line-height:1.6;margin-bottom:6px;"><b class="blue">🎯 操作剧本：</b>${x.plan}</div>
+        <div class="inset-box" style="font-size:12px;line-height:1.6;margin-bottom:6px;"><b>👀 盯盘低吸位：</b>${x.watch}</div>
+        <div class="inset-box" style="border-left:3px solid var(--down);font-size:12px;line-height:1.6;"><b class="down">🛡️ 风控线：</b>${x.risk}</div>`;
+    }
+    function renderCalMonth(key) {
+      const grid = document.getElementById('cal-grid'), tabs = document.getElementById('cal-month-tabs');
+      if (!grid || !tabs) return;
+      calMonth = key;
+      tabs.innerHTML = CAL_FORECAST.months.map(m => `<button onclick="renderCalMonth('${m.key}')" class="chip${m.key === key ? ' active' : ''}">${m.label} · ${m.tag}</button>`).join('');
+      if (!calSel || !calSel.startsWith(key)) {
+        const ks = Object.keys(CAL_FORECAST.days).filter(k => k.startsWith(key));
+        calSel = ks.find(k => CAL_FORECAST.days[k].b !== 'past') || ks[0];
+      }
+      const [Y, M] = key.split('-').map(Number);
+      const last = key === '2027-02' ? 5 : new Date(Y, M, 0).getDate();
+      let cells = [], first = true;
+      for (let d = 1; d <= last; d++) {
+        const dt = new Date(Y, M - 1, d), w = dt.getDay();
+        if (w === 0 || w === 6) continue;
+        if (first) { for (let k = 1; k < w; k++) cells.push('<div></div>'); first = false; }
+        const ds = `${Y}-${String(M).padStart(2, '0')}-${String(d).padStart(2, '0')}`, x = CAL_FORECAST.days[ds];
+        if (!x) { cells.push(`<div class="cal-cell" style="background:var(--seg-bg);opacity:.5;"><span class="cal-d">${d}</span></div>`); continue; }
+        let bg, bd = '1px solid transparent', mid = '', col = 'var(--text-2)';
+        if (x.b === 'past') { bg = 'var(--seg-bg)'; const c = x.a >= 0 ? 'var(--up)' : 'var(--down)'; mid = `<span class="mono" style="color:${c};font-weight:800;">${x.a >= 0 ? '+' : ''}${x.a.toFixed(2)}%</span>`; }
+        else if (x.b === 'det') { const B = CAL_B[x.p]; bg = B.bg; bd = '1.5px solid var(--blue)'; mid = `<span style="color:${B.c};font-weight:800;">★${B.t}</span>`; }
+        else { const B = CAL_B[x.b]; bg = B.bg; mid = `<span style="color:${B.c};font-weight:800;">${B.t}</span>`; if (x.b === 'off') col = 'var(--muted)'; }
+        const sel = calSel === ds ? 'box-shadow:0 0 0 2px var(--text) inset;' : '';
+        cells.push(`<div class="cal-cell" onclick="selectCalDay('${ds}')" style="background:${bg};border:${bd};${sel}"><span class="cal-d">${d}</span>${mid}<span class="cal-ev" style="color:${col};">${x.ev}</span></div>`);
+      }
+      grid.innerHTML = cells.join('');
+      const m = CAL_FORECAST.months.find(z => z.key === key), ms = document.getElementById('cal-month-summary');
+      if (ms && m) {
+        const T = CAL_B[m.tone];
+        ms.innerHTML = `<div class="inset-box" style="border-left:3px solid ${T.c};">
+          <b style="font-size:13.5px;">${m.title}</b>
+          <div class="grid cols-2" style="gap:6px;margin:8px 0;font-size:12px;">
+            <div><span class="muted">沪指推演区间</span><br/><b class="mono">${m.range}</b></div>
+            <div><span class="muted">仓位节奏</span><br/><b class="mono">${m.pos}</b></div>
+          </div>
+          <div style="font-size:12px;color:var(--text-2);line-height:1.6;margin-bottom:4px;"><b>主线：</b>${m.theme}</div>
+          <div style="font-size:12px;color:var(--text-2);line-height:1.6;margin-bottom:8px;"><b class="down">风险：</b>${m.risk}</div>
+          <div style="display:flex;flex-direction:column;gap:5px;">${m.weeks.map(w => { const c = w[1] === 'past' ? 'var(--muted)' : CAL_B[w[1]].c; return `<div style="font-size:12px;line-height:1.55;"><b style="color:${c};">• ${w[0]}</b>：<span style="color:var(--text-2);">${w[2]}</span></div>`; }).join('')}</div>
+        </div>`;
+      }
+      selectCalDay(calSel, true);
+    }
+    function selectCalDay(ds, noRerender) {
+      const box = document.getElementById('cal-day-detail'), x = CAL_FORECAST.days[ds];
+      if (!box || !x) return;
+      calSel = ds;
+      const dt = new Date(ds + 'T00:00:00'), wd = '日一二三四五六'[dt.getDay()];
+      const head = `<b style="font-size:13.5px;">${ds.slice(0, 4)}/${ds.slice(5).replace('-', '/')} 周${wd} · ${x.ev}</b>`;
+      if (x.b === 'det') {
+        const i = CAL_FORECAST.detail.findIndex(z => z.d === ds), D = CAL_FORECAST.detail[i], B = CAL_B[D.bias];
+        box.innerHTML = `${head} <span class="tag ${B.tag}">★ ${D.biasTxt}</span><div style="color:var(--text-2);margin-top:4px;line-height:1.6;">${D.title} · 沪指 <b class="mono">${D.range}</b>。<a href="#s-plan" onclick="renderCalDetail(${i})" class="blue" style="font-weight:700;">查看上方详细推演 ↑</a></div>`;
+      } else if (x.b === 'past') {
+        box.innerHTML = `${head} <span class="tag ${x.a >= 0 ? 't-up' : 't-down'} mono">实际 ${x.a >= 0 ? '+' : ''}${x.a.toFixed(2)}%</span><div style="color:var(--text-2);margin-top:4px;line-height:1.6;">${x.n}</div>`;
+      } else {
+        const B = CAL_B[x.b];
+        box.innerHTML = `${head} <span class="tag ${B.tag}">粗推·${B.t}</span><div style="color:var(--text-2);margin-top:4px;line-height:1.6;">${x.n}</div>`;
+      }
+      if (!noRerender) renderCalMonth(calMonth);
+    }
+    function renderCalendar() {
+      const eb = document.getElementById('cal-eyebrow');
+      if (eb) eb.textContent = 'CALENDAR PROJECTION · ' + CAL_FORECAST.asof + ' · 未来3天详推 + 12月/1月/2月年前粗推 · 每日收盘滚动';
+      renderCalDetail(0);
+      renderCalMonth('2026-12');
+    }
+
     window.addEventListener('load', () => {
       renderInstHub();
       renderCore4();
@@ -2302,6 +2569,7 @@ const Q1_PLAN_DATA = {"meta": {"title": "2026.12—2027.02 实盘最新持仓（
       renderQ1Allocation();
       renderQ1Roadmap();
       filterQ1Stocks('core');
+      renderCalendar();
       redrawAll();
     });
     window.addEventListener('resize', () => { clearTimeout(window._rt); window._rt = setTimeout(redrawAll, 100); });
