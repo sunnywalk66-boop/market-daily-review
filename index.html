@@ -316,18 +316,16 @@
         <a href="#live-afternoon" class="chip" style="background:var(--warn-bg);color:var(--orange);">🔮下午预测与操作</a>
       </div>
       <div id="chips-1600" class="chip-scroller">
-        <a href="#s-sentiment" class="chip accent">🌡️情绪 24分(近冰点)</a>
-        <a href="#s-q1-plan" class="chip" style="background:var(--up-bg);color:var(--up);">🏆主力10强换股!</a>
-        <a href="#s-hk" class="chip" style="background:var(--blue-bg);color:var(--blue);">🇭🇰恒科首日+0.95%破3502!</a>
-        <a href="#s-breaking-jensen" class="chip">⚡OpenAI冲击+国家队</a>
+        <a href="#s-sentiment" class="chip accent">🔥情绪 62分(+38!)</a>
+        <a href="#s-top20" class="chip" style="background:var(--up-bg);color:var(--up);">🏆主力10强换股!</a>
+        <a href="#s-hk" class="chip" style="background:var(--blue-bg);color:var(--blue);">🇭🇰港股5核心全红!</a>
+        <a href="#s-breaking-jensen" class="chip">🚨NVDA再延10-Q</a>
         <a href="#s-tldr" class="chip">⚡核心观点</a>
-        <a href="#s-index" class="chip">📊大盘/ETF</a>
+        <a href="#s-index" class="chip">📊大盘/成交</a>
         <a href="#s-4beacons" class="chip">🧭四大风向标</a>
-        <a href="#s-ssf-watch" class="chip">🛡️社保10核心股(5低吸)</a>
-        <a href="#s-kline" class="chip">📈龙头K线</a>
-        <a href="#s-plan" class="chip">📅非农+12/9黄金坑</a>
-        <a href="#s-teach" class="chip" style="background:var(--up-bg);color:var(--up);">🎓破位止损课</a>
-        <a href="#s-t0" class="chip" style="background:var(--blue-bg);color:var(--blue);">⚡兆易反T+10%</a>
+        <a href="#s-ssf-watch" class="chip">🛡️社保10核心股</a>
+        <a href="#s-plan" class="chip">📅12/09 FOMC夜</a>
+        <a href="#s-teach" class="chip" style="background:var(--up-bg);color:var(--up);">🎓价格行为学</a>
       </div>
     </div>
   </header>
@@ -1036,47 +1034,6 @@
         </div>
       </section>
 
-      <!-- 五、代表龙头 K 线图谱（Apple 横向滑动选股条 + 完美比例K线） -->
-      <section id="s-kline">
-        <div class="sec-header">
-          <div class="sec-eyebrow">INTERACTIVE 15-STOCK K-LINE · 2026-12-08 15:00 最新实盘均线重检</div>
-          <h2 class="sec-h2">15 只核心个股 K 线与 12/08 均线多头/破位全量体检（点击切换！）</h2>
-        </div>
-
-        <!-- 手机友好的横向滑动选股胶囊 -->
-        <div class="chip-scroller" id="stock-chips"></div>
-
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
-            <div style="min-width:0;">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <strong id="st-title" style="font-size:17px;">拓普集团</strong>
-                <span id="st-cat" class="tag t-blue">人形机器人</span>
-                <span id="st-patterns" style="display:flex;gap:4px;flex-wrap:wrap;"></span>
-              </div>
-              <div id="st-subtitle" class="mono muted" style="font-size:11.5px;margin-top:3px;"></div>
-            </div>
-            <div style="text-align:right;flex-shrink:0;" class="mono">
-              <div id="st-price" style="font-size:21px;font-weight:800;">52.92</div>
-              <div id="st-chg" class="up" style="font-size:12.5px;font-weight:700;">+10.00%</div>
-            </div>
-          </div>
-
-          <div class="chart-box"><canvas id="stockCanvas"></canvas></div>
-
-          <div class="grid cols-4 cols-2-mob" style="margin-top:12px;">
-            <div class="inset-box"><div class="muted" style="font-size:11px;">有效回踩支撑</div><div id="st-support" class="mono down" style="font-size:14px;font-weight:700;margin:2px 0;"></div><div id="st-support-rule" style="font-size:11px;color:var(--text-2);"></div></div>
-            <div class="inset-box"><div class="muted" style="font-size:11px;">压力位与强弱</div><div id="st-resist" class="mono" style="font-size:14px;font-weight:700;color:var(--orange);margin:2px 0;"></div><div id="st-resist-lvl" style="font-size:11px;color:var(--text-2);"></div></div>
-            <div class="inset-box"><div class="muted" style="font-size:11px;">中长线目标价</div><div id="st-target" class="mono up" style="font-size:14px;font-weight:700;margin:2px 0;"></div><div id="st-trapped" style="font-size:11px;color:var(--text-2);"></div></div>
-            <div class="inset-box"><div class="muted" style="font-size:11px;">量能与催化</div><div id="st-vol" class="mono" style="font-size:14px;font-weight:700;margin:2px 0;"></div><div id="st-catalyst" style="font-size:11px;color:var(--text-2);"></div></div>
-          </div>
-
-          <div class="inset-box" style="margin-top:10px;font-size:13px;color:var(--text-2);">
-            <b class="blue">🎓 选股教学：</b><span id="st-why"></span>
-          </div>
-        </div>
-      </section>
-
       <!-- 六、🎯 12月—明年Q1 精选6股实战手册（3只长线看2027下半年 + 3只中短线当下反弹王 + 每日红绿灯换股机制） -->
       <section id="s-q1-plan">
         <div class="sec-header">
@@ -1088,7 +1045,6 @@
         <div class="card" style="border:1.5px solid var(--blue);margin-bottom:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
             <span class="tag t-blue">🥧 55% 长线3股 + 35% 中短线3股 + 10% 机动现金</span>
-            <a href="./q1-2027-plan.html" style="color:var(--blue);font-size:12px;font-weight:700;text-decoration:none;">🧮 独立版做T计算器 →</a>
           </div>
           <p style="font-size:12.5px;color:var(--text-2);margin:0 0 10px;">
             <b>拒绝杂乱分散，严格执行「零科创688 + 去海外英伟达链 + 15:10 破位秒换股」纪律！</b> <b>12/08 16:00 最新实盘体检</b>：🟢 您持仓的 <b>588780 科创芯片设计ETF 暴涨 +4.40% (0.735)</b>、<b>北方华创 (+0.78% 踩520深V)</b>、<b>恒立液压 (+3.33% 冲99.16)</b>、<b>盛达资源 (+5.99% 主力+14.6%!)</b> 全线走强；🚨 <b>宁德时代 (-2.21%/-9.4亿) 与思源电气 (-8.84%/-5.0亿)</b> 已正式触发红牌踢出！</p>
@@ -1176,26 +1132,6 @@
             </div>
           </details>
         </div>
-
-        <!-- D. 6只精选核心股专属：波段 + 盘中如何做T 真实价位图解 -->
-        <div class="card" style="border:1.5px solid var(--up);">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-            <strong style="font-size:15.5px;">⚡ 6只精选股专属：波段 + 盘中做T真实价位模板</strong>
-            <span class="tag t-up">2/3底仓不动 · 1/3滚动降本</span>
-          </div>
-          <p style="font-size:12px;color:var(--text-2);margin:0 0 8px;">铁律：<b>① 长线 3 股（三花/华创/宁德）只做降本 T、绝不丢 2/3 底仓</b>；<b>② 中短线 3 股（兆易/中际/恒立）跌破红灯止损线立刻停 T 换股</b>；<b>③ 振幅 ≥2.5% 才动手！</b>点击 6 只股切换专属剧本：</p>
-          <div id="q1-t-tabs" class="chip-scroller" style="padding:0 0 10px;">
-            <button onclick="selectQ1TMode('sanhua')" id="q1t-sanhua" class="chip active">🏆三花·急杀正T</button>
-            <button onclick="selectQ1TMode('naura')" id="q1t-naura" class="chip">🏆华创·黄金坑T</button>
-            <button onclick="selectQ1TMode('catl')" id="q1t-catl" class="chip">🏆宁德·压舱网格T</button>
-            <button onclick="selectQ1TMode('giga')" id="q1t-giga" class="chip">⚡兆易·高换手反T</button>
-            <button onclick="selectQ1TMode('zhongji')" id="q1t-zhongji" class="chip">⚡中际·回购止跌T</button>
-            <button onclick="selectQ1TMode('hengli')" id="q1t-hengli" class="chip">⚡恒立·冲高反T</button>
-          </div>
-          <div style="font-weight:700;font-size:14px;margin-bottom:6px;" id="q1-t-title"></div>
-          <div class="chart-box"><canvas id="q1TCanvas"></canvas></div>
-          <div class="grid cols-3" id="q1-t-cards" style="margin-top:10px;"></div>
-        </div>
       </section>
 
       <!-- 七、🇭🇰 港股 & 恒生科技企稳专题 -->
@@ -1251,7 +1187,7 @@
       <section id="s-teach">
         <div class="sec-header">
           <div class="sec-eyebrow">PRICE ACTION ACADEMY · 价格行为学 + 每日2例裸K实战</div>
-          <h2 class="sec-h2">🎓 价格行为学教学 &amp; 实战裸K拆解 + 盘中做T特训（12/08 实盘版）</h2>
+          <h2 class="sec-h2">🎓 价格行为学教学 &amp; 实战裸K拆解（12/08 实盘版）</h2>
         </div>
 
         <!-- A. 价格行为学（Al Brooks 体系）4大核心铁律 -->
@@ -1301,70 +1237,6 @@
               <div id="pa-plan" style="font-size:12.5px;color:var(--text-2);"></div>
             </div>
           </div>
-        </div>
-
-        <!-- B2. 盘中做T实战特训课（分时黄线 + 量能 + 5m MACD 三合一傻瓜公式 + 11/24真实分时图解） -->
-        <div id="s-t0" class="card" style="margin-bottom:12px;border:1.5px solid var(--up);">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-            <strong style="font-size:15.5px;">⚡ 盘中做T（T+0）保姆级实战课：为什么学了分时/量能/MACD还是不会做T？</strong>
-            <span class="tag t-up">三合一机械公式</span>
-          </div>
-          <p style="font-size:12.5px;color:var(--text-2);margin:0 0 10px;">小白做 T 失败只有两个原因：<b>① 总想卖在最高点、买在最低点</b>；<b>② 没把分时黄线、量能和 5 分钟 MACD 绑成一个「满足就执行」的公式</b>。记住：做 T 的目标不是暴富，而是<b>用 1/3 底仓每天降本 1%~3%</b>！</p>
-
-          <!-- 1. 三合一傻瓜触发公式 -->
-          <div class="grid cols-2" style="margin-bottom:12px;">
-            <div class="inset-box" style="background:var(--up-bg);">
-              <div style="font-weight:700;font-size:13px;margin-bottom:5px;" class="up">🔴 什么时候【卖T】（反T先卖 / 正T止盈）？</div>
-              <div style="font-size:12.5px;color:var(--text-2);display:flex;flex-direction:column;gap:4px;">
-                <div>满足以下 <b>任意 2 条</b> 立刻卖 1/3 底仓，绝不贪最后几毛：</div>
-                <div><b>① 分时偏离</b>：白线急拉脉冲，<b>向上远离黄线(均价线) +1.5%~+3%</b>（大票 1.5%、科技股 2.5%+）；</div>
-                <div><b>② 量能尖刺/背离</b>：急拉 1~3 分钟冲出巨量尖刺后缩量，或<b>股价新高但量柱比前一波矮</b>；</div>
-                <div><b>③ 5m MACD 拐头</b>：5分钟 MACD <b>红柱缩短/顶背离</b>，或撞到日线压力位出长上影。</div>
-              </div>
-            </div>
-            <div class="inset-box" style="background:var(--down-bg);">
-              <div style="font-weight:700;font-size:13px;margin-bottom:5px;" class="down">🟢 什么时候【买T】（反T接回 / 正T低吸）？</div>
-              <div style="font-size:12.5px;color:var(--text-2);display:flex;flex-direction:column;gap:4px;">
-                <div>必须<b>同时看位置 + 缩量 + 止跌</b>才动手：</div>
-                <div><b>① 踩关键位</b>：强势股回踩<b>分时黄线不破</b>；震荡股急杀<b>低于黄线 -1.5%~-3%</b> 且踩到日线 MA5/MA20/昨收；</div>
-                <div><b>② 量能枯竭</b>：下跌量柱越跌越矮（没抛压了），紧接着出现第一根放量小阳/下影线；</div>
-                <div><b>③ 5m MACD 底背离</b>：股价新低或双底，但 <b>5分钟 MACD 绿柱缩短/DIF 抬高</b>。</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 2. 4条保命铁律 + 3个黄金时间窗 -->
-          <div class="grid cols-2" style="margin-bottom:12px;">
-            <div class="inset-box">
-              <div style="font-weight:700;font-size:12.5px;margin-bottom:4px;color:var(--orange);">🛡️ 新手做T 4条保命铁律（破一条必亏！）</div>
-              <div style="font-size:12px;color:var(--text-2);line-height:1.6;">
-                1. <b>每次只动 1/3 底仓</b>：卖飞了还有 2/3 赚钱，买早了也不怕套死；<br/>
-                2. <b>弱势股只做反T，绝不做正T</b>：跌破分时黄线且反抽不过黄线＝空头控盘，严禁抄底补仓！<br/>
-                3. <b>选股门槛</b>：日振幅 &gt;3.5%、日成交 &gt;5亿的活跃股（如三花/拓普/胜宏），死鱼股做 T 赚不够手续费；<br/>
-                4. <b>当日闭环</b>：绝不把“正T被套”熬成满仓加仓，尾盘 14:45 前必做了结！
-              </div>
-            </div>
-            <div class="inset-box">
-              <div style="font-weight:700;font-size:12.5px;margin-bottom:4px;" class="blue">⏰ 盘中 3 大黄金做T时间窗</div>
-              <div style="font-size:12px;color:var(--text-2);line-height:1.6;">
-                • <b>09:30–10:00（情绪极值窗）</b>：最容易出急拉<b>反T卖点</b>（如今天三花 09:49、胜宏 09:35）或开盘错杀<b>正T买点</b>（三花 09:31）；<br/>
-                • <b>10:30–11:15（分歧消化窗）</b>：早盘情绪退潮，看股价回踩分时黄线有无承接；<br/>
-                • <b>14:00–14:45（尾盘闭环窗）</b>：全天抛压出清、量能极度萎缩时<b>反T接回</b>（如今天三花/胜宏 14:29）。
-              </div>
-            </div>
-          </div>
-
-          <!-- 3. 今日 11/24 真实分时图交互实战拆解 -->
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
-            <strong id="t0-title" style="font-size:14.5px;">⚡ 实盘做T图解1：三花智控 (002050 · 11/24)</strong>
-            <span id="t0-meta" class="mono muted" style="font-size:11.5px;"></span>
-          </div>
-          <div id="t0-tabs" class="chip-scroller" style="padding:0 0 10px;">
-            <button onclick="selectT0Case(0)" id="t0-btn-0" class="chip active">🎯 案例1：三花智控(冲高33.48→31.92反T+4.9%!)</button>
-            <button onclick="selectT0Case(1)" id="t0-btn-1" class="chip">🛡️ 案例2：中芯国际(127.25→130.85正T+2.8%!)</button>
-          </div>
-          <div class="chart-box"><canvas id="t0Canvas"></canvas></div>
-          <div id="t0-steps" class="inset-box" style="margin-top:10px;font-size:12.5px;color:var(--text-2);line-height:1.6;"></div>
         </div>
 
         <!-- C. B浪底背驰图解 + 今日2道价格行为学测验 -->
@@ -1513,7 +1385,7 @@
     const T0_CASES = [{"n": "🎯 实盘做T图解1：三花智控 (002050 · 12/07 冲高33.48反T→破32.50换汇川省+4.9%!)", "meta": "09:41冲高33.39(+3.2%)远离黄线反T高抛 → 14:01砸至31.61破32.50纪律换汇川！", "prev": 32.43, "pts": [["09:30", 32.0, 32.0, 3469], ["09:33", 32.8, 32.48, 7803], ["09:36", 32.87, 32.63, 8024], ["09:39", 33.26, 32.77, 12902], ["09:41", 33.39, 32.88, 16353], ["09:42", 33.05, 32.89, 5443], ["09:45", 33.03, 32.91, 7123], ["09:48", 32.97, 32.92, 4683], ["09:51", 33.1, 32.93, 1676], ["09:54", 32.95, 32.93, 2602], ["09:57", 33.07, 32.93, 1508], ["10:00", 33.17, 32.94, 1925], ["10:03", 32.87, 32.94, 3124], ["10:06", 32.72, 32.93, 2983], ["10:09", 32.55, 32.91, 10521], ["10:12", 32.59, 32.89, 3653], ["10:15", 32.73, 32.89, 1438], ["10:18", 32.58, 32.88, 4275], ["10:21", 32.49, 32.87, 3943], ["10:24", 32.36, 32.86, 1801], ["10:27", 32.35, 32.85, 1137], ["10:30", 32.42, 32.84, 1669], ["10:33", 32.26, 32.83, 1641], ["10:36", 32.31, 32.82, 659], ["10:39", 32.31, 32.81, 823], ["10:42", 32.33, 32.81, 1102], ["10:45", 32.35, 32.81, 556], ["10:48", 32.48, 32.8, 1274], ["10:51", 32.43, 32.8, 1008], ["10:54", 32.34, 32.79, 816], ["10:57", 32.43, 32.79, 856], ["11:00", 32.51, 32.79, 1414], ["11:03", 32.46, 32.79, 548], ["11:06", 32.53, 32.78, 867], ["11:09", 32.49, 32.78, 422], ["11:12", 32.34, 32.78, 811], ["11:15", 32.3, 32.77, 1372], ["11:18", 32.31, 32.77, 1558], ["11:21", 32.35, 32.77, 502], ["11:24", 32.3, 32.77, 436], ["11:27", 32.27, 32.76, 634], ["11:30", 32.2, 32.75, 2648], ["13:02", 32.02, 32.73, 4166], ["13:05", 31.9, 32.71, 1868], ["13:08", 31.84, 32.69, 2165], ["13:11", 31.85, 32.68, 1280], ["13:14", 31.81, 32.67, 1410], ["13:17", 31.77, 32.64, 5854], ["13:20", 31.87, 32.63, 1504], ["13:23", 31.88, 32.62, 1067], ["13:26", 31.84, 32.62, 1500], ["13:29", 31.85, 32.61, 1391], ["13:32", 31.85, 32.6, 1564], ["13:35", 31.83, 32.59, 1441], ["13:38", 31.96, 32.59, 950], ["13:41", 31.87, 32.58, 3024], ["13:44", 31.81, 32.58, 1230], ["13:47", 31.76, 32.57, 2781], ["13:50", 31.81, 32.56, 1569], ["13:53", 31.76, 32.55, 1569], ["13:56", 31.72, 32.54, 1529], ["13:59", 31.71, 32.53, 1306], ["14:01", 31.61, 32.52, 2868], ["14:02", 31.61, 32.51, 2333], ["14:05", 31.75, 32.51, 1060], ["14:08", 31.71, 32.5, 824], ["14:11", 32.12, 32.49, 3573], ["14:14", 32.11, 32.49, 1223], ["14:17", 32.14, 32.48, 1149], ["14:20", 32.09, 32.48, 761], ["14:23", 31.94, 32.48, 961], ["14:26", 31.84, 32.47, 782], ["14:29", 31.82, 32.47, 344], ["14:32", 31.79, 32.46, 563], ["14:35", 31.76, 32.46, 749], ["14:38", 31.85, 32.46, 1778], ["14:41", 31.95, 32.45, 1586], ["14:44", 32.1, 32.45, 1652], ["14:47", 32.0, 32.44, 2620], ["14:50", 32.01, 32.44, 2441], ["14:53", 32.02, 32.43, 2566], ["14:56", 31.91, 32.42, 3215], ["14:59", 31.92, 32.42, 1], ["15:07", 31.92, 32.42, 2], ["15:10", 31.92, 32.42, 5], ["15:13", 31.92, 32.42, 6], ["15:16", 31.92, 32.42, 1], ["15:19", 31.92, 32.42, 1], ["15:22", 31.92, 32.42, 1], ["15:25", 31.92, 32.42, 1], ["15:28", 31.92, 32.42, 1], ["15:30", 31.92, 32.42, 7]], "marks": [{"t": "09:41", "typ": "SELL", "lbl": "🔴反T高抛 33.39(远离黄线!)"}, {"t": "14:01", "typ": "BUY", "lbl": "🟢破32.50换汇川 31.61"}], "steps": "<b>12/07 三花智控（002050 · 振幅 5.8%）反 T + 止损换股教科书复盘</b>：<br/>① <b>【卖T信号 · 09:41 冲高 33.39】</b>：早盘借机器人脉冲直线拉升 +3.2%，白线大幅远离分时黄线 (32.88) 且大盘量能萎缩，果断高抛锁利！<br/>② <b>【纪律换股 · 跌破 32.50 止损线收 31.92】</b>：午后跌破均线且收盘有效失守 32.50 红线，<b>不接弱势破位股、直接把高抛现金 1:1 切入替补汇川技术 (53.90 ⭐低吸区)</b>，完美实现 +4.9% 防守差价！"}, {"n": "🛡️ 实盘做T图解2：中芯国际 (688981 · 12/07 替代中际首选！急杀127.25低吸正T+2.8%!)", "meta": "14:58随NVDA恐慌急杀126.83低吸 → 10:06国产算力爆发飙至130.64高抛净赚+2.8%！", "prev": 129.25, "pts": [["09:30", 129.0, 129.0, 355235], ["09:33", 128.07, 128.18, 308068], ["09:36", 128.51, 128.28, 237475], ["09:39", 127.97, 128.24, 186799], ["09:42", 127.88, 128.21, 260346], ["09:45", 127.98, 128.12, 355918], ["09:48", 128.79, 128.15, 296778], ["09:51", 129.0, 128.23, 176725], ["09:54", 129.28, 128.32, 318645], ["09:57", 129.97, 128.55, 603194], ["10:00", 129.96, 128.69, 320983], ["10:03", 129.81, 128.78, 121356], ["10:06", 130.64, 128.97, 407834], ["10:09", 129.92, 129.04, 161228], ["10:12", 130.11, 129.08, 165184], ["10:15", 129.85, 129.1, 78396], ["10:18", 129.68, 129.11, 59520], ["10:21", 129.41, 129.12, 83473], ["10:24", 129.72, 129.13, 92425], ["10:27", 129.7, 129.14, 84230], ["10:30", 129.49, 129.15, 65475], ["10:33", 129.2, 129.14, 81445], ["10:36", 128.73, 129.14, 89890], ["10:39", 128.36, 129.12, 86672], ["10:42", 128.55, 129.11, 208198], ["10:45", 128.38, 129.1, 66160], ["10:48", 128.48, 129.09, 57337], ["10:51", 128.4, 129.08, 91527], ["10:54", 128.57, 129.07, 62147], ["10:57", 128.66, 129.07, 95211], ["11:00", 128.92, 129.07, 173607], ["11:03", 129.34, 129.07, 111368], ["11:06", 129.27, 129.07, 60452], ["11:09", 129.96, 129.1, 359208], ["11:12", 129.56, 129.11, 207062], ["11:15", 129.32, 129.12, 71389], ["11:18", 129.29, 129.12, 210307], ["11:21", 129.46, 129.13, 142715], ["11:24", 129.31, 129.13, 38661], ["11:27", 129.17, 129.13, 65710], ["11:30", 129.17, 129.13, 37065], ["13:02", 128.82, 129.13, 101461], ["13:05", 128.44, 129.12, 106312], ["13:08", 128.52, 129.11, 133923], ["13:11", 129.02, 129.1, 173897], ["13:14", 128.72, 129.1, 85644], ["13:17", 128.81, 129.09, 145499], ["13:20", 129.1, 129.09, 116767], ["13:23", 128.93, 129.09, 109507], ["13:26", 128.96, 129.09, 101793], ["13:29", 129.21, 129.09, 81836], ["13:32", 129.32, 129.09, 124888], ["13:35", 129.0, 129.09, 70675], ["13:38", 129.02, 129.09, 44626], ["13:41", 128.96, 129.09, 76063], ["13:44", 128.8, 129.09, 40766], ["13:47", 128.51, 129.09, 73244], ["13:50", 128.65, 129.08, 60998], ["13:53", 128.5, 129.08, 124028], ["13:56", 128.27, 129.07, 76147], ["13:59", 128.22, 129.06, 104709], ["14:02", 127.79, 129.03, 166656], ["14:05", 127.98, 129.01, 90130], ["14:08", 127.88, 128.99, 82558], ["14:11", 128.96, 128.99, 163057], ["14:14", 128.75, 128.99, 98573], ["14:17", 128.8, 128.99, 67240], ["14:20", 128.6, 128.98, 88844], ["14:23", 127.77, 128.97, 163090], ["14:26", 127.61, 128.95, 139906], ["14:29", 127.7, 128.94, 67535], ["14:32", 127.15, 128.91, 361538], ["14:35", 127.09, 128.86, 210199], ["14:38", 127.49, 128.84, 182466], ["14:41", 127.75, 128.83, 167165], ["14:44", 127.8, 128.81, 140742], ["14:47", 127.5, 128.79, 221758], ["14:50", 127.5, 128.78, 101846], ["14:53", 127.43, 128.77, 130361], ["14:56", 126.91, 128.73, 380549], ["14:58", 126.83, 128.71, 6164], ["14:59", 126.83, 128.71, 1], ["15:07", 127.28, 128.68, 971], ["15:10", 127.28, 128.68, 480], ["15:13", 127.28, 128.68, 4167], ["15:16", 127.28, 128.68, 300], ["15:19", 127.28, 128.68, 1], ["15:22", 127.28, 128.68, 1], ["15:25", 127.28, 128.68, 1237], ["15:28", 127.28, 128.68, 1446], ["15:30", 127.28, 128.68, 423]], "marks": [{"t": "14:58", "typ": "BUY", "lbl": "🟢低吸正T 126.83(错杀!)"}, {"t": "10:06", "typ": "SELL", "lbl": "🔴冲高卖T 130.64(+2.8%!)"}], "steps": "<b>12/07 中芯国际（688981 · 替补换股头号标的）分时正 T 实战</b>：<br/>① <b>【买T信号 · 14:58 急杀 126.83】</b>：受 NVDA 盘前暴跌拖累开盘惯性错杀，但国产晶圆代工完全不受 NVDA 内控影响，分时缩量止跌即黄金正 T 买点！<br/>② <b>【卖T信号 · 10:06 冲高 130.64】</b>：摩尔线程 +40 亿引爆国产芯片，中芯快速翻红冲破 130.8 元后遇阻滞涨果断兑现 +2.8% T 仓；全天仅微跌 -1.52% 完胜中际旭创 -6.91%！"}];
     let activeT0Idx = 0;
 
-    function selectT0Case(idx) {
+    function selectT0Case(idx) { if (!document.getElementById("t0-title")) return;
       activeT0Idx = idx;
       [0, 1].forEach(i => { const b = document.getElementById('t0-btn-' + i); if (b) b.classList.toggle('active', i === idx); });
       const d = T0_CASES[idx];
@@ -2039,13 +1911,13 @@
     }
 
     function renderStockChips() {
-      document.getElementById('stock-chips').innerHTML = STOCKS.map((s, idx) => `
+      const _sc = document.getElementById('stock-chips'); if (_sc) _sc.innerHTML = STOCKS.map((s, idx) => `
         <button onclick="selectStock(${idx})" class="chip ${idx === activeStockIdx ? 'active' : ''}">
           ${s.n} <span class="mono" style="opacity:0.8;margin-left:3px;">${s.chg>=0?'+':''}${s.chg}%</span>
         </button>`).join('');
     }
 
-    function selectStock(idx) {
+    function selectStock(idx) { if (!document.getElementById("st-title")) return;
       activeStockIdx = idx; const s = STOCKS[idx]; renderStockChips();
       document.getElementById('st-title').textContent = `${s.n} (${s.sym})`;
       document.getElementById('st-cat').textContent = s.cat;
@@ -2061,7 +1933,7 @@
       drawKlineChart('stockCanvas', s, false);
     }
 
-    function jumpToStock(idx) { selectStock(idx); document.getElementById('s-kline').scrollIntoView({ behavior:'smooth' }); }
+    function jumpToStock(idx) { const el = document.getElementById('s-kline'); if (el) { selectStock(idx); el.scrollIntoView({ behavior:'smooth' }); } }
 
     function selectIndexChart(key) {
       activeIdxKey = key;
@@ -2369,7 +2241,7 @@ const Q1_PLAN_DATA = {"meta": {"title": "2026.12—2027.02 实盘最新持仓（
       ctx.fillText('09:30', padL, h - 4); ctx.fillText('11:30', padL + plotW * 0.45, h - 4); ctx.fillText('15:00', w - 38, h - 4);
     }
 
-    function selectQ1TMode(key) {
+    function selectQ1TMode(key) { if (!document.getElementById("q1-t-title")) return;
       q1TMode = key;
       Object.keys(Q1_TMODES).forEach(k => {
         const b = document.getElementById('q1t-' + k);
