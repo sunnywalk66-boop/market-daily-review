@@ -404,11 +404,49 @@ def main():
         {
             "date": latest_date,
             "hot_sector": f"核心{n_c5}股 {avg_c5:+.2f}% | 精选{n_etf}ETF {avg_etf:+.2f}%",
-            "summary": f"{n_full}标的收盘体检：核心{n_c5}股均值 {avg_c5:+.2f}%、精选{n_etf}ETF均值 {avg_etf:+.2f}%、现持仓{n_hold}股均值 {avg_hold:+.2f}%。领涨：{up_str}；回撤：{dn_str}。异动提醒：{len(anomalies)}条。",
+            "summary": f"{n_full}标的{phase}体检：核心{n_c5}股均值 {avg_c5:+.2f}%、精选{n_etf}ETF均值 {avg_etf:+.2f}%、现持仓{n_hold}股均值 {avg_hold:+.2f}%。领涨：{up_str}；回撤：{dn_str}。异动提醒：{len(anomalies)}条。",
             "action_tip": tip_text,
         },
     )
     data["daily_logs"] = logs[:45]
+
+    # Sync live actual performance into calendar_plan & roll today / next-3-trading-days spotlight
+    cal_plan = data.get("calendar_plan") or []
+    if cal_plan:
+        sh_close, sh_chg = None, None
+        try:
+            idx_q = fetch_tencent_quotes([{"market": "sh", "code": "000001"}])
+            if "sh000001" in idx_q:
+                sh_close = idx_q["sh000001"]["close"]
+                sh_chg = idx_q["sh000001"]["chg_pct"]
+        except Exception as exc:
+            print(f"[WARN] 上证指数拉取失败: {exc}")
+
+        trading_days = [c for c in cal_plan if c.get("level") != "holiday"]
+        # Before official close (15:00), today is still in the active 3-day window; after close, roll to next 3
+        next3_dates = [
+            c["date"] for c in trading_days
+            if (c["date"] >= latest_date if phase != "收盘" else c["date"] > latest_date)
+        ][:3]
+        for c in cal_plan:
+            c["is_today"] = (c["date"] == latest_date)
+            c["is_next3"] = (c["date"] in next3_dates)
+            if c["date"] == latest_date:
+                c["actual"] = {
+                    "as_of": now_label,
+                    "phase": phase,
+                    "sh_close": sh_close,
+                    "sh_chg": sh_chg,
+                    "hold_avg": avg_hold,
+                    "core_avg": avg_c5,
+                    "etf_avg": avg_etf,
+                    "up_str": up_str,
+                    "dn_str": dn_str,
+                    "anom_cnt": len(anomalies),
+                    "summary": f"{phase}实况：上证 {sh_close}({sh_chg:+.2f}%) | 已持{n_hold}核均值 {avg_hold:+.2f}% | 领涨：{up_str}；回撤：{dn_str}" if sh_close else f"{phase}实况：已持{n_hold}核均值 {avg_hold:+.2f}% | 领涨：{up_str}",
+                }
+        if isinstance(data.get("calendar_meta"), dict):
+            data["calendar_meta"]["updated"] = now_label
 
     print(f"[INFO] 更新完成 核心{updated_core}/{len(core_stocks)} | 全量{n_full}标的 {updated_full}/{n_full} ({now_label})")
     print(f"[INFO] 核心{n_c5}股 {avg_c5:+.2f}% | 精选{n_etf}ETF {avg_etf:+.2f}% | 现持仓{n_hold}股 {avg_hold:+.2f}% | 异动{len(anomalies)}条")
