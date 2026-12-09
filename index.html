@@ -307,13 +307,13 @@
       <!-- 横向滑动子导航 -->
       <div id="chips-0830" class="chip-scroller">
         <a href="#us-view-top" class="chip accent">🌅12/10早盘·FOMC落地</a>
-        <a href="#us-inst-hub" class="chip" style="background:var(--blue-bg);color:var(--blue);">🏛️全机构+大V总控台</a>
+        <a href="#us-cal-plan" class="chip" style="background:var(--blue-bg);color:var(--blue);">🗓️美股日历推演</a>
+        <a href="#us-inst-hub" class="chip">🏛️全机构+大V总控台</a>
         <a href="#us-fed-2027" class="chip" style="background:var(--warn-bg);color:var(--orange);">🏦2027加息矩阵</a>
-        <a href="#us-sectors" class="chip">📊6大板块+中概</a>
-        <a href="#us-3day" class="chip">🔮12/09决战周</a>
         <a href="#us-core4" class="chip" style="background:var(--up-bg);color:var(--up);">🎯QQQ/BTC/金/银</a>
+        <a href="#us-sectors" class="chip">📊6大板块+中概</a>
         <a href="#us-targets" class="chip">🎯目标价速查</a>
-        <a href="#us-gurus" class="chip">🧭明日A/港策略</a>
+        <a href="#us-gurus" class="chip">🧭今早A/港策略</a>
       </div>
       <div id="chips-1200" class="chip-scroller hidden">
         <a href="#live-cn-top" class="chip accent">☀️12/09午盘结论</a>
@@ -382,7 +382,7 @@
           <a href="#us-fed-2027" class="chip">🏦4.6%点阵图裁决</a>
           <a href="#us-core4" class="chip" style="background:var(--up-bg);color:var(--up);">🎯QQQ/BTC/金/银</a>
           <a href="#us-sectors" class="chip">📊6大板块官方收盘</a>
-          <a href="#us-3day" class="chip">🔮今晚CPI+72h推演</a>
+          <a href="#us-cal-plan" class="chip" style="background:var(--blue-bg);color:var(--blue);">🗓️美股日历推演</a>
           <a href="#us-targets" class="chip">🎯目标价速查</a>
           <a href="#us-gurus" class="chip">🧭今早A/港作战铁律</a>
         </div>
@@ -565,26 +565,45 @@
       </section>
 
       <!-- 3. 未来3日走势推演（本周12/07-12/10 终极四重核爆周！） -->
-      <section id="us-3day">
+      <section id="us-cal-plan">
+        <div id="us-3day"></div>
         <div class="sec-header">
-          <div class="sec-eyebrow">NEXT 72 HOURS DECISIVE WINDOW · 12/10 (THU) → 12/14 (MON)</div>
-          <h2 class="sec-h2">🔮 FOMC落地后的终极 72 小时：今晚 21:30 美 11 月 CPI + 黄仁勋听证 + 588780 调样！</h2>
+          <div class="sec-eyebrow" id="us-cal-eyebrow">US CALENDAR PROJECTION · 每日美股收盘后滚动更新</div>
+          <h2 class="sec-h2">🗓️ 美股日历推演：12月 → 2027年1月 → 2027年2月</h2>
         </div>
 
-        <div class="grid cols-3">
-          <div class="card" style="border:1.5px solid var(--up);">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>基准情景：今晚CPI温和 → 圣诞逼空彻底点火!</b><span class="tag t-up">55%</span></div>
-            <p style="font-size:12.5px;color:var(--text-2);margin:0;">布油近月暴跌近 20% 令汽油分项降 6%–7%，只要今晚 <b>21:30 BJT 11月核心 CPI 环比 ≤0.2%–0.3%（Kalshi 押注 +0.2% / 整体 3.7%）</b>，2027/01 连续加息恐惧即告解除！VIX 砸穿 18 触发 CTA 大规模空头回补，QQQ 一举站稳 MA20 ($657) 冲向 $670+，全面引爆 A 股下周一 <b>588780 调样 + 中央经济工作会议</b>跨年主升！</p>
+        <!-- A. 未来3个美股交易日详细推演 -->
+        <div class="card" style="border:1.5px solid var(--blue);margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+            <strong style="font-size:15.5px;">🔭 未来3个美股交易日详细推演</strong>
+            <span class="tag t-blue mono" id="us-cal-asof">--</span>
           </div>
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>结构震荡：CPI符合但黄仁勋听证扰动芯片</b><span class="tag t-warn">30%</span></div>
-            <p style="font-size:12.5px;color:var(--text-2);margin:0;">若今晚 CPI 恰中 3.8%–3.9% / 核心 0.3%，叠加黄仁勋今日出席 <b>美众议院情报委闭门听证</b> 再爆出口合规新料，NVDA/海外算力在 $130–$140 反复拉锯，但 <b>黄金 ($3,900+) / 白银 ($48+) / 博通 ASIC / A股纯国产自主可控</b> 独立走强！</p>
-          </div>
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>尾部风险：核心CPI爆冷热至 ≥0.4%！</b><span class="tag t-down">15%</span></div>
-            <p style="font-size:12.5px;color:var(--text-2);margin:0;">正如渣打警告，若 11 月核心 CPI 意外冲上 0.4%（同比破 3.1%），市场将被迫完全计价 <b>2027/01 连续加息</b>、10Y 美债重冲 5.15%–5.25% 压制美股回踩 7,150——届时我们预留的 <b>20% 现金</b>将成周五 12/11 绝佳抄底安全垫！</p>
-          </div>
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;" id="us-cal-base-line">--</div>
+          <div id="us-cal-detail-tabs" class="chip-scroller" style="padding:0 0 10px;"></div>
+          <div id="us-cal-detail-body"></div>
         </div>
+
+        <!-- B. 美股月历推演（12月 / 2027年1月 / 2027年2月） -->
+        <div class="card" style="margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+            <strong style="font-size:15.5px;">📆 美股月历推演（点日期看当日推演）</strong>
+            <span class="tag t-warn">粗推·按周滚动修正</span>
+          </div>
+          <div id="us-cal-month-tabs" class="chip-scroller" style="padding:0 0 8px;"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin-bottom:8px;">
+            <span><i class="cal-dot" style="background:var(--up);"></i>偏强</span>
+            <span><i class="cal-dot" style="background:var(--orange);"></i>震荡</span>
+            <span><i class="cal-dot" style="background:var(--down);"></i>偏弱</span>
+            <span><i class="cal-dot" style="background:var(--muted);"></i>美股休市</span>
+            <span><b class="blue">★</b>未来3天详推</span>
+            <span>灰底=已收盘(标普实际涨跌)</span>
+          </div>
+          <div class="cal-grid cal-head"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div></div>
+          <div class="cal-grid" id="us-cal-grid"></div>
+          <div id="us-cal-day-detail" class="inset-box" style="margin-top:10px;font-size:12.5px;"></div>
+          <div id="us-cal-month-summary" style="margin-top:10px;"></div>
+        </div>
+        <div style="font-size:10.5px;color:var(--muted);text-align:center;margin-bottom:4px;">推演为美股概率情景（日期以美东交易日计，关键时间附北京时间），非投资建议；标「预计」者以官方公告为准。</div>
       </section>
 
       <!-- 4. 今夜三大核爆焦点深度拆解 -->
@@ -2558,6 +2577,258 @@ const Q1_PLAN_DATA = {"meta": {"title": "2026.12—2027.02 实盘最新持仓（
       renderCalMonth('2026-12');
     }
 
+
+    /* ====================== 🗓️ 美股日历推演（12月 → 2027.01 → 2027.02）· 每日美股收盘滚动更新 ====================== */
+    const US_CAL_FORECAST = {
+      asof: '2026-12-10 08:30 BJT (美东12/09收)',
+      base: '基准：标普 12/09 探 7,157 深V收 7,258.07 (+0.01%) · 纳100 26,852 (+0.60%) · 费半SOX +3.29% · 10Y美债 4.94% · VIX 20.73 · 关键位：7,150(Put墙防守)/ 7,322(MA20)/ 7,406(12月高)',
+      detail: [
+        { d: '2026-12-10', wd: '周四', title: '11月CPI终极考 + 博通/NVDA盘后定价 + 黄仁勋闭门听证', bias: 'up', biasTxt: 'CPI决战·偏强', range: '7,220 – 7,340', ndx: '26,750–27,250 (QQQ $650–$663)',
+          events: [
+            ['21:30 BJT', '🔥 美国 11 月 CPI（08:30 EST）：Kalshi 押注整体 3.7% (-0.1% MoM) / 核心 2.9% (+0.2% MoM)，部分券商看 3.9% / 3.0%；汽油分项预计大降 6%–7% + 初请失业金（预期 ~19万）'],
+            ['开盘定价', '博通 AVGO（Q4 $354亿 / Q1 AI $260亿 + $200亿回购，盘后 +0.72%）vs Adobe ADBE（FY27 疲软盘后 -2.21%）+ MSFT 消化欧盟 DMA 守门人冲击'],
+            ['美东盘中', '黄仁勋出席美国众议院情报委闭门听证 + 消化 NVDA 踩线交 10-Q / 8-K 自砍 $1 年薪'],
+            ['次日05:00', 'Costco (COST) 盘后公布 Q1 FY27 财报，检验美国消费与关税传导']
+          ],
+          sc: [
+            ['基准', 55, 'up', '核心 CPI ≤0.2%–0.3%（汽油拖低整体）→ 10Y 稳守 4.90% 下方、VIX 跌破 19，QQQ 正式收复 MA20 ($656.6) 冲 $660+，标普收 7,300–7,340，博通/设备 + 金银 + BTC 共振领涨！'],
+            ['震荡', 30, 'flat', '核心 CPI 恰中 0.3% 且黄仁勋闭门听证爆出口审查新杂音 → 标普在 7,230–7,295 宽幅拉锯，硬件 ASIC/设备强、软件/NVDA 分化。'],
+            ['弱势', 15, 'down', '核心 CPI 爆冷热至 ≥0.4%（同比破 3.1%）→ 2027/01 连加息被完全定价，10Y 重冲 5.10%+，标普二次回踩 7,160–7,200 Put 墙！']
+          ],
+          plan: '<b>CPI 公布前绝不赌数据满仓追高！</b> 若 21:30 核心 CPI ≤0.3% 且 QQQ 放量站稳 <b>$657 (MA20)</b>，顺势加仓 <b>博通 AVGO / 设备 AMAT / 黄金 GLD / 白银 SLV</b>；若爆热砸回 <b>7,180</b>，待 10Y 见顶企稳再低吸！',
+          watch: 'QQQ ($656.6 MA20突破) · 10Y美债 (4.90%下利多 / 5.15%警戒) · AVGO ($318–$328) · GC=F ($3,881) · SI=F ($47.44) · BTC ($50.9k)',
+          risk: '若标普有效跌破 <b>7,150</b>（Jane Street Put 墙）或 10Y 冲破 <b>5.25%</b>（富国股市杀伤红线）→ 迅速降美股仓位至 50% 以下！'
+        },
+        { d: '2026-12-11', wd: '周五', title: '周线收官战（保阳位 7,297）· CTA 回补检验', bias: 'up', biasTxt: '震荡偏强', range: '7,260 – 7,370', ndx: '26,900–27,450 (QQQ $655–$668)',
+          events: [
+            ['21:30 BJT', '美国 11 月 PPI / 进口物价窗口（预计）+ 密歇根消费者信心与通胀预期'],
+            ['期权到期', '12/11 周度标普期权到期（市场隐含周四/五日均振幅 ~73 点），叠加富时罗素 / Anthropic 快速入指动向'],
+            ['周线节点', '标普周线保阳关键位 7,297.07（上周五收盘），站上 7,322 (MA20) 将正式确认圣诞逼空！']
+          ],
+          sc: [
+            ['基准', 55, 'up', 'FOMC + CPI 双大考过关，VIX 砸穿 18.5 触发 Vol-Control / CTA 回补买盘，标普周线收复 7,320+ 终结回调！'],
+            ['震荡', 30, 'flat', '周末前获利了结在 7,260–7,310 窄幅消化，芯片硬件与贵金属轮动领跑，软件筑底。'],
+            ['弱势', 15, 'down', '若周四 CPI 过热余震延续 → 标普失守 7,200 收周阴，圣诞反弹推迟至下周四巫日后。']
+          ],
+          plan: '若标普稳站 <b>MA20 (7,322)</b> 且 VIX 破 19 → 持股过周末迎接下周四巫日与圣诞行情，仓位提至 <b>75%–80%</b>；主配 <b>ASIC/设备 + 黄金白银</b>，弱势软件 (ADBE/MSFT) 左侧不急抄！',
+          watch: 'SPX 7,322 (MA20) · VIX 18.0 (CTA回补触发线) · MU ($760阻力) · TSLA ($345.8 20日底防守)',
+          risk: '周线收盘跌破 <b>7,200</b> 且 VIX 重回 23+ → 下周四巫日前维持 60% 以下防御仓位。'
+        },
+        { d: '2026-12-14', wd: '周一', title: '圣诞前奏周 · 迎美光财报 / 英国央行 / 四巫日', bias: 'up', biasTxt: '主升蓄势', range: '7,300 – 7,420', ndx: '27,100–27,650 (QQQ $660–$673)',
+          events: [
+            ['全周前瞻', '进入年终超级交易周：周中美光 MU Q1 FY27 财报（预计中旬，检验 $615亿指引）→ 12/17 英国央行决议（90%概率加息）→ 12/18 年终四巫日！'],
+            ['科技催化', 'IEDM 国际电子器件大会（12/12–16 旧金山）聚焦先进制程、HBM 与封装突破'],
+            ['技术关口', '标普上攻 12 月初前高 7,406 压力区，观察成交与费半 SOX 是否冲击 9,600+']
+          ],
+          sc: [
+            ['基准', 55, 'up', 'CTA 回补叠加年末基金排名抢跑，标普稳步上攻 7,380–7,410 压力区，半导体与中小盘罗素2000 扩散补涨！'],
+            ['震荡', 30, 'flat', '冲高 7,400 前高遇阻，叠加周中美光财报与周四英国央行前避险，在 7,310–7,380 蓄势换手。'],
+            ['弱势', 15, 'down', '海外央行紧缩预期推升全球债息 → 回踩 7,250 附近寻求二次承接。']
+          ],
+          plan: '核心多头仓位持有吃波段，但 <b>冲近 7,406（12/03前高）不盲目追高</b>，适当在急涨股做反 T，预留 <b>20% 机动现金</b>应对周中美光财报与周五四巫日放量波动！',
+          watch: 'SPX 7,406 (12月前高) · SOX 9,500–9,800 · MU (财报前预期) · GC=F ($3,920阻力) · SI=F ($49阻力)',
+          risk: '三天共同硬防守线 <b>7,150</b>（Put墙）与 <b>10Y 5.25%</b>，跌破立即收缩风险敞口。'
+        }
+      ],
+      months: [
+        { key: '2026-12', label: '12月', tag: '先抑后扬·圣诞反弹', tone: 'up',
+          title: '12月：FOMC+CPI 落地 → 四巫日/纳指100调样 → 圣诞老人行情主升',
+          range: '7,150 – 7,520', pos: '65% → 80%',
+          theme: 'AI ASIC & 存储/设备 (AVGO / MU / AMAT) + 黄金/白银 (GLD / SLV) + 超跌软件修复 + 中小盘补涨 (IWM)',
+          risk: '12/10 11月CPI爆热；12/17 英国央行加息扰动；12/18 四巫日高波动；12/23 11月PCE通胀',
+          weeks: [
+            ['第1周 12/01–12/04', 'past', '实际：SOX 破万点后遭 NVDA 延报 10-Q 暴击，标普收 7,297 (-1.47%)'],
+            ['第2周 12/07–12/11', 'flat', '周一 TSLA 合并破裂砸 7,222 → 周三 FOMC 4.6% 点阵图探 7,157 深V收平；周四 CPI + 周五保阳 7,297 是全月转折点'],
+            ['第3周 12/14–12/18', 'up', '美光 MU Q1 财报（预计）+ 12/17 英国央行 + 12/18 年终四巫日放量换手，冲 7,400+'],
+            ['第4周 12/21–12/25', 'flat', '12/21 纳指100年度调样 + 12/23 11月PCE（BEA官方）+ 12/24 半日市 / 12/25 圣诞休市'],
+            ['第5周 12/28–12/31', 'up', '圣诞老人行情核心窗 + 年末税损卖盘结束，流动性清淡但偏强收官，上探 7,480–7,520']
+          ] },
+        { key: '2027-01', label: '2027年1月', tag: '开门冲高·月末大考', tone: 'flat',
+          title: '1月：CES 2027 开门红 → 大行/台积电财报 → 1/26-27 FOMC + 科技七巨头终极决战',
+          range: '7,250 – 7,680', pos: '80% → 70% → 85%',
+          theme: '上旬 CES 2027 (AI存储/端侧/物理AI) + 税务卖盘回补 → 中下旬切换 Q4 财报业绩兑现 (大行 / TSM / 云商 CapEx)',
+          risk: '1/13 12月CPI/非农窗口；1/26–27 FOMC（官方确认！检验 1 月是否连续加息）；科技巨头 CapEx 质疑',
+          weeks: [
+            ['第1周 01/04–01/08', 'up', '1/1 元旦休市；1/4 税损回补开门红 + 1/6–9 CES 2027 催化 AI 硬件/机器人，冲 7,550+'],
+            ['第2周 01/11–01/15', 'flat', '12月CPI (预计1/13) + 12月非农窗口 + 台积电 TSM 与华尔街大行 Q4 财报启幕，高位震荡'],
+            ['第3周 01/19–01/22', 'flat', '1/18 马丁·路德·金日休市；财报季铺开，市场在 1/27 FOMC 前主动降波避险，仓位微降至 70%'],
+            ['第4周 01/25–01/29', 'up', '🔥 1/26–27 FOMC 议息（官方）+ MSFT/META/TSLA/AAPL 财报高峰！若联储暂停加息，暴力开启主升冲 7,680！']
+          ] },
+        { key: '2027-02', label: '2027年2月', tag: 'NVDA大考·震荡攀升', tone: 'up',
+          title: '2月：2/4 PCE + 2/5 非农 + 2/10 CPI（中国春节休市期外盘照常!）→ 2/24 NVDA 财报压轴',
+          range: '7,350 – 7,850', pos: '80% → 85%',
+          theme: '业绩超预期成长股 + AI 基建/存储/液冷 + 贵金属趋势（重点提示：2/5–2/12 A股休市期盯紧美股宏观数据！）',
+          risk: '2/4 12月PCE / 2/10 1月CPI 粘性；2/24 NVDA Q4 财报与合规审查进展；3/16–17 FOMC 预期扰动',
+          weeks: [
+            ['第1周 02/01–02/05', 'flat', 'GOOGL/AMZN 财报（预计）+ 2/4 12月PCE（BEA官方）+ 2/5 1月非农（中国除夕夜！波动放大）'],
+            ['第2周 02/08–02/12', 'up', '中国春节休市期美股照常交易：2/10 1月CPI（预计）成节后全球风险偏好风向标'],
+            ['第3周 02/16–02/19', 'flat', '2/15 总统日美股休市；ISSCC 芯片顶会 (2/14–18) + 2/19 月度期权到期，高位换手'],
+            ['第4周 02/22–02/26', 'up', '🔥 2/24 英伟达 NVDA Q4 FY27 财报（预计盘后）+ 2/25 1月PCE（BEA官方），决定春季主升高度！']
+          ] }
+      ],
+      /* 每日粗推（美东交易日）：b = up 偏强 / flat 震荡 / down 偏弱 / off 美股休市 / past 已收盘(a=标普500实际涨跌%) / det 未来3天详推 */
+      days: {
+        '2026-12-01': { b: 'past', a: 0.81, ev: '芯片大涨', n: '标普收 7,404.20 (+0.81%)，费半 SOX 狂飙 +4.71%、纳100 +1.69% 迎来 12 月开门红。' },
+        '2026-12-02': { b: 'past', a: -0.04, ev: '高位十字', n: '标普收 7,401.26 (-0.04%)，芯片短暂获利吐回 (SOX -2.59%)，大盘高位十字星整固。' },
+        '2026-12-03': { b: 'past', a: 0.06, ev: 'SOX破万', n: '标普收 7,405.98 (+0.06% 本月高点)，费半 SOX 飙 +3.90% 站上 10,002 点！' },
+        '2026-12-04': { b: 'past', a: -1.47, ev: 'NVDA延报', n: 'NVDA 突宣延报 10-Q 并披露内控重大缺陷，SOX 暴跌 -6.40%，标普收 7,297.07（本周保阳线）。' },
+        '2026-12-07': { b: 'past', a: -1.02, ev: 'TSLA大跌', n: 'TSLA 与 SpaceX 合并告吹暴跌 -11.8%，伯恩斯坦砍 MU 目标、花旗砍 NVDA 至 $190，标普收 7,222.54。' },
+        '2026-12-08': { b: 'past', a: 0.48, ev: '软件反攻', n: 'AI 软件网安暴涨 (IGV +3.94% / MSFT +3.99%) 托起标普收 7,257.08，但芯片 SOX 三连阴 (-0.65%)。' },
+        '2026-12-09': { b: 'past', a: 0.01, ev: 'FOMC深V', n: '美联储全票+25bp，27点阵图鹰跳4.6%瞬砸7,157，但沃什安抚令10Y跌破5%回4.94%！标普深V收7,258.07，SOX+3.29%/银+4.96%/BTC破$50k，盘后博通王炸+NVDA踩线交10-Q！' },
+        '2026-12-10': { b: 'det', p: 'up', ev: '11月CPI' },
+        '2026-12-11': { b: 'det', p: 'up', ev: '周线收官' },
+        '2026-12-14': { b: 'det', p: 'up', ev: '圣诞前奏' },
+        '2026-12-15': { b: 'up', ev: 'IEDM/零售', n: '美零售销售/工业产出窗口（预计）+ IEDM 半导体顶会，若消费稳健叠加美债回落，美股延续修复。' },
+        '2026-12-16': { b: 'flat', ev: '美光财报?', n: '美光 MU Q1 FY27 财报窗口（预计中旬，检验 $615亿营收指引）+ 英国央行议息前夜，芯片股震荡加剧。' },
+        '2026-12-17': { b: 'flat', ev: '英国央行', n: '英国央行(BoE)利率决议（市场定价 90% 加息）+ 美初请失业金，全球债市波动传导致盘面震荡。' },
+        '2026-12-18': { b: 'flat', ev: '年终四巫日', n: 'Q4 四巫日（股指期货/期权/个股期权集中到期）+ 纳指100年度调样尾盘被动换仓，放量剧震但往往砸出圣诞买点！' },
+        '2026-12-21': { b: 'up', ev: 'NDX调样', n: '纳斯达克100年度调样生效（含 Anthropic 纳入争议节点），四巫日出清后资金开启圣诞周布局。' },
+        '2026-12-22': { b: 'flat', ev: 'PCE前夜', n: '明日公布 11 月 PCE 通胀，市场提前缩量观望，防御板块与黄金占优。' },
+        '2026-12-23': { b: 'up', ev: '11月PCE', n: 'BEA 官方日程 08:30 EST 公布美国 11 月 PCE 通胀（美联储最看重指标）！能源回落助力数据温和，点燃节前反弹。' },
+        '2026-12-24': { b: 'up', ev: '平安夜半日', n: '美股提前于美东 13:00 收盘（半日市），历史上圣诞老人行情（Santa Claus Rally）正式拉开序幕！' },
+        '2026-12-25': { b: 'off', ev: '圣诞休市', n: '圣诞节（Christmas Day），纽交所/纳斯达克全天休市。' },
+        '2026-12-28': { b: 'up', ev: '圣诞行情', n: '圣诞后复市，交投清淡但多头占优，中小盘与 AI 硬件延续年底修复。' },
+        '2026-12-29': { b: 'up', ev: '圣诞行情', n: '基金年末粉饰橱窗（Window Dressing），强势龙头（AVGO/MU/黄金）惯性冲高。' },
+        '2026-12-30': { b: 'flat', ev: '税损尾声', n: '年末税务亏损收割（Tax-Loss Selling）最后窗口，年内超跌股承压、大盘窄幅整固。' },
+        '2026-12-31': { b: 'up', ev: '年末收官', n: '2026 年美股最后一个交易日（全天正常交易），大概率温和收阳迎 2027！' },
+        '2027-01-01': { b: 'off', ev: '元旦休市', n: '元旦（New Year Day），美股全天休市。' },
+        '2027-01-04': { b: 'up', ev: '开门红', n: '2027 首个交易日，新年养老金配置 + 税损卖盘回补（January Effect），开门红概率高！' },
+        '2027-01-05': { b: 'up', ev: 'CES前夜', n: 'CES 2027 开幕前夜，科技巨头主题演讲密集预热 AI 终端、存储与机器人。' },
+        '2027-01-06': { b: 'up', ev: 'CES开幕', n: 'CES 2027 拉斯维加斯开幕（官方 1/6–9）：三星/海力士/美光展示下一代 AI 存储，芯片与消费电子活跃。' },
+        '2027-01-07': { b: 'flat', ev: 'CES发酵', n: 'CES 催化进入次日分化，等待 12 月非农数据指引，高位科技股小幅兑现。' },
+        '2027-01-08': { b: 'flat', ev: '非农窗口?', n: '美国 12 月非农就业窗口（预计 1/8 或 1/13，以 BLS 最终公告为准），直接影响 1 月 FOMC 加息概率！' },
+        '2027-01-11': { b: 'flat', ev: '财报周启', n: '进入 Q4 财报季与 12 月通胀周，资金等待 CPI 与大行财报落地。' },
+        '2027-01-12': { b: 'flat', ev: 'CPI前夜', n: '12 月 CPI 公布前夕缩量震荡，期权隐含波动率回升。' },
+        '2027-01-13': { b: 'flat', ev: '12月CPI', n: '美国 12 月 CPI（预计 08:30 EST，另 BLS 列表曾排 12 月非农同日）重磅发布！决定 1/27 FOMC 走向。' },
+        '2027-01-14': { b: 'up', ev: 'TSM/大行', n: '台积电 TSM + 摩根大通/高盛等华尔街大行 Q4 财报窗口（预计），检验 2027 AI 晶圆资本开支与信贷健康度。' },
+        '2027-01-15': { b: 'flat', ev: '期权到期', n: '1 月月度期权到期日 + 金融股财报消化，叠加长周末前避险，震荡整理。' },
+        '2027-01-18': { b: 'off', ev: 'MLK休市', n: '马丁·路德·金纪念日（NYSE 官方休市）。' },
+        '2027-01-19': { b: 'flat', ev: '财报升温', n: '节后复市，Netflix / 工业与芯片中游财报陆续登场，结构分化。' },
+        '2027-01-20': { b: 'flat', ev: '震荡换手', n: '指数在 7,450–7,600 高位箱体换手，静待下周 FOMC + 科技七巨头。' },
+        '2027-01-21': { b: 'flat', ev: '财报催化', n: '半导体设备/存储链财报预期博弈，个股振幅加大。' },
+        '2027-01-22': { b: 'down', ev: 'FOMC避险', n: '下周 1/27 FOMC 议息叠加科技巨头财报周，资金周末前主动降仓避险。' },
+        '2027-01-25': { b: 'down', ev: '议息前夜', n: 'FOMC 召开前一日，若 1 月加息预期仍存，成长股与债市易现最后洗盘。' },
+        '2027-01-26': { b: 'flat', ev: 'FOMC首日', n: '2027 首次 FOMC 议息首日（美联储官方 1/26–27），成交萎缩等待明日决议。' },
+        '2027-01-27': { b: 'up', ev: '🔥FOMC落地', n: '美东 14:00（BJT 1/28 03:00）美联储公布 2027 首次利率决议 + 沃什记者会！盘后 MSFT/META/TSLA 财报集中引爆！' },
+        '2027-01-28': { b: 'up', ev: '巨头财报', n: '消化 FOMC 决议 + 苹果 AAPL / 微软 / Meta 财报（预计），若联储释放暂停信号，标普冲 7,650+！' },
+        '2027-01-29': { b: 'up', ev: '月末收官', n: '1 月收官日，议息与巨头财报靴子落地，资金回补开启 2 月行情。' },
+        '2027-02-01': { b: 'up', ev: '2月开局', n: '2 月开局延续财报季动能，资金转向谷歌/亚马逊等云商财报预期。' },
+        '2027-02-02': { b: 'flat', ev: '云商财报', n: 'GOOGL / AMD 等核心科技财报窗口（预计），检验 AI 云增速与 CapEx 回报率。' },
+        '2027-02-03': { b: 'flat', ev: 'PCE前夜', n: '明日 BEA 公布 12 月 PCE + 亚马逊财报窗口，市场小幅整固。' },
+        '2027-02-04': { b: 'flat', ev: '12月PCE', n: 'BEA 官方日程 08:30 EST 公布美国 12 月 PCE 通胀！同日为 A 股春节前最后交易日，盯紧外盘风向。' },
+        '2027-02-05': { b: 'flat', ev: '1月非农', n: '美国 1 月非农就业（预计 08:30 EST，适逢中国除夕！A股休市期间美股照常交易，波动直接影响 A 股节后开盘）。' },
+        '2027-02-08': { b: 'up', ev: '春节外盘', n: 'A 股春节休市中，美股进入财报季中后段，若非农温和则风险资产偏强。' },
+        '2027-02-09': { b: 'flat', ev: 'CPI前夜', n: '明日公布 1 月 CPI（新年调价效应易有季节性波动），市场提前谨慎。' },
+        '2027-02-10': { b: 'flat', ev: '1月CPI', n: '美国 1 月 CPI（预计 08:30 EST）：年初价格重定价关键检验，若未超预期将引爆全球做多热情！' },
+        '2027-02-11': { b: 'up', ev: 'CPI消化', n: '通胀数据落地后资金回归科技成长与贵金属主线，利好节后中概/港股情绪。' },
+        '2027-02-12': { b: 'flat', ev: '长假前夕', n: '美股总统日 3 天长周末前最后交易日，尾盘小幅获利了结。' },
+        '2027-02-15': { b: 'off', ev: '总统日休市', n: '美国总统日（Presidents Day，NYSE 官方全天休市）。' },
+        '2027-02-16': { b: 'up', ev: 'ISSCC芯片', n: '节后复市 + ISSCC 国际固态电路顶会（2/14–18 旧金山）与 FOMC 1月纪要窗口，半导体活跃。' },
+        '2027-02-17': { b: 'flat', ev: 'FOMC纪要', n: '预计公布 1 月 FOMC 会议纪要，细读沃什与委员对 2027 利率峰值的分歧。' },
+        '2027-02-18': { b: 'flat', ev: '消费财报', n: '沃尔玛等美国零售巨头财报窗口（预计），验证美国居民消费韧性。' },
+        '2027-02-19': { b: 'flat', ev: '期权到期', n: '2 月月度期权到期日，交投放大但箱体震荡，全市场目光锁定下周 NVDA 财报！' },
+        '2027-02-22': { b: 'up', ev: 'NVDA周启', n: '英伟达财报周开启，AI 算力链提前博弈预期，波动率上升。' },
+        '2027-02-23': { b: 'flat', ev: '财报前夜', n: 'NVDA 财报前夜资金观望，高弹性芯片与期权隐含波动跳升。' },
+        '2027-02-24': { b: 'up', ev: '🔥NVDA财报', n: '预计盘后公布英伟达 NVDA Q4 FY27 财报！同时检验业绩增速与内控/合规修复，成春季行情最大胜负手！' },
+        '2027-02-25': { b: 'up', ev: '1月PCE', n: 'BEA 官方日程公布 1 月 PCE 通胀 + 消化 NVDA 财报，若双双过关标普剑指 7,800+！' },
+        '2027-02-26': { b: 'up', ev: '2月收官', n: '2 月最后一个交易日，Q4 财报季圆满收官，开始为 3/16–17 FOMC 议息提前定调。' }
+      }
+    };
+    let usCalMonth = '2026-12', usCalDetailIdx = 0, usCalSel = null;
+    function renderUsCalDetail(i) {
+      const tabs = document.getElementById('us-cal-detail-tabs'), body = document.getElementById('us-cal-detail-body');
+      if (!tabs || !body) return;
+      usCalDetailIdx = i;
+      const asof = document.getElementById('us-cal-asof'); if (asof) asof.textContent = '更新 ' + US_CAL_FORECAST.asof;
+      const bl = document.getElementById('us-cal-base-line'); if (bl) bl.textContent = US_CAL_FORECAST.base;
+      tabs.innerHTML = US_CAL_FORECAST.detail.map((x, k) => `<button onclick="renderUsCalDetail(${k})" class="chip${k === i ? ' active' : ''}">★ ${x.d.slice(5).replace('-', '/')} ${x.wd} · ${x.biasTxt}</button>`).join('');
+      const x = US_CAL_FORECAST.detail[i], B = CAL_B[x.bias];
+      body.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <b style="font-size:14.5px;">${x.d.slice(5).replace('-', '/')} ${x.wd} · ${x.title}</b>
+          <span class="tag ${B.tag}">${x.biasTxt}</span>
+        </div>
+        <div class="grid cols-2" style="gap:8px;margin-bottom:8px;">
+          <div class="inset-box" style="padding:8px 10px;"><div class="muted" style="font-size:11px;">标普500 预测区间</div><div class="mono" style="font-size:15px;font-weight:800;color:${B.c};">${x.range}</div></div>
+          <div class="inset-box" style="padding:8px 10px;"><div class="muted" style="font-size:11px;">纳指100 / QQQ 区间</div><div class="mono" style="font-size:12.5px;font-weight:800;">${x.ndx}</div></div>
+        </div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:4px;">⏰ 关键事件（附北京时间）</div>
+        <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:10px;">${x.events.map(e => `<div style="display:flex;gap:8px;font-size:12px;line-height:1.5;"><span class="mono" style="flex:0 0 66px;color:var(--blue);font-weight:700;">${e[0]}</span><span style="color:var(--text-2);">${e[1]}</span></div>`).join('')}</div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:4px;">🎲 三情景概率</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">${x.sc.map(s => `<div class="inset-box" style="padding:7px 10px;border-left:3px solid ${CAL_B[s[2]].c};">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;"><b style="font-size:12.5px;color:${CAL_B[s[2]].c};">${s[0]}</b><span class="mono" style="font-size:12px;font-weight:800;">${s[1]}%</span></div>
+            <div style="height:4px;border-radius:2px;background:var(--seg-bg);margin-bottom:4px;"><div style="height:4px;border-radius:2px;width:${s[1]}%;background:${CAL_B[s[2]].c};"></div></div>
+            <div style="font-size:12px;color:var(--text-2);line-height:1.5;">${s[3]}</div></div>`).join('')}</div>
+        <div class="inset-box" style="border-left:3px solid var(--blue);font-size:12.5px;line-height:1.6;margin-bottom:6px;"><b class="blue">🎯 美股操作剧本：</b>${x.plan}</div>
+        <div class="inset-box" style="font-size:12px;line-height:1.6;margin-bottom:6px;"><b>👀 核心风向标：</b>${x.watch}</div>
+        <div class="inset-box" style="border-left:3px solid var(--down);font-size:12px;line-height:1.6;"><b class="down">🛡️ 风控线：</b>${x.risk}</div>`;
+    }
+    function renderUsCalMonth(key) {
+      const grid = document.getElementById('us-cal-grid'), tabs = document.getElementById('us-cal-month-tabs');
+      if (!grid || !tabs) return;
+      usCalMonth = key;
+      tabs.innerHTML = US_CAL_FORECAST.months.map(m => `<button onclick="renderUsCalMonth('${m.key}')" class="chip${m.key === key ? ' active' : ''}">${m.label} · ${m.tag}</button>`).join('');
+      if (!usCalSel || !usCalSel.startsWith(key)) {
+        const ks = Object.keys(US_CAL_FORECAST.days).filter(k => k.startsWith(key));
+        usCalSel = ks.find(k => US_CAL_FORECAST.days[k].b !== 'past') || ks[0];
+      }
+      const [Y, M] = key.split('-').map(Number);
+      const last = new Date(Y, M, 0).getDate();
+      let cells = [], first = true;
+      for (let d = 1; d <= last; d++) {
+        const dt = new Date(Y, M - 1, d), w = dt.getDay();
+        if (w === 0 || w === 6) continue;
+        if (first) { for (let k = 1; k < w; k++) cells.push('<div></div>'); first = false; }
+        const ds = `${Y}-${String(M).padStart(2, '0')}-${String(d).padStart(2, '0')}`, x = US_CAL_FORECAST.days[ds];
+        if (!x) { cells.push(`<div class="cal-cell" style="background:var(--seg-bg);opacity:.5;"><span class="cal-d">${d}</span></div>`); continue; }
+        let bg, bd = '1px solid transparent', mid = '', col = 'var(--text-2)';
+        if (x.b === 'past') { bg = 'var(--seg-bg)'; const c = x.a >= 0 ? 'var(--up)' : 'var(--down)'; mid = `<span class="mono" style="color:${c};font-weight:800;">${x.a >= 0 ? '+' : ''}${x.a.toFixed(2)}%</span>`; }
+        else if (x.b === 'det') { const B = CAL_B[x.p]; bg = B.bg; bd = '1.5px solid var(--blue)'; mid = `<span style="color:${B.c};font-weight:800;">★${B.t}</span>`; }
+        else { const B = CAL_B[x.b]; bg = B.bg; mid = `<span style="color:${B.c};font-weight:800;">${B.t}</span>`; if (x.b === 'off') col = 'var(--muted)'; }
+        const sel = usCalSel === ds ? 'box-shadow:0 0 0 2px var(--text) inset;' : '';
+        cells.push(`<div class="cal-cell" onclick="selectUsCalDay('${ds}')" style="background:${bg};border:${bd};${sel}"><span class="cal-d">${d}</span>${mid}<span class="cal-ev" style="color:${col};">${x.ev}</span></div>`);
+      }
+      grid.innerHTML = cells.join('');
+      const m = US_CAL_FORECAST.months.find(z => z.key === key), ms = document.getElementById('us-cal-month-summary');
+      if (ms && m) {
+        const T = CAL_B[m.tone];
+        ms.innerHTML = `<div class="inset-box" style="border-left:3px solid ${T.c};">
+          <b style="font-size:13.5px;">${m.title}</b>
+          <div class="grid cols-2" style="gap:6px;margin:8px 0;font-size:12px;">
+            <div><span class="muted">标普500 推演区间</span><br/><b class="mono">${m.range}</b></div>
+            <div><span class="muted">美股仓位节奏</span><br/><b class="mono">${m.pos}</b></div>
+          </div>
+          <div style="font-size:12px;color:var(--text-2);line-height:1.6;margin-bottom:4px;"><b>主线：</b>${m.theme}</div>
+          <div style="font-size:12px;color:var(--text-2);line-height:1.6;margin-bottom:8px;"><b class="down">风险：</b>${m.risk}</div>
+          <div style="display:flex;flex-direction:column;gap:5px;">${m.weeks.map(w => { const c = w[1] === 'past' ? 'var(--muted)' : CAL_B[w[1]].c; return `<div style="font-size:12px;line-height:1.55;"><b style="color:${c};">• ${w[0]}</b>：<span style="color:var(--text-2);">${w[2]}</span></div>`; }).join('')}</div>
+        </div>`;
+      }
+      selectUsCalDay(usCalSel, true);
+    }
+    function selectUsCalDay(ds, noRerender) {
+      const box = document.getElementById('us-cal-day-detail'), x = US_CAL_FORECAST.days[ds];
+      if (!box || !x) return;
+      usCalSel = ds;
+      const dt = new Date(ds + 'T00:00:00'), wd = '日一二三四五六'[dt.getDay()];
+      const head = `<b style="font-size:13.5px;">美东 ${ds.slice(0, 4)}/${ds.slice(5).replace('-', '/')} 周${wd} · ${x.ev}</b>`;
+      if (x.b === 'det') {
+        const i = US_CAL_FORECAST.detail.findIndex(z => z.d === ds), D = US_CAL_FORECAST.detail[i], B = CAL_B[D.bias];
+        box.innerHTML = `${head} <span class="tag ${B.tag}">★ ${D.biasTxt}</span><div style="color:var(--text-2);margin-top:4px;line-height:1.6;">${D.title} · 标普 <b class="mono">${D.range}</b>。<a href="#us-cal-plan" onclick="renderUsCalDetail(${i})" class="blue" style="font-weight:700;">查看上方详细推演 ↑</a></div>`;
+      } else if (x.b === 'past') {
+        box.innerHTML = `${head} <span class="tag ${x.a >= 0 ? 't-up' : 't-down'} mono">标普实际 ${x.a >= 0 ? '+' : ''}${x.a.toFixed(2)}%</span><div style="color:var(--text-2);margin-top:4px;line-height:1.6;">${x.n}</div>`;
+      } else {
+        const B = CAL_B[x.b];
+        box.innerHTML = `${head} <span class="tag ${B.tag}">粗推·${B.t}</span><div style="color:var(--text-2);margin-top:4px;line-height:1.6;">${x.n}</div>`;
+      }
+      if (!noRerender) renderUsCalMonth(usCalMonth);
+    }
+    function renderUsCalendar() {
+      const eb = document.getElementById('us-cal-eyebrow');
+      if (eb) eb.textContent = 'US CALENDAR PROJECTION · ' + US_CAL_FORECAST.asof + ' · 未来3天详推 + 12月/1月/2月粗推 · 每日滚动';
+      renderUsCalDetail(0);
+      renderUsCalMonth('2026-12');
+    }
+
     window.addEventListener('load', () => {
       renderInstHub();
       renderCore4();
@@ -2573,6 +2844,7 @@ const Q1_PLAN_DATA = {"meta": {"title": "2026.12—2027.02 实盘最新持仓（
       renderQ1Roadmap();
       filterQ1Stocks('core');
       renderCalendar();
+      renderUsCalendar();
       redrawAll();
     });
     window.addEventListener('resize', () => { clearTimeout(window._rt); window._rt = setTimeout(redrawAll, 100); });
