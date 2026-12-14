@@ -185,10 +185,15 @@ def calc_signal(stock):
             return f"🚨 破位急跌预警·反抽清/破{stock['stop_loss']}止损"
         return f"⚠️ 待换仓观察·借反抽切→{swap_to}"
 
+    s_sup = stock.get("strong_sup") or stock["stop_loss"]
     if p <= stock["stop_loss"]:
         if is_standby:
             return "🚫 替补破位·暂不考虑"
         return f"🔴 红灯破位！立刻调仓换→{swap_to}"
+    if p <= s_sup:
+        if is_standby:
+            return "🚫 替补破位·暂不考虑"
+        return f"🔴 破强支撑红线·破位预警→{swap_to}"
     if p <= stock["sup_high"]:
         return "⭐ 替补已进低吸区·随时可切入" if is_standby else "⭐ 落入支撑区·可分批低吸"
     if p >= stock["res_low"]:
@@ -313,7 +318,7 @@ def main():
     if buy_alerts:
         tips.append("⭐ 支撑/压力触发：" + "；".join(buy_alerts[:4]))
     if not tips:
-        tips.append("6股+3ETF全部绿灯运行，严守强支撑与15%现金纪律！")
+        tips.append("实盘7核+待配标的全部绿灯运行，严守强支撑与15%现金纪律！")
     tip_text = " | ".join(tips)
 
     anomalies = []
