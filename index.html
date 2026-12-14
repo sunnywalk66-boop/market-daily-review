@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#f5f5f7" id="metaTheme" />
-  <title>大师复盘终端 · 2026-12-14 周一 16:00 A/港收盘全景 &amp; 未来3日日历推演</title>
+  <title>大师复盘终端 · 美东12/14 11:27 盘中实盘（BJT 12/15 00:27）· 博通/美光/甲骨文/特斯拉齐飙!</title>
   <style>
     /* ================ Apple / iPhone 原生级设计体系（零外链 · 手机零溢出 · 极致清晰） ================ */
     :root, [data-theme="light"] {
@@ -290,7 +290,7 @@
       <div class="nav-top">
         <div class="nav-title-wrap">
           <h1 class="nav-title">大师复盘终端</h1>
-          <div class="nav-sub">2026-12-14 周一收盘全景 · 沪指3632.6(+0.10%)超3700股飘红 · 情绪64分 · 48行业+120亿 · 盛达+2.16%/恒科+1.86% · 欧盘期指ES+0.75%!</div>
+          <div class="nav-sub">美东12/14 11:27 (BJT 00:27) 美股盘中 · 标普7,086(+0.28%) · 纳指+0.61% · AVGO+2.9%/MU+3.5%/TSLA+4.2%/ORCL+4.6% · 金银中概回踩!</div>
         </div>
         <button id="themeBtn" onclick="toggleTheme()" class="icon-btn">🌙 深色</button>
       </div>
@@ -298,15 +298,15 @@
       <!-- Apple 原生三档分段切换器 -->
       <div class="seg-wrap">
         <div class="seg-control">
-          <button id="seg-0830" onclick="switchMode('0830')" class="seg-btn">08:30 美股实盘</button>
+          <button id="seg-0830" onclick="switchMode('0830')" class="seg-btn active">08:30 美股实盘</button>
           <button id="seg-1200" onclick="switchMode('1200')" class="seg-btn">12:00 午盘/资金流</button>
-          <button id="seg-1600" onclick="switchMode('1600')" class="seg-btn active">16:00 收盘全景</button>
+          <button id="seg-1600" onclick="switchMode('1600')" class="seg-btn">16:00 收盘全景</button>
         </div>
       </div>
 
       <!-- 横向滑动子导航 -->
-      <div id="chips-0830" class="chip-scroller hidden">
-        <a href="#us-view-top" class="chip accent">🌅12/14美股·博通飙9%</a>
+      <div id="chips-0830" class="chip-scroller">
+        <a href="#us-view-top" class="chip accent">🌅美东12/14 11:27盘中</a>
         <a href="#us-cal-plan" class="chip" style="background:var(--blue-bg);color:var(--blue);">🗓️美股日历推演</a>
         <a href="#us-inst-hub" class="chip">🏛️全机构+大V总控台</a>
         <a href="#us-fed-2027" class="chip" style="background:var(--warn-bg);color:var(--orange);">🏦2027加息矩阵</a>
@@ -322,7 +322,7 @@
         <a href="#live-hk" class="chip" style="background:var(--blue-bg);color:var(--blue);">🇭🇰港股午盘</a>
         <a href="#live-afternoon" class="chip" style="background:var(--warn-bg);color:var(--orange);">🔮下午预测与操作</a>
       </div>
-      <div id="chips-1600" class="chip-scroller">
+      <div id="chips-1600" class="chip-scroller hidden">
         <a href="#s-sentiment" class="chip accent">🌡️情绪 64分(+20)</a>
         <a href="#s-top20" class="chip" style="background:var(--up-bg);color:var(--up);">🏆主力10强+雷达!</a>
         <a href="#s-plan" class="chip" style="background:var(--blue-bg);color:var(--blue);">🗓️A股日历(12/15-17)</a>
@@ -342,49 +342,49 @@
     <!-- ====================================================================== -->
     <!-- ==================== 08:30 早盘美股深度视图 ==================== -->
     <!-- ====================================================================== -->
-    <div id="view-0830" class="view-pane hidden">
+    <div id="view-0830" class="view-pane">
 
       <!-- 置顶：2026-12-07 周一 22:48 BJT 美股实盘第12期（美东 09:48 实盘 + 伯恩斯坦核心追踪 + 明日A/港股预警） -->
       <section id="us-view-top" class="card" style="border:1.5px solid var(--up);">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-          <span class="tag t-up">🌅 2026-12-14 08:30 美股第16期 · 12/11收盘</span>
-          <span class="mono muted" style="font-size:11.5px;">美东 12/11 官方收盘 + 11:30 BJT 亚太期指 · 本周迎美光+英央行+四巫日</span>
+          <span class="tag t-up">🌅 美东 12/14 11:27 盘中实盘 · 美股第17期</span>
+          <span class="mono muted" style="font-size:11.5px;">BJT 12/15 00:27 实时 · 今夜盘后甲骨文ORCL财报 · 周四美光+欧英央行!</span>
         </div>
-        <h2 style="font-size:17.5px;margin:0 0 8px;line-height:1.35;">惊魂暴跌后芯片+中概暴力大反攻！<b>博通 AVGO 核爆 <span class="up mono">+8.72% ($350.8)</span> · 费半SOX飙 <span class="up mono">+4.24%</span> · 中概KWEB飙 <span class="up mono">+3.27%</span> · 油价暴挫至 <span class="up mono">$83.5</span> · 周一期指续红 <span class="up mono">ES +0.51%</span>！</b></h2>
+        <h2 style="font-size:17.5px;margin:0 0 8px;line-height:1.35;">纳指两连攻收复 MA5！<b>博通 AVGO 连涨3日 <span class="up mono">+2.88% ($360.9)</span> · 美光 MU <span class="up mono">+3.45%</span> · 特斯拉 <span class="up mono">+4.24%</span> · 甲骨文财报前飙 <span class="up mono">+4.59%</span> · 警惕金银/中概回踩！</b></h2>
         <p style="font-size:13px;color:var(--text-2);margin:0 0 12px;">
-          <b>美东上周四–周五 (12/10–12/11) 过山车全景 + 周一 11:30 实时期指：</b> 上周四 12/10 美国 11 月 CPI 虽表面符合预期（整体 -0.1% MoM / +3.7% YoY，汽油大跌 -8.6%；核心 +0.2% MoM / +2.9% YoY），但受 <b>Nscale 暂停西弗吉尼亚数据中心（等 NVDA 信用担保受阻）+ NVDA 10-Q 警示潜在出口罚款 (-5.46%) + 联储鹰派阴影</b> 血洗，标普暴跌 <b>-2.91% (7,046.6)</b>、道指砸 <b>-1,500 点 (-3.13%)</b>！随即 <b>周五 12/11 迎来芯片 + 中概 + 油价暴跌三大强心针</b>：<br>
-          ① <b>🚀 博通核爆 +8.72% 领飞费半 SOX (+4.24% 至 9,167.8)</b>：市场暴力重估博通 Q1 AI 芯片 $260 亿指引，<b>AVGO 两天狂飙 +11% 收 $350.80 强势收复 MA20 ($326.7)</b>！同步引爆 <b>美光 MU +6.62% ($756.75)、设备龙 AMAT +4.37%、AMD +3.15%、LRCX +2.41%、TSM +2.07%</b>；<b>纳指收涨 +1.09% (23,588)、纳100 +1.28% (26,313)、标普止跌收涨 +0.28% (7,066.2)、VIX 暴降 -11.36% 至 23.25、10Y 美债续降至 4.88%</b>！<br>
-          ② <b>🇨🇳 中概暴走 + 地缘降温油价崩盘</b>：以色列前防长艾森科特宣誓就任新总理令中东局势显著缓和，<b>布油连续重挫至 $83.48 (-1.52%)、WTI $77.61</b>；叠加中国中央经济工作会议 + 汇金「类平准基金」重磅定调，<b>中概周五全线爆发：BIDU +6.94%、YINN +5.36%、PDD +4.64%、JD +3.30%、KWEB +3.27%、BABA +2.26%</b>，直接点燃今日港股恒科狂飙 <b>+2.10%</b>！<br>
-          ③ <b>🚨 周末 AI 两大重磅分化</b>：一方面 <b>OpenAI 突发 GPT-6.3 Astra</b>（强化长程自主执行与具身智能）+ <b>Anthropic 全球开放 Claude Duet (Opus 5.5)</b> 激活机器人与应用端；另一方面 <b>NVDA 再爆负面</b>（被曝拟停止向区域云直接卖芯片改出租算力、股价已抹去黄仁勋回归以来全部涨幅，且参院调查恐牵连更多官员），<b>周一 11:30 亚太期指续涨：标普 ES 7,104.8 (+0.51%) / 纳指 NQ 26,405 (+0.31%)</b>！
+          <b>美东周一 12/14 11:27（北京时间周二 00:27）盘中全景：</b> 美股延续周五修复节奏，<b>标普 7,086.1 (+0.28%)、纳指 23,732 (+0.61%)、纳100 26,466 (+0.58% 率先收复 MA5!)、费半 SOX 9,220 (+0.57%)、VIX 续降 -4.04% 至 22.31、10Y 美债稳守 4.88%</b>，盘面呈现三大极致分化：<br>
+          ① <b>🚀 AI 算力非 NVDA 主线彻底封神 + 特斯拉暴力反攻</b>：<b>博通 AVGO 再飙 +2.88% ($360.89) 连续 3 日涨超 2%</b>，<b>美光 MU 飙 +3.45% ($782.87)</b> 抢跑周四 12/17 正式财报，<b>甲骨文 ORCL 今夜盘后发财报提前狂拉 +4.59% ($101.64)</b>，<b>特斯拉 TSLA 暴涨 +4.24% ($363.96)</b> 重返 MA5 上方，<b>AMD +1.60% / GOOGL +1.14% / AMZN +1.11%</b> 齐涨；反观 <b>NVDA 仅微涨 +0.28% ($127.89，RSI 20.3 深套 MA20 下方)</b>，<b>Anthropic 首个 IPO 解禁日跌超 -3.5%</b>（但官宣 12/21 纳入纳指100，剔除 CoreWeave）！<br>
+          ② <b>⚠️ 明日周二 (12/15) A/港早盘两大逆风预警！</b> 美元指数走强至 <b>105.88 (+0.35%)</b> 砸压贵金属回踩——<b>COMEX 黄金失守 $3,700 报 $3,697.9 (-1.22%，跌破 MA20 $3,707)、白银急挫 -2.00% 至 $42.42 (SLV -3.13%)</b>；同时中概上周五暴涨后今日获利回吐：<b>KWEB -1.21%、PDD -5.39%、YINN -2.95%、BABA -2.08%、JD -1.98%</b>，明日早盘警惕 <b>盛达资源 / 招金 / 港股恒科</b> 低开洗盘！<br>
+          ③ <b>🏦 本周「三央行加息 + 财报 + 四巫日」密集核爆</b>：<b>今夜盘后</b> 甲骨文 ORCL 财报 → <b>周四 12/17</b> <b>美光 MU 正式财报 + 欧央行 ECB + 英国央行 BoE 决议</b> → <b>周五 12/18</b> <b>日本央行 BoJ 决议（短观指数 27 创 1991 年来新高，预计加息至 1.50%！）+ 年终四巫日</b>！另 G20 峰会传 <b>中美将探讨将贸易休战期延至 1 月 10 日之后</b>！
         </p>
 
         <div class="grid cols-4 cols-2-mob" style="margin-bottom:12px;">
-          <div class="idx-card" style="background:var(--up-bg);"><div class="idx-name"><span>标普 / 纳100 (12/11收)</span><span class="tag t-up">止跌反攻!</span></div><div class="idx-val mono up">7,066.2</div><div class="idx-sub mono up"><b>+0.28%</b> · NDX<b>+1.28%</b></div></div>
-          <div class="idx-card" style="background:var(--up-bg);"><div class="idx-name"><span>🚀博通AVGO / 费半SOX</span><span class="tag t-up">双双核爆!</span></div><div class="idx-val mono up">$350.8</div><div class="idx-sub mono up"><b>+8.72%</b> · SOX<b>+4.24%</b></div></div>
-          <div class="idx-card" style="background:var(--up-bg);"><div class="idx-name"><span>🇨🇳中概KWEB / 10Y美债</span><span class="tag t-up">东升西落!</span></div><div class="idx-val mono up">+3.27%</div><div class="idx-sub mono up">PDD+4.6% · 10Y <b>4.88%</b></div></div>
-          <div class="idx-card" style="background:var(--up-bg);"><div class="idx-name"><span>亚太期指ES (11:30)</span><span class="tag t-up">油破$84利多</span></div><div class="idx-val mono up">7,104.8</div><div class="idx-sub mono up"><b>+0.51%</b> · NQ <b>+0.31%</b></div></div>
+          <div class="idx-card" style="background:var(--up-bg);"><div class="idx-name"><span>标普 / 纳100 (盘中)</span><span class="tag t-up">NDX破MA5!</span></div><div class="idx-val mono up">7,086.1</div><div class="idx-sub mono up"><b>+0.28%</b> · NDX<b>+0.58%</b></div></div>
+          <div class="idx-card" style="background:var(--up-bg);"><div class="idx-name"><span>🚀博通 / 美光 / ORCL</span><span class="tag t-up">AI三箭齐发!</span></div><div class="idx-val mono up">$360.9</div><div class="idx-sub mono up"><b>+2.88%</b> · MU<b>+3.45%</b></div></div>
+          <div class="idx-card" style="background:var(--down-bg);"><div class="idx-name"><span>⚠️中概KWEB / PDD</span><span class="tag t-down">大涨后回吐</span></div><div class="idx-val mono down">-1.21%</div><div class="idx-sub mono down">PDD<b>-5.39%</b> · BABA-2.08%</div></div>
+          <div class="idx-card" style="background:var(--down-bg);"><div class="idx-name"><span>🥈金/银 (美元105.9)</span><span class="tag t-down">跌破$3700!</span></div><div class="idx-val mono down">$3,698</div><div class="idx-sub mono down"><b>-1.22%</b> · 银<b>-2.00%</b></div></div>
         </div>
 
-        <div class="inset-box" style="margin-bottom:12px;border:1.5px solid var(--up);background:var(--up-bg);">
+        <div class="inset-box" style="margin-bottom:12px;border:1.5px solid var(--orange);background:var(--warn-bg);">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-            <strong style="font-size:13.5px;">⏰ 本周 (12/14–12/18) 全球三大超级主线 &amp; A/港映射</strong>
-            <span class="tag t-up mono">顺风港股恒科 + 国产设备/机器人 + 盛达反攻!</span>
+            <strong style="font-size:13.5px;">⏰ 今夜 → 明早周二 (12/15 09:30–10:15 BJT) A/港映射速报</strong>
+            <span class="tag t-warn mono">利多机器人/特斯拉链 · 盛达/港科防低开不追高!</span>
           </div>
           <div style="font-size:12.5px;color:var(--text-1);line-height:1.58;">
-            • 🔥 <b>【政策+外盘共振：中央经济工作会 + 类平准基金 + 中概飙 +3.3%】</b>：周末政策大礼包直接引爆今日 <b>港股恒科飙 +2.10% (3,623)</b>、<b>A股 48 行业净买 +218 亿</b>；<b>华为徐直军官宣 2026 昇腾发货破百万、5 年 10 倍增长</b> + 美国 2027 NDAA 拟加严算力管制，继续 100% 锁死纯国产替代！<br/>
-            • 🤖 <b>【GPT-6.3 Astra 引爆具身智能机器人 + 盛达有色强势反攻】</b>：OpenAI 新模型强化机器人实时决策，今日 A 股 <b>机械行业净买 +21 亿、五洲新春涨停、汇川 +4.2%、拓斯达红盘</b>；有色专属 <b>盛达资源 (000603)</b> 上周五急洗 26.45 后今早精准回踩 26.26 反攻 <b>+2.12% 报 27.01</b>！<br/>
-            • 📅 <b>【本周美股三大雷区时间表】</b>：<b>12/16 (预计)</b> 美光 MU Q1 财报（检验 $615亿 指引）→ <b>12/17</b> 英国央行决议（90%概率加息）→ <b>12/18</b> 年终四巫日 + 富时 A50 调仓生效！控制节奏逢高减仓、逢低承接！
+            • 🤖 <b>【利多映射：TSLA 飙 +4.24% + 博通/美光续飙】</b>：明早直接催化 A 股 <b>人形机器人（拓斯达/柯力/汇川/恒立）</b> 与 <b>纯国产芯片设计 (`588780` 调样次日反攻!)</b>；同时关注今夜盘后 <b>甲骨文 ORCL</b> 财报对 AI 云算力情绪的影响！<br/>
+            • ⚠️ <b>【逆风低吸：白银跌 -2.0% / 黄金破 $3,700 + 中概 KWEB -1.2%】</b>：美元指数走强至 105.88 压制金银，明早 <b>盛达资源 (`000603` 昨收 27.02)</b> 与 <b>招金 (`01818.HK`)</b> 大概率低开回踩——切忌盲目竞价追高，盯 <b>盛达 26.2–26.5 黄金坑支撑</b>；港股恒科昨日大涨 +1.86% 后今早随中概微调属良性消化！<br/>
+            • 🔥 <b>【明早 10:00 BJT 中国重磅数据】</b>：明日周二 10:00 公布 <b>中国 11 月工业增加值 / 社零 / 固投数据</b>，叠加 <b>G20 峰会中美贸易休战延期传闻</b>，低开反而是检验承接力与低吸 <b>588780 / 瑞芯微 / 盛达</b> 的窗口！
           </div>
         </div>
 
         <div class="chip-scroller" style="padding:0;">
-          <a href="#us-cal-plan" class="chip" style="background:var(--blue-bg);color:var(--blue);">🗓️美股日历推演</a>
+          <a href="#us-cal-plan" class="chip" style="background:var(--blue-bg);color:var(--blue);">🗓️美股日历(12/15-17)</a>
           <a href="#us-inst-hub" class="chip active">🏛️全机构观点总控台</a>
           <a href="#us-fed-2027" class="chip">🏦2027加息矩阵</a>
           <a href="#us-core4" class="chip" style="background:var(--up-bg);color:var(--up);">🎯QQQ/BTC/金/银</a>
-          <a href="#us-sectors" class="chip">📊6大板块12/11收</a>
+          <a href="#us-sectors" class="chip">📊6大板块盘中</a>
           <a href="#us-targets" class="chip">🎯目标价速查</a>
-          <a href="#us-gurus" class="chip">🧭A/港作战铁律</a>
+          <a href="#us-gurus" class="chip">🧭明早A/港铁律</a>
         </div>
       </section>
 
@@ -393,7 +393,7 @@
         <div id="us-bernstein"></div>
         <div id="us-quant"></div>
         <div class="sec-header">
-          <div class="sec-eyebrow">WALL STREET INSTITUTIONS · QUANT · BLOOMBERG · KOLS · POST-CPI &amp; AVGO · 2026-12-14 11:30 BJT · 美东12/11收盘</div>
+          <div class="sec-eyebrow">WALL STREET INSTITUTIONS · QUANT · BLOOMBERG · KOLS · LIVE MON 12/14 11:27 EST (BJT 00:27)</div>
           <h2 class="sec-h2">🏛️ 华尔街全机构 × 量化 × 彭博 × 大V 实时观点总控台（12/10暴跌 → 博通+8.7%暴力反攻复盘）</h2>
         </div>
 
@@ -401,7 +401,7 @@
         <div class="card" style="border:1.5px solid var(--blue);margin-bottom:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
             <strong style="font-size:14.5px;">⚡ CPI 落地 + 博通反攻后全机构 Key Points 归纳（谁猜对了？本周赌什么？）</strong>
-            <span class="tag t-blue mono">12/14 11:30 聚合 · 8大信源</span>
+            <span class="tag t-blue mono">美东12/14 11:27 实盘 · 8大信源</span>
           </div>
           <div class="ios-list" style="font-size:12.5px;color:var(--text-2);">
             <div class="ios-row" style="padding:6px 0;"><div><b>1. 🏆 伯恩斯坦 #1 首选博通 AVGO ($575) 两天飙 +11% 封神，彻底打脸 AI 硬件见顶论！</b>：周四虽受 Nscale 暂停西弗吉尼亚数据中心拖累全市场大跌 -2.91%，但周五市场重估博通 Q1 AI $260 亿指引，<b>AVGO 核爆 +8.72% ($350.80) 率先收复 MA20 ($326.7)</b>，携 <b>MU +6.62% / AMAT +4.37%</b> 引爆费半 SOX 狂飙 <b>+4.24%</b>！</div></div>
@@ -451,16 +451,16 @@
       <!-- 2. 🎯 四大核心资产深度解析：QQQ · BTC · 黄金 · 白银（技术面支撑压力 × 2027加息节奏 × 关联A/港股 × 明早操作） -->
       <section id="us-core4">
         <div class="sec-header">
-          <div class="sec-eyebrow">4 CORE MACRO ASSETS · QQQ / BTC / GOLD / SILVER · 美东12/11官方收盘 + 12/14 11:30 BJT 实时</div>
-          <h2 class="sec-h2">🎯 四大核心资产深度解析：QQQ · BTC · 黄金 · 白银（支撑压力 × 12/11收盘 × 今日A/港操作）</h2>
+          <div class="sec-eyebrow">4 CORE MACRO ASSETS · QQQ / BTC / GOLD / SILVER · 美东12/14 11:27 盘中实盘 (BJT 00:27)</div>
+          <h2 class="sec-h2">🎯 四大核心资产深度解析：QQQ · BTC · 黄金 · 白银（支撑压力 × 盘中实盘 × 明早A/港操作）</h2>
         </div>
 
         <!-- 四大资产实时快照条 -->
         <div class="grid cols-4 cols-2-mob" style="margin-bottom:10px;">
-          <div class="idx-card" style="background:var(--up-bg);"><div class="idx-name"><span>QQQ (12/11收)</span><span class="tag t-up">博通带反攻!</span></div><div class="idx-val mono up">$640.57</div><div class="idx-sub mono up"><b>+1.26%</b> · NQ期指+0.31%</div></div>
-          <div class="idx-card" style="background:var(--warn-bg);"><div class="idx-name"><span>BTC (11:30实盘)</span><span class="tag t-warn">守$47.5k磨底</span></div><div class="idx-val mono down">$47,496</div><div class="idx-sub mono down"><b>-0.22%</b> · RSI 32.1</div></div>
-          <div class="idx-card" style="background:var(--up-bg);"><div class="idx-name"><span>COMEX 黄金</span><span class="tag t-up">稳守MA20!</span></div><div class="idx-val mono down">$3,732.0</div><div class="idx-sub mono down"><b>-0.31%</b> · MA20 $3,709</div></div>
-          <div class="idx-card" style="background:var(--up-bg);"><div class="idx-name"><span>🥈COMEX 白银</span><span class="tag t-up">亚盘止跌翻红</span></div><div class="idx-val mono up">$43.60</div><div class="idx-sub mono up"><b>+0.72%</b> · 盛达+2.12%!</div></div>
+          <div class="idx-card" style="background:var(--up-bg);"><div class="idx-name"><span>QQQ (盘中实盘)</span><span class="tag t-up">收复MA5!</span></div><div class="idx-val mono up">$644.39</div><div class="idx-sub mono up"><b>+0.60%</b> · MA20 $649.6</div></div>
+          <div class="idx-card" style="background:var(--warn-bg);"><div class="idx-name"><span>BTC (实时)</span><span class="tag t-warn">守$47k磨底</span></div><div class="idx-val mono">$46,935</div><div class="idx-sub mono"><b>+0.00%</b> · RSI 28.5</div></div>
+          <div class="idx-card" style="background:var(--down-bg);"><div class="idx-name"><span>⚠️COMEX 黄金</span><span class="tag t-down">失守$3700</span></div><div class="idx-val mono down">$3,697.9</div><div class="idx-sub mono down"><b>-1.22%</b> · MA20 $3,707</div></div>
+          <div class="idx-card" style="background:var(--down-bg);"><div class="idx-name"><span>🥈COMEX 白银</span><span class="tag t-down">美元砸盘!</span></div><div class="idx-val mono down">$42.42</div><div class="idx-sub mono down"><b>-2.00%</b> · SLV -3.13%</div></div>
         </div>
 
         <!-- 交互筛选胶囊 -->
@@ -475,16 +475,16 @@
         <!-- 动态渲染 4 大资产深度分析卡 -->
         <div id="core4-grid" class="grid cols-2" style="margin-bottom:12px;"></div>
 
-        <!-- 今日 (12/14 周一) 关联 A股 & 港股总执行时间表 -->
-        <div class="card" style="border:1.5px solid var(--up);background:var(--up-bg);">
+        <!-- 明日 (12/15 周二) 关联 A股 & 港股总执行时间表 -->
+        <div class="card" style="border:1.5px solid var(--orange);background:var(--warn-bg);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-            <strong style="font-size:14.5px;">⏰ 今日 (12/14 周一) 关联 A股/港股 实战作战时间表（博通+8.7% · 中概+3.3% · 类平准基金落地！）</strong>
-            <span class="tag t-up mono">盛达领涨 · 588780调样坑低吸 · 港科狂飙!</span>
+            <strong style="font-size:14.5px;">⏰ 明早 (12/15 周二) 09:30–10:30 关联 A股/港股 实战时间表（美股芯片/TSLA飙 · 金银/中概回踩！）</strong>
+            <span class="tag t-warn mono">机器人/588780顺风 · 盛达/港科防低开不慌!</span>
           </div>
           <div class="ios-list" style="font-size:12.5px;color:var(--text-1);">
-            <div class="ios-row" style="padding:6px 0;"><div><b>早盘验真（已完成 · 11:30 午盘定格）</b>：① <b>东升西落主升</b>：隔夜中概 KWEB +3.27% + 汇金「类平准基金」重磅定调，直接引爆今日 <b>港股恒科狂飙 +2.10% (3,635)</b>、A 股 48 行业净买 <b>+218 亿 (37入/11出)</b>；② <b>黄金坑精准兑现</b>：<b>盛达资源 (<code>000603</code>)</b> 踩 26.26 反攻 <b>+2.12% (27.01)</b> 领涨 10 猛虎，<b>瑞芯微 (<code>603893</code>)</b> 踩 MA20 (211) 缩量翻红 <b>+0.70% (212.8)</b>！</div></div>
-            <div class="ios-row" style="padding:6px 0;"><div><b>调样出清 vs 高位排雷（13:00–14:30 核心观察）</b>：① <b>588780 (<code>0.711 -1.52%</code>) 调样洗盘不割肉</b>：今日半年度调样生效导致科创权重短线兑现，恰精准落入 <b>0.705–0.712</b> 左侧低吸区；② <b>严禁接刀高位退潮股与海外 CPO 脉冲</b>：荣联/华胜/长虹大跌、<b>拓维信息 (27.92)</b> 等缩量止跌再看；港股币股 <code>03042.HK</code> / <code>00863.HK</code> 脉冲只卖不追！</div></div>
-            <div class="ios-row" style="padding:6px 0;"><div><b>下午至本周关键节点（仓位稳守 80% · 留 20% 机动）</b>：① 锁稳顺风核心 <b>盛达资源 / 三只松鼠(新高) / 拓斯达 / 港股腾讯·阿里·中芯H·招金</b>；② 逢低承接 <b>588780 / 北方华创(521) / 精测电子(117.6) / 瑞芯微(212.8)</b>；③ 紧盯 <b>明日周二 10:00 中国 11 月工业/社零数据</b> 与 <b>本周美股美光财报 / 英央行 / 四巫日</b>！</div></div>
+            <div class="ios-row" style="padding:6px 0;"><div><b>09:30–09:45 早盘分化应对（盯两条主线）</b>：① <b>顺风领涨线</b>：TSLA 飙 <b>+4.24%</b> + AVGO/MU 续飙，盯 <b>拓斯达 / 汇川 / 恒立 / 柯力</b> 与 <b>588780 (0.710 调样次日反攻!)</b> + <b>瑞芯微 (踩稳 MA20)</b>；② <b>低开抗压线</b>：白银跌 <b>-2.00%</b> + 中概 KWEB <b>-1.21%</b>，<b>盛达资源</b> 盯 <b>26.2–26.5</b> 支撑，港股 <b>腾讯/阿里/中芯H</b> 低开不杀跌！</div></div>
+            <div class="ios-row" style="padding:6px 0;"><div><b>10:00 关键催化（中国 11 月工业/社零/固投数据公布！）</b>：数据落地直接决定 <b>三只松鼠 (消费)</b> 与大盘能否向 <b>3,682.6</b> 发起冲击；叠加 <b>G20 峰会中美贸易休战延期传闻</b>，若数据稳健低开高走概率极高！</div></div>
+            <div class="ios-row" style="padding:6px 0;"><div><b>全天铁律（仓位 80% · 留 20% 应对周四/五三央行+四巫日）</b>：继续 <b>零科创688个股 / 零海外NVDA绑定链 / 严禁接刀高位连板退潮股（荣联/华胜/长虹）</b>！</div></div>
           </div>
         </div>
       </section>
@@ -492,69 +492,69 @@
       <!-- 2. 6大核心板块 & 龙头全覆盖（22:48 BJT 实盘） -->
       <section id="us-sectors">
         <div class="sec-header">
-          <div class="sec-eyebrow">US 6 CORE SECTORS OFFICIAL CLOSE · FRI 2026-12-11 (SYNCED MON 12/14 11:30 BJT)</div>
-          <h2 class="sec-h2">📊 美股 6 大核心板块官方收盘：博通飙 +8.7% 携费半/中概狂欢，油价暴跌、加密股承压！</h2>
+          <div class="sec-eyebrow">US 6 CORE SECTORS LIVE · MON 2026-12-14 11:27 EST (BJT 12/15 00:27)</div>
+          <h2 class="sec-h2">📊 美股 6 大核心板块盘中实盘：博通/美光/甲骨文/特斯拉齐飙，金银与中概回踩！</h2>
         </div>
 
         <div class="grid cols-3">
           <div class="card card-tight" style="border:1.5px solid var(--up);">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>1. 🚀 博通+美光领爆费半SOX!</b><span class="tag t-up">SOX +4.24%</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>1. 🚀 博通3连飙+美光抢跑财报!</b><span class="tag t-up">SOX +0.57%</span></div>
             <div class="ios-list" style="font-size:12.5px;">
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>AVGO (破MA20!) / MU</b><span class="mono up"><b>$350.8 (+8.72%)</b> / <b>+6.62%</b></span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>AMAT / AMD / LRCX / TSM</b><span class="mono up"><b>+4.37%</b> / <b>+3.15%</b> / +2.41% / +2.07%</span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>NVDA (仍受困$127.5)</b><span class="mono up">$127.53 (+1.56%)</span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>AVGO / MU (周四财报!)</b><span class="mono up"><b>$360.9 (+2.88%)</b> / <b>+3.45%</b></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>AMD / NVDA (仍困$128)</b><span class="mono up"><b>+1.60%</b> / $127.89 (+0.28%)</span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>AMAT / LRCX / TSM</b><span class="mono down">-2.42% / -0.93% / -0.33%</span></div></div>
             </div>
-            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">AVGO 两天飙 +11% 称王 ASIC，AMAT +4.4% 延续设备强周期；NVDA 虽微弹但仍深陷算力出租转型与国会调查泥潭！</p>
+            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">AVGO 连续 3 日涨超 2% 冲至 $360.9，MU 飙至 $782.9 抢跑周四 12/17 财报；设备股周五大涨后今日小幅获利回吐。</p>
           </div>
 
           <div class="card card-tight" style="border:1.5px solid var(--up);">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>2. 🇨🇳 中概股全线暴力大反攻!</b><span class="tag t-up">KWEB +3.27%</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>2. 🔥 甲骨文财报前飙+TSLA反攻!</b><span class="tag t-up">ORCL +4.59%</span></div>
             <div class="ios-list" style="font-size:12.5px;">
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>BIDU / YINN / PDD</b><span class="mono up"><b>+6.94%</b> / <b>+5.36%</b> / <b>+4.64%</b></span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>JD / BABA / FXI</b><span class="mono up"><b>+3.30%</b> / <b>+2.26%</b> / +1.81%</span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>USD/CNY (稳守6.68)</b><span class="mono">6.68 (+0.06%)</span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>ORCL (今夜盘后!) / TSLA</b><span class="mono up"><b>+4.59%</b> / <b>+4.24%</b></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>GOOGL / AMZN / IGV</b><span class="mono up"><b>+1.14%</b> / <b>+1.11%</b> / +0.77%</span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>META / MSFT / AAPL</b><span class="mono down">-1.56% / -0.68% / -0.60%</span></div></div>
             </div>
-            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">外资抢跑中央经济工作会议+类平准基金大礼包，直接引爆今日港股恒科指数狂拉 +2.10%！</p>
-          </div>
-
-          <div class="card card-tight" style="border:1.5px solid var(--orange);">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>3. 科技巨头分化 · 软件弱反弹</b><span class="tag t-warn">IGV -0.65%</span></div>
-            <div class="ios-list" style="font-size:12.5px;">
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>ADBE / AMZN / TSLA</b><span class="mono up"><b>+1.90%</b> / +1.00% / +0.37%</span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>GOOGL / AAPL / MSFT</b><span class="mono down">-1.15% / -0.81% / -0.38%</span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>COST (财报后回落)</b><span class="mono down">$1,048.9 (-1.64%)</span></div></div>
-            </div>
-            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">资金从防御大蓝筹切回高弹性芯片 ASIC/存储；周末 OpenAI GPT-6.3 Astra 与 Claude Duet 落地刺激软件应用预期。</p>
-          </div>
-
-          <div class="card card-tight" style="border:1.5px solid var(--up);">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>4. 📉 油价暴崩 -5% · 美债破4.9%!</b><span class="tag t-up">10Y 4.88% / 油$83.5</span></div>
-            <div class="ios-list" style="font-size:12.5px;">
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>布伦特原油 / WTI原油</b><span class="mono up"><b>$83.48 (-1.52%)</b> / $77.61</span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>10Y美债 / VIX恐慌</b><span class="mono up"><b>4.88% (-0.93%)</b> / <b>23.25 (-11.36%)</b></span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>美元指数 DXY</b><span class="mono">105.54 (+0.03%)</span></div></div>
-            </div>
-            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">以色列新总理就职大幅消解中东地缘溢价，油价暴跌大幅减轻 2027 通胀与加息压力！</p>
-          </div>
-
-          <div class="card card-tight" style="border:1.5px solid var(--up);">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>5. 🏆 黄金守MA20 · 白银止跌翻红</b><span class="tag t-up">金$3,732 / 银+0.72%</span></div>
-            <div class="ios-list" style="font-size:12.5px;">
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>COMEX 黄金 / GLD</b><span class="mono">$3,732.0 (-0.31%) / <b class="up">+0.78%</b></span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>COMEX 白银 / SLV</b><span class="mono up"><b>$43.60 (+0.72%)</b> / +0.13%</span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>A股盛达资源 / 518880</b><span class="mono up"><b>+2.12%</b> / <b>+1.27%</b></span></div></div>
-            </div>
-            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">白银上周急洗后今早止跌反弹，叠加 10Y 跌至 4.88%，直接点燃 A 股盛达资源强反弹 +2.12%！</p>
+            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">ORCL 今夜盘后财报引爆 AI 云预期；TSLA 暴涨 +4.24% 站回 MA5；Anthropic 首日解禁跌超 -3.5%（12/21纳入纳指100）。</p>
           </div>
 
           <div class="card card-tight" style="border:1.5px solid var(--down);">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>6. ₿ 加密股周五承压 · 港币股反抽</b><span class="tag t-down">COIN -3.04% / MSTR -6.48%</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>3. ⚠️ 中概大涨后获利回吐</b><span class="tag t-down">KWEB -1.21%</span></div>
             <div class="ios-list" style="font-size:12.5px;">
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>BTC-USD (11:30)</b><span class="mono">$47,496 (-0.22%)</span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>IBIT / COIN / MSTR</b><span class="mono down">-1.78% / <b>-3.04%</b> / <b>-6.48%</b></span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>港股 03042 / 00863</b><span class="mono up"><b>+2.68%</b> / <b>+8.79%</b></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>PDD / YINN / BABA</b><span class="mono down"><b>-5.39%</b> / <b>-2.95%</b> / <b>-2.08%</b></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>JD / BIDU</b><span class="mono down">-1.98% / -1.02%</span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>USD/CNY (稳守6.68)</b><span class="mono">6.68 (+0.08%)</span></div></div>
             </div>
-            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">BTC 仍在 $47.5k 磨底，远离 MA20 ($53k)，币股短线高波动只逢高减仓不追涨！</p>
+            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">上周五暴飙 +3.3% 后良性回吐，G20 峰会传中美探讨延长贸易休战期，中概仍稳站 MA20 ($21.66) 上方！</p>
+          </div>
+
+          <div class="card card-tight" style="border:1.5px solid var(--orange);">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>4. 🏦 美元冲105.9 · 10Y稳守4.88%</b><span class="tag t-warn">DXY 105.88</span></div>
+            <div class="ios-list" style="font-size:12.5px;">
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>10Y美债 / VIX恐慌</b><span class="mono up"><b>4.88%</b> / <b>22.31 (-4.04%)</b></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>布伦特原油 / WTI原油</b><span class="mono">$85.42 (+0.77%) / $77.93</span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>美元指数 DXY</b><span class="mono down"><b>105.88 (+0.35%)</b></span></div></div>
+            </div>
+            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">欧/英/日三央行本周集体加息前美元走强，但 10Y 稳守 4.88% 且 VIX 续跌 -4%，权益风险偏好温和回暖！</p>
+          </div>
+
+          <div class="card card-tight" style="border:1.5px solid var(--down);">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>5. ⚠️ 强美元砸破金$3700 / 银-2%</b><span class="tag t-down">金$3,698 / 银-2.0%</span></div>
+            <div class="ios-list" style="font-size:12.5px;">
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>COMEX 黄金 / GLD</b><span class="mono down"><b>$3,697.9 (-1.22%)</b> / -1.37%</span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>COMEX 白银 / SLV</b><span class="mono down"><b>$42.42 (-2.00%)</b> / <b>-3.13%</b></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>明日映射：盛达 / 招金</b><span class="mono">防早盘低开回踩26.2</span></div></div>
+            </div>
+            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">美元走强至 105.9 令金银短线承压，明早 A 股盛达资源与港股招金切忌追高，守支撑位低吸！</p>
+          </div>
+
+          <div class="card card-tight" style="border:1.5px solid var(--orange);">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>6. ₿ BTC 守$47k · 币股企稳反弹</b><span class="tag t-warn">IBIT +1.05% / MSTR +1.75%</span></div>
+            <div class="ios-list" style="font-size:12.5px;">
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>BTC-USD (实时)</b><span class="mono">$46,935 (+0.00%)</span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>IBIT / MSTR / COIN</b><span class="mono up"><b>+1.05%</b> / <b>+1.75%</b> / <span class="down">-1.08%</span></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>RSI 超卖监测</b><span class="mono">BTC RSI 28.5</span></div></div>
+            </div>
+            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">BTC RSI 跌至 28.5 超卖磨底，IBIT/MSTR 先行翻红，等站回 $50k 再看趋势反转！</p>
           </div>
         </div>
       </section>
@@ -604,22 +604,22 @@
       <!-- 4. 今夜三大核爆焦点深度拆解 -->
       <section id="us-topics">
         <div class="sec-header">
-          <div class="sec-eyebrow">BREAKING CATALYSTS DEEP DIVE · 2026-12-14 11:30 BJT</div>
-          <h2 class="sec-h2">💥 周末至周一全球三大核爆焦点（博通+8.7%封神 / GPT-6.3 Astra+Claude Duet / 中东缓和油破$84）</h2>
+          <div class="sec-eyebrow">BREAKING CATALYSTS DEEP DIVE · MON 2026-12-14 11:27 EST</div>
+          <h2 class="sec-h2">💥 今夜美股三大核爆焦点（甲骨文盘后财报 / 纳指100纳Anthropic踢CoreWeave / 三央行加息周）</h2>
         </div>
 
         <div class="grid cols-3">
           <div class="card card-tight" style="border:1.5px solid var(--up);">
-            <span class="tag t-up">1. 博通核爆 +8.7% vs NVDA 算力出租泥潭</span>
-            <p style="font-size:12.5px;color:var(--text-2);margin:6px 0 0;"><b>博通 AVGO</b> 周五暴飙 <b>+8.72% ($350.80)</b> 率先收复 MA20，带动费半 SOX 飙 <b>+4.24%</b>、美光 <b>+6.62%</b>、AMAT <b>+4.37%</b>！相反 <b>NVDA</b> 已抹去黄仁勋回归以来全部涨幅，周末被曝拟停止向区域云卖芯改出租算力，参院调查仍悬顶！</p>
+            <span class="tag t-up">1. 今夜盘后 ORCL 财报 + 博通/美光狂飙</span>
+            <p style="font-size:12.5px;color:var(--text-2);margin:6px 0 0;"><b>甲骨文 ORCL</b> 今夜盘后公布财报，盘中已大涨 <b>+4.59% ($101.64)</b> 检验 AI 云资本开支成色；<b>博通 AVGO (+2.88%)</b> 连续 3 日涨超 2%，<b>美光 MU (+3.45%)</b> 抢跑本周四 12/17 正式财报！</p>
           </div>
-          <div class="card card-tight" style="border:1.5px solid var(--up);">
-            <span class="tag t-up">2. GPT-6.3 Astra + Claude Duet 齐发引爆机器人</span>
-            <p style="font-size:12.5px;color:var(--text-2);margin:6px 0 0;">周末 <b>OpenAI 正式推出 GPT-6.3 Astra</b>（强化长程自主执行与具身智能推理），<b>Anthropic 同步在 150+ 国家开放 Claude Duet (Opus 5.5)</b>！今日直接引爆 A 股机器人丝杠总龙 <b>五洲新春涨停 (+14.6亿 #1)</b>、机械行业净买 +21亿！</p>
+          <div class="card card-tight" style="border:1.5px solid var(--orange);">
+            <span class="tag t-warn">2. 纳指100 官宣纳 Anthropic &amp; GM，踢 CoreWeave!</span>
+            <p style="font-size:12.5px;color:var(--text-2);margin:6px 0 0;">纳斯达克 100 年度调样官宣 <b>12/21 正式纳入 Anthropic 与通用汽车 GM、剔除 CoreWeave</b>！今日恰逢 <b>Anthropic 首个早期投资者解禁日</b>，股价承压跌超 -3.5%，大摩首予「增持」目标 $175！</p>
           </div>
-          <div class="card card-tight" style="border:1.5px solid var(--up);">
-            <span class="tag t-up">3. 中东缓和油价破 $84 + 中国类平准基金</span>
-            <p style="font-size:12.5px;color:var(--text-2);margin:6px 0 0;">以色列前防长艾森科特宣誓就任新总理令油价跌至 <b>$83.48</b>、10Y 美债落至 <b>4.88%</b>；叠加中国中央经济工作会 + 汇金「类平准基金」重磅定调，中概 <b>KWEB +3.27%</b> 与今日 <b>港股恒科 +2.10%</b> 暴力共振！</p>
+          <div class="card card-tight" style="border:1.5px solid var(--down);">
+            <span class="tag t-down">3. 欧/英/日三央行齐加息倒计时 + G20 贸易休战</span>
+            <p style="font-size:12.5px;color:var(--text-2);margin:6px 0 0;">本周四 <b>ECB + BoE</b>、周五 <b>BoJ（短观指数 27 创 1991 年来新高，料加息至 1.50%！）</b> 三连加息推升美元至 <b>105.88</b> 砸压金银；同时 G20 峰会传 <b>中美将商讨延长贸易休战至 1 月 10 日以后</b>！</p>
           </div>
         </div>
       </section>
@@ -628,7 +628,7 @@
       <!-- 6. 华尔街（伯恩斯坦 + 高盛/大行）目标价 & 关键支撑位清单 -->
       <section id="us-targets">
         <div class="sec-header">
-          <div class="sec-eyebrow">BERNSTEIN &amp; WALL STREET TARGETS · OFFICIAL 2026-12-11 CLOSE + MON 12/14 11:30 BJT</div>
+          <div class="sec-eyebrow">BERNSTEIN &amp; WALL STREET TARGETS · LIVE MON 2026-12-14 11:27 EST (BJT 00:27)</div>
           <h2 class="sec-h2">🎯 伯恩斯坦 / 高盛目标价 &amp; 龙头核心支撑压力速查</h2>
         </div>
         <div class="card card-tight">
@@ -639,28 +639,28 @@
       <!-- 7. 美联储 / 美债 / 汇率宏观监测 -->
       <section id="us-macro">
         <div class="sec-header">
-          <div class="sec-eyebrow">GLOBAL MACRO DASHBOARD · 10Y 4.88% · BRENT $83.5 · VIX 23.2 · 2026-12-14 11:30 BJT</div>
-          <h2 class="sec-h2">🏦 四大宏观风向标：10Y 美债续落 4.88% · 油价破 $84 · VIX 暴降 -11.4%！</h2>
+          <div class="sec-eyebrow">GLOBAL MACRO DASHBOARD · 10Y 4.88% · DXY 105.88 · VIX 22.3 · MON 12/14 11:27 EST</div>
+          <h2 class="sec-h2">🏦 四大宏观风向标：VIX 续跌 -4% · 10Y 稳守 4.88% · 美元冲 105.9 压制金银！</h2>
         </div>
         <div class="grid cols-4 cols-2-mob">
-          <div class="card card-tight"><span class="tag t-up">🔥 10Y美债续降!</span><div class="mono up" style="font-size:20px;font-weight:800;margin:6px 0 4px;">4.88%</div><div style="font-size:12px;color:var(--text-2);">周五续落 <b>-0.93%</b> 创议息后新低，大幅缓解科技与贵金属估值压制！</div></div>
-          <div class="card card-tight"><span class="tag t-up">📉 布油暴挫破$84!</span><div class="mono up" style="font-size:20px;font-weight:800;margin:6px 0 4px;">$83.48</div><div style="font-size:12px;color:var(--text-2);">以色列新总理就职缓和地缘风险，油价暴跌彻底封杀二次通胀恐慌！</div></div>
-          <div class="card card-tight"><span class="tag t-up">VIX 恐慌大降!</span><div class="mono up" style="font-size:20px;font-weight:800;margin:6px 0 4px;">23.25</div><div style="font-size:12px;color:var(--text-2);">单日暴降 <b>-11.36%</b>，周四暴跌恐慌迅速修复，本周紧盯 12/18 四巫日！</div></div>
-          <div class="card card-tight"><span class="tag t-up">🥈 金守MA20 · 银翻红</span><div class="mono up" style="font-size:20px;font-weight:800;margin:6px 0 4px;">$43.60</div><div style="font-size:12px;color:var(--text-2);">白银亚盘翻红 <b>+0.72%</b>、金稳守 <b>$3,732</b> (MA20 $3,709)，盛达领涨 +2.12%！</div></div>
+          <div class="card card-tight"><span class="tag t-up">🔥 10Y美债稳守!</span><div class="mono up" style="font-size:20px;font-weight:800;margin:6px 0 4px;">4.88%</div><div style="font-size:12px;color:var(--text-2);">牢守 5% 关口下方，给科技成长股估值持续减压！</div></div>
+          <div class="card card-tight"><span class="tag t-up">VIX 恐慌续降!</span><div class="mono up" style="font-size:20px;font-weight:800;margin:6px 0 4px;">22.31</div><div style="font-size:12px;color:var(--text-2);">盘中再跌 <b>-4.04%</b>，连续两日快速收敛！</div></div>
+          <div class="card card-tight"><span class="tag t-down">⚠️ 美元冲21月高</span><div class="mono down" style="font-size:20px;font-weight:800;margin:6px 0 4px;">105.88</div><div style="font-size:12px;color:var(--text-2);">欧/英/日三央行本周议息推升美元 <b>+0.35%</b>，短线压制金银！</div></div>
+          <div class="card card-tight"><span class="tag t-down">🥈 金破$3700/银-2%</span><div class="mono down" style="font-size:20px;font-weight:800;margin:6px 0 4px;">$42.42</div><div style="font-size:12px;color:var(--text-2);">白银 <b>-2.00%</b>、金 <b>$3,698 (-1.22%)</b>，明早盛达盯 26.2 支撑！</div></div>
         </div>
       </section>
 
       <!-- 9. 跨市场映射 & 今日 (12/08 周二) A股/港股作战铁律 -->
       <section id="us-gurus">
         <div class="sec-header">
-          <div class="sec-eyebrow">CROSS-MARKET ACTION PLAN · MON 2026-12-14 A-SHARES &amp; HKEX</div>
-          <h2 class="sec-h2">🧭 外盘反攻 + 中国类平准基金 → 今日 (12/14 周一) A/港 3 条实盘作战铁律</h2>
+          <div class="sec-eyebrow">CROSS-MARKET ACTION PLAN · TUE 2026-12-15 09:30–15:00 A-SHARES &amp; HKEX</div>
+          <h2 class="sec-h2">🧭 美股盘中分化 → 明早 (12/15 周二) A/港 3 条实盘作战铁律</h2>
         </div>
         <div class="card card-tight">
           <div class="ios-list" style="font-size:12.5px;color:var(--text-2);">
-            <div class="ios-row" style="padding:7px 0;"><div><b>1. 🏆 顺势吃满「东升西落」：港股恒科 + 盛达资源 + 具身机器人 + 三只松鼠！</b>：中概飙 <b>+3.27%</b> + 中央经济工作会扩内需直接点燃今日 <b>港股恒科飙 +2.10%</b>、<b>盛达资源踩 26.26 反攻 +2.12%</b>、<b>三只松鼠创新高</b>、<b>拓斯达受益 GPT-6.3 走强</b>，顺风核心坚定锁仓！</div></div>
-            <div class="ios-row" style="padding:7px 0;"><div><b>2. 🎯 趁 588780 调样生效日洗盘低吸 + 瑞芯微踩 MA20 接回，坚决远离海外 NVDA 链！</b>：今日 <code>588780</code> (<b>0.711 -1.52%</b>) 属调样生效日短线获利盘出清，回踩 <b>0.705–0.712</b> 左侧低吸；<b>瑞芯微</b> 精准踩 MA20 (211) 翻红可分批接回；海外光通信借博通脉冲坚决不追高！</div></div>
-            <div class="ios-row" style="padding:7px 0;"><div><b>3. ⚖️ 仓位稳守 80% 留 20% 机动，严盯本周两大节点（12/15 中国经济数据 + 12/18 富时A50/美股四巫日）！</b>：严禁接刀今日退潮的高位连板股（荣联/华胜/长虹），将筹码集中在有基本面+政策双重保护的纯国产跨年主线，静待冲破 3,682！</div></div>
+            <div class="ios-row" style="padding:7px 0;"><div><b>1. 🤖 吃满美股顺风：TSLA (+4.24%) + AVGO/MU 续飙 → 主攻国产机器人 + 588780 调样次日反攻！</b>：明早重点盯 <b>拓斯达 / 恒立 / 汇川</b> 与 <b>588780 (0.710 调样坑) / 瑞芯微 (踩稳 MA20) / 北方华创</b>，借外盘芯片热情博弈科创调样出清反攻！</div></div>
+            <div class="ios-row" style="padding:7px 0;"><div><b>2. ⚠️ 冷静应对外盘金银 (-1.2%/-2.0%) 与中概 (-1.2%) 回踩：低开不恐慌、守支撑低吸！</b>：有色专属 <b>盛达资源 (`000603`)</b> 若低开回踩 <b>26.2–26.5</b> 缩量承接绝不杀跌（防守 25.8）；港股恒科昨日大涨 +1.86% 后低开消化属正常换手！</div></div>
+            <div class="ios-row" style="padding:7px 0;"><div><b>3. 📅 紧盯明早 10:00 中国 11 月经济数据 + 周四/五美光与三央行大考！</b>：保持 <b>80% 仓位 / 20% 机动现金</b>，数据稳健看冲 3,682.6；周四美光财报 + 欧英央行 + 周五日央行/四巫日前严控杠杆、拒绝追高！</div></div>
           </div>
         </div>
       </section>
@@ -835,7 +835,7 @@
 
     </div>
 
-    <div id="view-1600" class="view-pane">
+    <div id="view-1600" class="view-pane hidden">
 
       <!-- ★★★ 最顶部第一位：全市场全平台股民情绪指数（0-100分 · 累积走势 · 极简观点） ★★★ -->
       <section id="s-sentiment" class="card" style="border:1.5px solid var(--up);">
@@ -1318,15 +1318,15 @@
 
   <!-- iPhone 专属底部 Tab Bar -->
   <nav class="ios-tabbar">
-    <button id="tab-0830" onclick="switchMode('0830')" class="tab-item"><span class="ico">🌅</span><span>美股实盘</span></button>
+    <button id="tab-0830" onclick="switchMode('0830')" class="tab-item active"><span class="ico">🌅</span><span>美股实盘</span></button>
     <button id="tab-1200" onclick="switchMode('1200')" class="tab-item"><span class="ico">☀️</span><span>12:00 午盘</span></button>
-    <button id="tab-1600" onclick="switchMode('1600')" class="tab-item active"><span class="ico">🌆</span><span>16:00 全景</span></button>
+    <button id="tab-1600" onclick="switchMode('1600')" class="tab-item"><span class="ico">🌆</span><span>16:00 全景</span></button>
   </nav>
 
   <script>
     const SENTIMENT_HISTORY = [["11-17", 31], ["11-18", 29], ["11-19", 24], ["11-20", 18], ["11-23", 34], ["11-24", 29], ["11-25", 16], ["11-26", 24], ["11-27", 72], ["11-30", 82], ["12-01", 58], ["12-02", 68], ["12-03", 58], ["12-04", 28], ["12-07", 24], ["12-08", 62], ["12-09", 38], ["12-10", 66], ["12-11", 44], ["12-14", 64]];
 
-    const US_STOCKS_LIST = [{"t": "AVGO 博通 · 🏆伯恩斯坦 #1 首选两天飙+11%破MA20!", "p": "$350.80 (+8.72%)", "dd": "-22.0%", "sup": "$326.7(MA20) / $316", "res": "$365 / $390", "tgt": "伯恩斯坦 #1 $575!", "note": "周五核爆+8.72%强势站上MA20，彻底奠定AI ASIC绝对霸主地位，领飞费半SOX(+4.24%)！"}, {"t": "MU 美光 · 🚀本周Q1财报检验$615亿指引!", "p": "$756.75 (+6.62%)", "dd": "-12.5%", "sup": "$710 / $680", "res": "$780 / $820", "tgt": "本周财报核心风向标", "note": "周五飙+6.62%报$756.75！叠加$351.6亿回购与本周Q1 FY27财报窗口（预计12/16），将直接决定存储板块跨年高度！"}, {"t": "NVDA 英伟达 · 🚨拟改算力出租+调查恐扩至更多高官!", "p": "$127.53 (+1.56%)", "dd": "-47.5%", "sup": "$125.5(12/10低) / $120", "res": "$133 / $145.7(MA20)", "tgt": "花旗$190 / 伯恩斯坦$200", "note": "周四跌-5.46%后周五微弹+1.56%，已抹去黄仁勋回归以来全部涨幅！周末曝拟停止向区域云直接卖芯片改出租算力，A股坚决远离海外NVDA绑定链！"}, {"t": "AMAT / LRCX · 🏛️WFE设备龙飙+4.37%!", "p": "$309.87 (+4.37%) / LRCX +2.41%", "dd": "-19.0%", "sup": "$295 / $175(LRCX)", "res": "$326 / $195", "tgt": "伯恩斯坦 $525/$340", "note": "设备龙周五强反攻，持续共振A股半导体设备双龙北方华创(002371)与精测电子(300567)！"}, {"t": "PDD / BABA / BIDU / KWEB · 🇨🇳中概周五全线爆发!", "p": "KWEB $22.39 (+3.27%) / BIDU +6.94%", "dd": "-13.8%", "sup": "$21.5(KWEB) / $85(BABA)", "res": "$23.5 / $95(PDD)", "tgt": "东升西落主升!", "note": "百度+6.94%、拼多多+4.64%、京东+3.30%、阿里+2.26%全线领涨，直接带动今早港股恒科暴涨！"}, {"t": "TSLA 特斯拉 · ⚖️守$349弱势筑底", "p": "$349.17 (+0.37%)", "dd": "-33.0%", "sup": "$345.8(20日底) / $330", "res": "$356(MA5) / $384(MA20)", "tgt": "高盛中性 $395", "note": "连跌后连续两日横守$348–$349附近，A股机器人继续去T链化、主攻受益GPT-6.3 Astra的纯国产链(拓斯达/柯力/汇川)！"}, {"t": "MSFT / AAPL / GOOGL · 蓝筹权重偏弱整固", "p": "MSFT $439.9 (-0.38%) / AAPL -0.81%", "dd": "-13.4%", "sup": "$430 / $330(AAPL)", "res": "$460 / $352", "tgt": "静待四巫日出清", "note": "微软仍在消化欧盟DMA守门人利空，苹果与谷歌微跌，资金短线集中在芯片硬件与中概！"}, {"t": "COMEX黄金 / 白银 · 🏆金守MA20 · 银亚盘翻红!", "p": "$3,732.0 (-0.31%) / $43.60 (+0.72%)", "dd": "洗盘修复", "sup": "$3,709(金MA20) / $43.0(银)", "res": "$3,860 / $45.5(银)", "tgt": "10Y落4.88%强支撑", "note": "油价暴跌+10Y美债回落4.88%锁住底部！A股有色金属专属标的盛达资源(000603)今早强反攻领跑10猛虎！"}, {"t": "BTC-USD · ₿$47.5k磨底待放量", "p": "$47,496 (-0.22%)", "dd": "-56.0%", "sup": "$46,500 / $43,000", "res": "$50,000 / $52,968(MA20)", "tgt": "伯恩斯坦27年$150k", "note": "周五COIN(-3.0%)/MSTR(-6.5%)偏弱，周一港股03042.HK/OSL反弹，仍以区间震荡对待不追高。"}, {"t": "布伦特原油 BZ=F · 📉中东缓和暴挫破$84!", "p": "$83.48 (-1.52%)", "dd": "通胀大减压!", "sup": "$81.0 / $78.0", "res": "$86.5 / $89.0", "tgt": "2027通胀最大利好!", "note": "以色列新总理就职削弱战争溢价，油价暴跌直接封杀二次通胀恐慌，给全球成长股松绑！"}];
+    const US_STOCKS_LIST = [{"t": "AVGO 博通 · 🏆连续3日涨超2%冲破$360!", "p": "$360.89 (+2.88%)", "dd": "-19.8%", "sup": "$345 / $327.4(MA20)", "res": "$370 / $395", "tgt": "伯恩斯坦 #1 $575!", "note": "AI ASIC 绝对总龙！财报后三连阳稳站 MA20 上方 +10%，彻底取代 NVDA 成为华尔街芯片定海神针！"}, {"t": "MU 美光 · 🚀飙+3.45%抢跑本周四(12/17)正式财报!", "p": "$782.87 (+3.45%)", "dd": "-9.5%", "sup": "$731(MA5) / $698(MA20)", "res": "$800 / $840", "tgt": "周四12/17官方财报!", "note": "官宣本周四盘后发布 Q1 FY27 财报，盘中放量飙至 $782.87，检验 $615 亿营收指引与 HBM4 定价权！"}, {"t": "ORCL 甲骨文 · 🔥今夜盘后发财报提前飙+4.59%!", "p": "$101.64 (+4.59%)", "dd": "财报催化", "sup": "$98.4(MA5) / $95", "res": "$105.7(MA20) / $115", "tgt": "今夜AI云需求试金石!", "note": "今夜收盘后公布季报，将直接验证 AI 数据中心云租赁需求，决定明日科技软件情绪！"}, {"t": "TSLA 特斯拉 · 🤖暴力反攻+4.24%重返MA5!", "p": "$363.96 (+4.24%)", "dd": "-30.0%", "sup": "$355(MA5) / $346", "res": "$375 / $382.8(MA20)", "tgt": "直接利多明早A股机器人!", "note": "低位强力拔起至 $363.96，叠加 GPT-6.3 Astra，明早直接提振 A 股机器人板块（拓斯达/恒立/汇川）！"}, {"t": "NVDA 英伟达 · 🚨RSI 20.3 深超卖仍困$128!", "p": "$127.89 (+0.28%)", "dd": "-47.5%", "sup": "$123.9(52周低) / $120", "res": "$133 / $144.0(MA20)", "tgt": "花旗$190 / 伯恩斯坦$200", "note": "虽 RSI 跌至 20.3 但资金全涌向 AVGO/MU，仍受出口罚款与改出租算力杂音压制，A股继续零配置海外链！"}, {"t": "AMAT / LRCX · 🏛️上周五大涨后微调换手", "p": "$302.37 (-2.42%) / LRCX -0.93%", "dd": "-21.0%", "sup": "$295 / $175(LRCX)", "res": "$315 / $326.7(MA20)", "tgt": "伯恩斯坦 $525/$340", "note": "设备双龙上周五飙涨后今日小幅消化，周四美光财报将提供下一波资本开支催化！"}, {"t": "KWEB / PDD / BABA · ⚠️中概大涨后获利回吐", "p": "KWEB $22.12 (-1.21%) / PDD -5.39%", "dd": "-14.8%", "sup": "$21.66(MA20) / $84(BABA)", "res": "$23.0 / $92(PDD)", "tgt": "G20中美贸易休战催化", "note": "上周五飙 +3.3% 后今日回吐，但 KWEB 仍守 MA20 上方，明早港股低开后看承接！"}, {"t": "COMEX黄金 / 白银 · ⚠️美元冲105.9砸破$3700!", "p": "$3,697.9 (-1.22%) / $42.42 (-2.00%)", "dd": "短线回踩", "sup": "$3,680(金) / $42.0(银)", "res": "$3,707(金MA20) / $43.9(银MA20)", "tgt": "盯明早盛达26.2支撑!", "note": "三央行加息周推升美元至 105.88 砸压金银，明早盛达资源与招金防低开不追高、守支撑低吸！"}, {"t": "BTC-USD · ₿$46.9k超卖(RSI 28.5) · IBIT翻红", "p": "$46,935 (+0.00%) / IBIT +1.05%", "dd": "-56.5%", "sup": "$46,000 / $43,000", "res": "$49,500 / $52,332(MA20)", "tgt": "静待周五BoJ落地", "note": "IBIT (+1.05%) 与 MSTR (+1.75%) 率先企稳反弹，等站回 $50k 确认右侧。"}, {"t": "布伦特原油 BZ=F · 🛢️BP售北海资产微弹$85.4", "p": "$85.42 (+0.77%) / WTI $77.93", "dd": "仍处4月低位", "sup": "$83.0 / $80.0", "res": "$88.0 / $91.7(MA20)", "tgt": "低油价红利仍在", "note": "BP $36亿出售北海资产引发油价微弹，但仍远低于 MA20 ($91.7)，不改通胀降温趋势！"}];
 
     
     const FED_2027_MATRIX = [{"org": "🏛️ 美联储官方 SEP 点阵图 (12/09已公布!)", "stance": "官方定调偏鹰", "tagCls": "t-down", "dec": "✅ 已+25bp (4.00-4.25%)", "y2027": "中值 4.6% (再加2次!)", "peak": "4.50%–4.75% (8人看4.875%)", "why": "2027 中值由 9 月 4.1% 猛提 +50bp 至 4.6%、长期中性利率升至 3.4%、2026 GDP 上修至 2.9%；但主席沃什未提交点阵图且发布会语调安抚市场！"}, {"org": "🦅 小摩 JPMorgan (Michael Feroli)", "stance": "神准命中点阵图", "tagCls": "t-down", "dec": "✅ 已+25bp (全票一致)", "y2027": "2027/01 + 03 再连加2次", "peak": "4.50%–4.75%", "why": "完美命中全票加息 + 4.6% 点阵图！但小摩利率策略桌同时指出「芝加哥联储金融条件创 2022/07 以来最大 13 周收紧」，已止盈短端做平交易并称美债偏鸽！"}, {"org": "🏦 高盛 Goldman Sachs (Mericle / Privorotsky)", "stance": "点阵图不锁死路径", "tagCls": "t-warn", "dec": "✅ 已+25bp (符合预期)", "y2027": "放慢节奏 → 最多+1次即止", "peak": "4.25%–4.50%", "why": "Mericle 强调「即便点阵图写 2 次，若节奏拉长到 6 月，关税/能源与 AI 通缩效应将令第二次加息无需落地」；Privorotsky 直言 AI 极具通缩力，做多美债更具吸引力！"}, {"org": "🏔️ 大摩 Morgan Stanley (Wilson / Gapen)", "stance": "议息后逢低买!", "tagCls": "t-up", "dec": "✅ 已+25bp (靴子落地)", "y2027": "Q1收尾 → H2 全面暂停", "peak": "4.25%–4.50%", "why": "议息前即喊话「Ready to Buy on the Dip」；预测 2027 美国 GDP 放缓至 1.9%、核心 PCE 回落至 2.4%–2.7%，维持 2027 标普 8,700 目标不变！"}, {"org": "🌊 花旗 Citi & 渣打 Standard Chartered", "stance": "盯死今晚11月CPI", "tagCls": "t-warn", "dec": "✅ 已+25bp (紧缩压力)", "y2027": "若CPI热 → 1月恐连加!", "peak": "4.50%–4.75%→H2看转向", "why": "花旗上周临时转向警惕 12+1 月连续加息，渣打警告「若今晚 11 月核心 CPI 连续第 3 个月超预期，1 月加息将被完全计价」；反之若降温则重燃 H2 降息交易！"}, {"org": "📊 利率掉期 & 50,000手 SOFR 巨鲸", "stance": "市场拒绝过度鹰派", "tagCls": "t-up", "dec": "✅ 10Y 跌破5%回4.94%", "y2027": "掉期已价入4.6% · 巨鲸反赌2.5%!", "peak": "短线已充分计价!", "why": "彭博披露巨鲸买入 50,000 手 2027/12 SOFR 看涨价差押注政策利率回落至 2.5%！周二 10Y 美债拍卖中标 4.977% 需求强劲，今晚 CPI 落地即可见分晓！"}];
@@ -1376,7 +1376,7 @@
     }
 
 
-    const CORE4_ASSETS = [{"key": "QQQ", "border": "var(--up)", "name": "📈 QQQ · 纳斯达克100 ETF", "price": "$640.57 (+1.26%) · 亚太NQ期指 +0.31%", "badge": "暴跌后反攻+1.26% · 盯MA20($651.4)", "badgeCls": "t-up", "sup": "$632.6(12/10低) / $625 / $608.5(20日底)", "res": "$644.2(MA5) / $651.4(MA20) / $665", "tech": "MA5 $644.1 · MA20 $651.4 · RSI 43.2 · MACD -10.8", "keypoints": "周四被 Nscale 融资停工+通胀粘性砸穿至 $632.6 (-3.23%) 后，周五借 <b>博通 AVGO +8.72% / MU +6.62% / AMAT +4.37% / 油价暴跌 -5%</b> 强势收复 <b>$640.57 (+1.26%)</b>，VIX 暴降 -11.4%、10Y 美债续落至 <b>4.88%</b>，周一亚太纳指期指续涨 <b>+0.31%</b>！", "fed": "11 月核心 CPI 同比 2.9% 落地后，布油重挫至 $83.5 大幅缓和明年 Q1 通胀担忧，本周紧盯 <b>美光 Q1 财报 (12/16 预计) + 12/17 英央行 + 12/18 四巫日</b>！", "linked": "<b>A股</b>：纳指ETF <code>513100</code>（今午 <b>2.094 +1.90%</b>）；<b>纯国产芯片</b>：您持有的 <code>588780</code> 今日调样生效短线兑现报 <b>0.711 (-1.52%)</b>，<b>北方华创 (521.21 -0.15%) / 瑞芯微 (212.80 +0.70%)</b> 逆势翻红！<br/><b>港股</b>：恒科ETF <code>03033.HK</code> 飙 <b>3.562 (+2.24%)</b>、中芯H <code>00981.HK</code> (<b>50.65 +1.20%</b>)、腾讯 (<b>352.6 +1.56%</b>)。", "action": "① 美股待 QQQ 站回 $645–$651 (MA20) 确认趋势后再加仓；② A 股 <code>588780</code> 调样日短线洗盘不恐慌，回踩 0.710 附近是低吸点；③ 港股恒科 ETF 与腾讯/阿里正吃中概 +3.3% 东风，稳拿不追高！"}, {"key": "BTC", "border": "var(--orange)", "name": "₿ BTC · 比特币 (BTC-USD / IBIT)", "price": "$47,496 (-0.22%) · IBIT $26.28 (-1.78%)", "badge": "回踩$47.5k磨底 · RSI 32.1", "badgeCls": "t-warn", "sup": "$46,500 / $43,018(20日底)", "res": "$49,500 / $52,968(MA20)", "tech": "MA5 $47,865 · MA20 $52,968 · RSI 32.1", "keypoints": "上周冲破 $50.9k 后随周四美股暴跌回落至 <b>$47.5k</b> 窄幅磨底，仍低于 MA20 ($52,968) 约 <b>-10.3%</b>；周五币股承压 (COIN -3.0% / MSTR -6.5%)，但周一港股情绪回暖带动 <b>03042.HK (+2.85%) / OSL (+8.65%)</b> 强劲反弹！", "fed": "10Y 美债跌至 4.88% 与油价暴跌对流动性构成边际利好，但 12/17 英国央行加息与 12/18 四巫日前仍以 $46k–$50k 区间震荡筑底为主。", "linked": "<b>港股合规通道</b>：华夏比特币ETF <code>03042.HK</code>（今午 <b>5.755 +2.68%</b>）、OSL集团 <code>00863.HK</code>（今午 <b>7.485 +8.79%</b>）。<br/><b>A股抗量子情绪锚</b>：<b>电科网安 <code>002268</code>（今午 25.07 +1.99%）</b>——高位高换手远离追高！", "action": "① 港股币股 <code>03042.HK</code> / <code>00863.HK</code> 今早大涨只适合借脉冲分批减仓锁利，不追高；② 等 BTC 有效站稳 $50k 并向 MA20 ($53k) 放量突破再看右侧机会！"}, {"key": "GOLD", "border": "var(--up)", "name": "🥇 COMEX 黄金 (GC=F / GLD)", "price": "$3,732.0 (-0.31%) · GLD $340.79 (+0.78%)", "badge": "回踩稳守MA20($3,709)! GLD翻红", "badgeCls": "t-up", "sup": "$3,709(MA20强支撑) / $3,680", "res": "$3,764(MA5) / $3,860", "tech": "MA5 $3,764 · MA20 $3,709 · RSI 44.1", "keypoints": "上周冲 $3,881 后随中东新总理缓和局势与美元走强 (105.5) 回吐至 <b>$3,732.0</b>，但依然稳守 <b>MA20 ($3,709)</b> 之上且周五 <b>GLD 率先翻红 +0.78%</b>，今日 A 股 <b>黄金 ETF 518880 顺势大涨 +1.27%</b>！", "fed": "10Y 美债已悄然滑落至 <b>4.88%</b> 创议息后新低，叠加央行月购 90 吨主权硬底，回踩 $3,710–$3,730 (MA20) 仍是高盈亏比中线布局区！", "linked": "<b>A股</b>：黄金ETF <code>518880</code>（今午 <b>7.568 +1.27%</b>，额 16.95亿）、有色专属 <b>盛达资源 <code>000603</code>（今午领涨 27.01 +2.12%!）</b>。<br/><b>港股</b>：<b>招金矿业 <code>01818.HK</code>（今午 16.31 +1.30%）</b>、紫金 <code>02899.HK</code> (<b>+1.69%</b>)。", "action": "① <code>518880</code> 与 <b>招金 <code>01818.HK</code></b> 稳健持有，守住 COMEX 金 $3,709 (MA20) 逢回踩分批低吸；② 高弹性主攻看白银+黄金双驱的盛达资源！"}, {"key": "SILVER", "border": "var(--up)", "name": "🥈 COMEX 白银 (SI=F / SLV)", "price": "$43.60 (+0.72%) · SLV $39.32 (+0.13%)", "badge": "周初急洗后止跌翻红! 盛达反攻+2.9%", "badgeCls": "t-up", "sup": "$43.00 / $42.20", "res": "$43.95(MA20) / $45.50 / $47.44", "tech": "MA5 $44.24 · MA20 $43.95 · RSI 40.7", "keypoints": "上周冲 $47.44 后急洗回踩 $43.29（周跌 -4.85% 彻底洗净追高浮筹！），周一亚太盘率先翻红 <b>+0.72% 报 $43.60</b>，紧贴 <b>MA20 ($43.95)</b> 下方蓄势，重新站上 $44.0 即重回多头！", "fed": "10Y 美债降至 4.88% + 中国中央经济工作会议强化 2027 财政扩张与内需，为白银金融+工业双属性托底！", "linked": "<b>A股（有色金属唯一专属锁定！）</b>：<b>盛达资源 <code>000603</code>（今午强势反攻 +2.12% 报 27.01，低 26.26 / 高 27.65！）</b>——上周五急洗 -7.16% 砸回 26.45 后，今早精准回踩 <b>26.26</b> 黄金买区并瞬间旱地拔葱领涨 10 大猛虎！", "action": "① <b>盛达资源 (<code>000603</code>)</b> 完美兑现「急洗 26.2–26.8 黄金低吸区」剧本！低吸筹码继续锁稳盯 <b>27.83 (MA60)</b> 突破，防守线 <b>25.8</b>！"}];
+    const CORE4_ASSETS = [{"key": "QQQ", "border": "var(--up)", "name": "📈 QQQ · 纳斯达克100 ETF", "price": "$644.39 (+0.60%) · 纳100 26,466 (+0.58%)", "badge": "两连攻收复MA5($644.2)! 逼近MA20", "badgeCls": "t-up", "sup": "$638.0 / $632.6(12/10低)", "res": "$649.6(MA20) / $660", "tech": "MA5 $644.2 · MA20 $649.6 · RSI 47.5", "keypoints": "美东周一盘中延续修复，<b>QQQ 涨 +0.60% 报 $644.39 正式收复 MA5 ($644.2)</b>，距 MA20 ($649.6) 仅一步之遥！领涨引擎来自 <b>AVGO +2.88% / MU +3.45% / TSLA +4.24% / ORCL +4.59%</b>，VIX 续落至 <b>22.31 (-4.04%)</b>、10Y 稳守 <b>4.88%</b>！", "fed": "本周迎来超级央行周：<b>周四 12/17 ECB/BoE + 美光财报 → 周五 12/18 BoJ 加息至 1.50% + 四巫日</b>，冲近 $650 (MA20) 留意做市商负 Gamma 波动！", "linked": "<b>A股</b>：明早盯 <b>588780 (0.710 调样次日反攻!)</b> + <b>拓斯达/汇川/恒立</b>（受益 TSLA +4.24% 催化）+ <b>瑞芯微 (踩稳 MA20)</b>。<br/><b>港股</b>：昨日恒科狂飙 +1.86% 后，受今夜中概 KWEB -1.2% 影响明早大概率小幅低开整固！", "action": "① 美股 QQQ 逼近 MA20 ($649.6) 勿追高，防今夜 ORCL 财报与周四/五三央行波动；② A 股明早借外盘分化低吸 <b>588780</b> 与 <b>北方华创/瑞芯微</b>！"}, {"key": "BTC", "border": "var(--orange)", "name": "₿ BTC · 比特币 (BTC-USD / IBIT)", "price": "$46,935 (+0.00%) · IBIT $26.55 (+1.05%)", "badge": "守$46.9k超卖磨底 · RSI 28.5", "badgeCls": "t-warn", "sup": "$46,000 / $43,018(20日底)", "res": "$49,500 / $52,332(MA20)", "tech": "MA5 $47,186 · MA20 $52,332 · RSI 28.5", "keypoints": "BTC 在 <b>$46.9k</b> 附近极致缩量横盘（RSI 跌至 <b>28.5 超卖区</b>），但美股加密 ETF 与影子股率先反弹：<b>IBIT +1.05% / MSTR +1.75%</b>，仅 COIN -1.08% 微调。", "fed": "美元指数走强至 105.88 与周五日本央行加息预期仍压制加密货币风险偏好，需防 $46k 二次测试。", "linked": "<b>港股合规通道</b>：华夏比特币ETF <code>03042.HK</code>、OSL集团 <code>00863.HK</code>（昨日大涨后短线不追高）。", "action": "① 维持观望，等周五日本央行加息落地 + BTC 放量重返 $50k 上方再看右侧机会！"}, {"key": "GOLD", "border": "var(--down)", "name": "🥇 COMEX 黄金 (GC=F / GLD)", "price": "$3,697.9 (-1.22%) · GLD $336.12 (-1.37%)", "badge": "美元冲105.9砸破$3,700/MA20!", "badgeCls": "t-down", "sup": "$3,680 / $3,650", "res": "$3,707(MA20) / $3,757(MA5)", "tech": "MA5 $3,757 · MA20 $3,707 · RSI 54.1", "keypoints": "美元指数走强至 <b>105.88 (+0.35%，21 个月高位附近)</b> 叠加欧英日三央行本周集体加息预期，压制 <b>COMEX 金跌 -1.22% 报 $3,697.9</b>，盘中短暂击穿 <b>MA20 ($3,707)</b> 与 $3,700 整数关，GLD 同步跌 <b>-1.37%</b>！", "fed": "10Y 美债稳在 4.88% 未升，黄金回调主因美元走强与三央行加息前避险，非趋势逆转，下方 $3,650–$3,680 买盘厚重。", "linked": "<b>A股</b>：黄金ETF <code>518880</code>、有色专属 <b>盛达资源 <code>000603</code>（昨收 27.02 +2.16%）</b>；<b>港股</b>：<b>招金矿业 <code>01818.HK</code>（昨收 16.26 +0.99%）</b>。", "action": "① 明早 A/港金银股大概率受外盘低开，<b>绝不早盘急抄或追高</b>，等 10:00 后观察 COMEX 金能否收回 $3,700 再逢低分批承接！"}, {"key": "SILVER", "border": "var(--down)", "name": "🥈 COMEX 白银 (SI=F / SLV)", "price": "$42.42 (-2.00%) · SLV $38.09 (-3.13%)", "badge": "美元压制回踩$42.4(-2.0%) · 盯盛达26.2!", "badgeCls": "t-down", "sup": "$42.00 / $41.20", "res": "$43.89(MA20) / $45.50", "tech": "MA5 $44.00 · MA20 $43.89 · RSI 47.6", "keypoints": "随美元走强至 105.88 与黄金失守 $3,700，白银盘中回落 <b>-2.00% 至 $42.42（SLV -3.13%）</b>，远离 MA20 ($43.89) 约 -3.3%，正测试 $42.0 整数支撑！", "fed": "短线承压于本周欧英日央行加息与强美元，但中线工业需求 + 中国扩内需逻辑未变。", "linked": "<b>A股（有色金属唯一专属锁定！）</b>：<b>盛达资源 <code>000603</code>（昨强反攻 +2.16% 收 27.02，低 26.26）</b>——明早大概率受外盘白银 -2.0% 带动低开回踩！", "action": "① <b>盛达资源 (<code>000603</code>)</b> 昨日低吸筹码保持定力，明早若低开回踩 <b>26.2–26.5（前低/黄金坑）</b> 缩量承接不破 <b>25.8 防守线</b> 可守仓/逢低吸，不追高、不杀跌！"}];
     let activeCore4 = 'ALL';
     function renderCore4() {
       const el = document.getElementById('core4-grid');
@@ -1419,7 +1419,7 @@
 
     const STOCKS = [{"sym": "sz002050", "n": "三花智控", "cat": "🔴破位预警", "c": 31.92, "chg": -1.57, "vwap": 33.67, "wma5": 33.71, "trap": 90.0, "vr": "0.71x", "pat": ["五连阴破全均线", "破32.50止损"], "sup": "30.60(20日箱底) / 30.00", "supRule": "有效跌破30.60则无条件清仓止损", "res": "32.60–33.30 / 33.71(MA5)", "resLvl": "四均线粘合33.6–34.1强压带", "target": "反抽32.6–33.3换汇川", "catText": "纯T链承压(TSLA盘前$409)+套牢飙至90%", "why": "🚨已连续5阴(-11.9%)跌穿MA5(33.71)/MA20(33.67)/MA60(34.07)及32.50止损线！但今日量比缩至0.71x且偏离MA5达-5.3%，绝不在31.9地板价恐慌割肉——明后天趁反抽32.6–33.3果断1:1换入汇川技术(53.90)！", "b": [["11-17", 33.35, 32.88, 32.58, 34.07, 49019563, 34.47, 34.22, -0.01, 0.04, -0.09], ["11-18", 33.2, 32.29, 31.95, 33.3, 39235435, 33.66, 34.19, -0.16, -0.0, -0.31], ["11-19", 32.3, 32.54, 31.96, 33.34, 44714688, 33.24, 34.17, -0.26, -0.05, -0.41], ["11-20", 31.9, 31.4, 31.4, 32.45, 48440078, 32.55, 33.98, -0.42, -0.13, -0.59], ["11-23", 31.01, 33.88, 31.01, 34.29, 88491516, 32.6, 33.96, -0.35, -0.17, -0.35], ["11-24", 34.49, 34.36, 34.01, 35.2, 81530872, 32.89, 33.97, -0.25, -0.19, -0.12], ["11-25", 33.79, 31.91, 31.78, 34.6, 63611232, 32.82, 33.79, -0.36, -0.22, -0.28], ["11-26", 32.35, 31.0, 30.6, 32.47, 55442557, 32.51, 33.61, -0.52, -0.28, -0.48], ["11-27", 31.01, 33.48, 30.65, 33.55, 77639814, 32.93, 33.62, -0.44, -0.31, -0.25], ["11-30", 33.5, 36.28, 33.21, 36.63, 133796437, 33.41, 33.76, -0.15, -0.28, 0.26], ["12-01", 35.38, 35.2, 34.71, 35.68, 78972979, 33.57, 33.87, -0.0, -0.22, 0.44], ["12-02", 35.35, 34.91, 34.8, 35.75, 55753633, 34.17, 33.89, 0.09, -0.16, 0.5], ["12-03", 34.71, 34.09, 33.93, 35.0, 46294641, 34.79, 33.85, 0.09, -0.11, 0.4], ["12-04", 34.18, 32.43, 32.3, 34.84, 75110953, 34.58, 33.79, -0.04, -0.1, 0.11], ["12-07", 32.0, 31.92, 31.59, 33.48, 55665400, 33.71, 33.67, -0.18, -0.12, -0.14]]}, {"sym": "sh601689", "n": "拓普集团", "cat": "🔴破位预警", "c": 45.45, "chg": -2.38, "vwap": 49.93, "wma5": 49.44, "trap": 64.5, "vr": "0.73x", "pat": ["五连阴破MA60", "偏离MA5 -8.1%"], "sup": "44.50(20日箱底) / 42.00", "supRule": "跌破44.50且30分钟收不回则硬止损", "res": "47.00–48.50 / 49.44(MA5)", "resLvl": "49.4–50.1重度套牢压制区", "target": "反抽47.0–48.5减换", "catText": "纯T链5日暴跌-17.3%连破季线MA60(45.92)", "why": "🚨已走出五连阴并砸穿MA5/MA10/MA20/MA60全均线！但负乖离已达-8.1%、量比缩至0.73x且距箱底44.50仅2.1%，严禁地板割肉，等周四12/10 Cybercab催化反抽47.0–48.5减仓换向恒立/汇川！", "b": [["11-17", 49.36, 48.6, 47.7, 49.81, 28222789, 50.07, 46.04, 1.59, 1.08, 1.04], ["11-18", 48.8, 48.11, 47.19, 49.48, 23128310, 49.44, 46.33, 1.5, 1.16, 0.67], ["11-19", 48.7, 49.44, 48.15, 51.29, 45285585, 49.22, 46.68, 1.51, 1.23, 0.56], ["11-20", 48.96, 48.11, 47.89, 49.98, 34528803, 48.78, 46.85, 1.4, 1.26, 0.27], ["11-23", 48.5, 52.92, 47.75, 52.92, 54294813, 49.44, 47.29, 1.68, 1.35, 0.66], ["11-24", 54.84, 54.31, 53.91, 56.3, 70323497, 50.58, 47.8, 1.99, 1.47, 1.02], ["11-25", 53.92, 49.15, 49.08, 54.18, 49937093, 50.79, 47.93, 1.8, 1.54, 0.51], ["11-26", 49.91, 45.59, 44.91, 50.0, 45557201, 50.02, 47.99, 1.34, 1.5, -0.32], ["11-27", 45.5, 50.1, 44.59, 50.14, 44937893, 50.41, 48.34, 1.33, 1.47, -0.27], ["11-30", 50.11, 54.98, 50.1, 55.11, 60670255, 50.83, 48.88, 1.7, 1.51, 0.37], ["12-01", 52.85, 52.86, 51.5, 53.58, 43044096, 50.54, 49.35, 1.79, 1.57, 0.45], ["12-02", 52.84, 52.18, 51.53, 53.66, 29193687, 51.14, 49.69, 1.8, 1.61, 0.36], ["12-03", 51.58, 50.15, 49.77, 52.26, 27812181, 52.05, 49.9, 1.61, 1.61, 0.0], ["12-04", 50.56, 46.56, 46.05, 51.3, 49128633, 51.35, 50.0, 1.17, 1.52, -0.71], ["12-07", 46.56, 45.45, 44.5, 47.31, 30488700, 49.44, 49.93, 0.72, 1.36, -1.29]]}, {"sym": "sh601100", "n": "恒立液压", "cat": "🟢真龙多头", "c": 95.96, "chg": -1.26, "vwap": 91.98, "wma5": 96.87, "trap": 8.4, "vr": "0.48x", "pat": ["稳站MA20/60", "极致缩量0.48x"], "sup": "94.13(MA10) / 91.98(MA20)", "supRule": "跌破89.50止损线前坚定锁仓", "res": "98.50 / 101.37(前高)", "resLvl": "突破101.4打开2027主升浪", "target": "2027目标 115–125", "catText": "液压丝杠+国产高端制造双核心·套牢仅8.4%", "why": "🏆机器人赛道最强真龙！三花/拓普五连阴破位时，恒立稳站MA10(94.1)/MA20(92.0)/MA60(90.4)之上，今日量比极度萎缩至0.48x证明主力高度锁仓，回踩92–94是绝佳加仓点！", "b": [["11-17", 89.03, 87.38, 86.66, 89.17, 4396163, 89.67, 87.88, 0.16, -0.21, 0.74], ["11-18", 88.42, 87.06, 85.79, 88.98, 3966993, 88.44, 88.01, -0.0, -0.17, 0.34], ["11-19", 89.23, 89.5, 86.78, 90.5, 4768275, 88.48, 88.3, 0.07, -0.12, 0.39], ["11-20", 88.35, 88.82, 86.39, 88.82, 5224694, 88.39, 88.26, 0.07, -0.08, 0.31], ["11-23", 89.31, 93.25, 86.69, 94.88, 8285641, 89.2, 88.59, 0.43, 0.02, 0.82], ["11-24", 95.0, 94.0, 92.82, 95.2, 6479229, 90.53, 89.09, 0.76, 0.17, 1.18], ["11-25", 92.91, 87.37, 87.37, 92.91, 7091248, 90.59, 88.99, 0.48, 0.23, 0.5], ["11-26", 88.52, 85.99, 83.88, 88.52, 6785802, 89.89, 89.02, 0.15, 0.21, -0.13], ["11-27", 85.62, 91.0, 83.3, 91.23, 10763273, 90.32, 89.42, 0.29, 0.23, 0.12], ["11-30", 90.93, 98.55, 90.54, 100.0, 13049931, 91.38, 90.08, 0.99, 0.38, 1.22], ["12-01", 94.9, 97.58, 90.79, 98.5, 12594209, 92.1, 90.63, 1.46, 0.6, 1.72], ["12-02", 98.4, 97.01, 96.58, 99.95, 10606371, 94.03, 91.1, 1.76, 0.83, 1.86], ["12-03", 97.18, 96.63, 96.07, 100.22, 7236792, 96.15, 91.35, 1.95, 1.05, 1.79], ["12-04", 98.94, 97.18, 96.43, 101.37, 8569270, 97.39, 91.75, 2.11, 1.26, 1.7], ["12-07", 98.0, 95.96, 95.15, 98.45, 5004400, 96.87, 91.98, 2.12, 1.44, 1.37]]}, {"sym": "sz300124", "n": "汇川技术", "cat": "⭐替补低吸", "c": 53.9, "chg": -2.09, "vwap": 54.0, "wma5": 54.67, "trap": 54.3, "vr": "0.76x", "pat": ["回踩MA20", "稳守MA60"], "sup": "53.54(MA60) / 51.13(箱底)", "supRule": "有效跌破51.50止损，否则分批低吸", "res": "54.67(MA5) / 58.19(前高)", "resLvl": "放量站上55.2确立新一波上攻", "target": "2027目标 68–75", "catText": "工控自主龙+国产人形机器人·替代三花首选", "why": "⭐精选6股头号替补！精准回踩MA20(54.00)并牢守MA60(53.54)，不靠特斯拉单一脸色；把三花/拓普反抽减出的仓位1:1切入53.0–54.0的汇川技术，攻守兼备！", "b": [["11-17", 52.47, 52.8, 51.92, 53.13, 23924163, 53.48, 54.75, 0.04, 0.4, -0.72], ["11-18", 52.8, 53.45, 51.96, 53.75, 26525950, 53.15, 54.93, -0.04, 0.32, -0.7], ["11-19", 53.47, 53.45, 52.84, 53.88, 22001698, 53.22, 55.11, -0.1, 0.23, -0.66], ["11-20", 52.97, 52.66, 51.8, 53.37, 26586192, 53.06, 55.06, -0.21, 0.14, -0.7], ["11-23", 52.68, 54.63, 52.01, 55.0, 31921299, 53.4, 55.03, -0.13, 0.09, -0.45], ["11-24", 55.0, 53.61, 53.37, 55.09, 33441694, 53.56, 55.05, -0.16, 0.04, -0.39], ["11-25", 52.8, 52.23, 52.1, 53.6, 23048084, 53.32, 54.85, -0.28, -0.02, -0.52], ["11-26", 52.73, 51.8, 51.13, 52.83, 20897389, 52.99, 54.6, -0.41, -0.1, -0.62], ["11-27", 52.15, 55.2, 51.56, 55.21, 39183017, 53.49, 54.59, -0.24, -0.13, -0.22], ["11-30", 54.8, 56.4, 54.01, 57.38, 50649480, 53.85, 54.65, -0.0, -0.1, 0.2], ["12-01", 55.8, 55.4, 55.1, 55.87, 26323376, 54.21, 54.6, 0.1, -0.06, 0.33], ["12-02", 55.28, 54.38, 54.12, 55.58, 30973726, 54.64, 54.43, 0.1, -0.03, 0.26], ["12-03", 54.08, 54.63, 54.03, 55.17, 21865193, 55.2, 54.27, 0.12, -0.0, 0.24], ["12-04", 54.8, 55.05, 54.37, 55.57, 29233668, 55.17, 54.19, 0.16, 0.03, 0.26], ["12-07", 54.87, 53.9, 53.65, 55.13, 24310100, 54.67, 54.0, 0.11, 0.05, 0.12]]}, {"sym": "sh688981", "n": "中芯国际", "cat": "🛡️国产替代", "c": 127.28, "chg": -1.52, "vwap": 121.42, "wma5": 129.92, "trap": 69.8, "vr": "放量换手", "pat": ["20日+16.8%", "稳站MA20/60"], "sup": "121.42(MA20) / 114.06(MA60)", "supRule": "守住121均线即维持强势多头趋势", "res": "130.85(今高) / 136.0", "resLvl": "突破131打开国产晶圆主升空间", "target": "替代中际头号标的", "catText": "NVDA内控雷反催化国产算力晶圆代工", "why": "🛡️替代中际旭创的头号主力标的！近20日逆势大涨+16.8%，今日外盘NVDA再砸$134但中芯仅微跌-1.52%牢守MA20(121.4)，逢回踩124–126分批承接！", "b": [["11-17", 108.12, 113.45, 107.66, 115.94, 74634202, 110.28, 105.51, 0.3, -0.98, 2.55], ["11-18", 115.9, 115.1, 112.12, 117.3, 50840447, 111.44, 106.25, 0.79, -0.62, 2.83], ["11-19", 117.2, 122.25, 116.01, 122.65, 87563311, 113.55, 107.36, 1.74, -0.15, 3.79], ["11-20", 119.7, 125.46, 119.33, 125.68, 71848002, 116.54, 108.43, 2.72, 0.43, 4.6], ["11-23", 123.66, 121.6, 117.55, 124.35, 61213012, 119.57, 109.37, 3.15, 0.97, 4.36], ["11-24", 121.1, 126.51, 121.1, 127.85, 67570920, 122.18, 110.7, 3.85, 1.55, 4.6], ["11-25", 123.92, 122.0, 120.0, 125.75, 58100170, 123.56, 111.7, 3.98, 2.03, 3.9], ["11-26", 123.0, 116.5, 115.76, 123.02, 50576220, 122.41, 112.47, 3.61, 2.35, 2.52], ["11-27", 117.5, 134.42, 116.1, 135.0, 96836491, 124.21, 114.35, 4.7, 2.82, 3.77], ["11-30", 133.08, 135.68, 131.63, 139.98, 89472585, 127.02, 116.14, 5.61, 3.38, 4.46], ["12-01", 133.0, 131.0, 129.69, 133.99, 52703164, 127.92, 117.58, 5.88, 3.88, 4.0], ["12-02", 132.0, 132.09, 130.0, 134.14, 47300269, 129.94, 118.62, 6.11, 4.32, 3.57], ["12-03", 130.5, 130.0, 129.0, 133.29, 37707428, 132.64, 119.58, 6.06, 4.67, 2.77], ["12-04", 132.5, 129.25, 127.01, 132.51, 58225089, 131.6, 120.5, 5.88, 4.91, 1.94], ["12-07", 129.0, 127.28, 126.8, 130.85, 3682430800, 129.92, 121.42, 5.53, 5.04, 0.98]]}, {"sym": "sz002371", "n": "北方华创", "cat": "⭐低吸支撑", "c": 534.0, "chg": -2.71, "vwap": 549.56, "wma5": 552.47, "trap": 71.6, "vr": "0.72x", "pat": ["缩量0.72x", "跌破MA5/20进低吸区"], "sup": "525–534(低吸区) / 518.0(止损)", "supRule": "有效跌破518.00则减半风控", "res": "549.56(MA20) / 558.9(今高)", "resLvl": "重新站回552(MA5)恢复多头", "target": "2027目标 650–700", "catText": "半导体设备绝对总龙·缩量回踩支撑区", "why": "⭐今日受小票半导体设备补跌拖累收534(-2.71%)失守MA5/20，但量比缩至0.72x精准落入518–538黄金支撑区；周四12/10议息落地前后若探520–528是5%+5%现金低吸首选！", "b": [["11-17", 543.59, 568.75, 540.0, 571.0, 13323519, 554.97, 531.97, -9.21, -18.07, 17.72], ["11-18", 565.0, 574.04, 550.0, 582.5, 10119213, 560.2, 532.62, -6.4, -15.74, 18.67], ["11-19", 569.28, 592.02, 568.29, 606.0, 12524605, 566.84, 535.12, -2.69, -13.13, 20.87], ["11-20", 579.75, 579.0, 560.89, 589.93, 10238730, 572.04, 537.2, -0.8, -10.66, 19.73], ["11-23", 566.87, 541.09, 523.0, 566.87, 11373292, 570.98, 538.4, -2.33, -9.0, 13.34], ["11-24", 559.99, 547.24, 541.09, 560.28, 11297157, 566.68, 541.34, -3.01, -7.8, 9.58], ["11-25", 529.0, 495.0, 494.0, 529.0, 13221339, 550.87, 540.5, -7.67, -7.77, 0.2], ["11-26", 499.5, 479.44, 472.0, 500.1, 13302816, 528.35, 539.61, -12.48, -8.71, -7.54], ["11-27", 486.33, 527.38, 482.01, 527.38, 11936156, 518.03, 542.04, -12.28, -9.43, -5.71], ["11-30", 559.97, 580.12, 551.0, 580.12, 17555856, 525.84, 545.85, -7.78, -9.1, 2.63], ["12-01", 579.98, 564.08, 556.92, 581.96, 12224701, 529.2, 549.71, -5.45, -8.37, 5.85], ["12-02", 569.01, 566.4, 549.0, 577.28, 14195322, 543.48, 551.26, -3.37, -7.37, 8.0], ["12-03", 558.0, 549.0, 545.39, 565.0, 10387773, 557.4, 550.66, -3.09, -6.51, 6.85], ["12-04", 558.0, 548.87, 545.8, 570.0, 12428709, 561.69, 550.1, -2.85, -5.78, 5.87], ["12-07", 541.9, 534.0, 528.8, 558.88, 9585100, 552.47, 549.56, -3.81, -5.39, 3.15]]}, {"sym": "sz300308", "n": "中际旭创", "cat": "🔴彻底破位", "c": 409.6, "chg": -6.91, "vwap": 451.64, "wma5": 464.63, "trap": 87.6, "vr": "0.94x", "pat": ["五连阴破470", "主力-11.5亿"], "sup": "400.0(整数关) / 385.0", "supRule": "已有效破470止损，严禁补仓摊平!", "res": "435–445 / 451.6(MA20)", "resLvl": "450–470成巨量天堑压力带", "target": "反抽425–440坚决换股", "catText": "NVDA延报10-Q盘前再砸$134+OpenAI利空", "why": "🚨精选6股头号红灯！连续5阴砸至409.60(-6.91%)、全天成交183亿主力狂砸-11.5亿，套牢盘高达87.6%！12/09 NVDA 10-Q靴子落地前不确定性极大，趁反抽坚决切换中芯国际/国产算力！", "b": [["11-17", 398.88, 393.0, 383.0, 410.96, 51883389, 463.81, 526.97, -77.11, -74.73, -4.76], ["11-18", 400.0, 396.3, 385.72, 404.67, 41636824, 434.67, 514.44, -78.37, -75.46, -5.82], ["11-19", 384.0, 408.4, 377.96, 413.77, 41655008, 414.57, 505.36, -77.5, -75.87, -3.27], ["11-20", 390.0, 393.2, 385.13, 403.0, 37843739, 399.97, 494.39, -77.15, -76.13, -2.05], ["11-23", 392.0, 417.2, 388.28, 425.0, 55894625, 401.62, 485.52, -74.08, -75.72, 3.27], ["11-24", 463.2, 417.0, 415.21, 469.0, 64341447, 406.42, 477.52, -70.85, -74.74, 7.79], ["11-25", 401.0, 409.0, 400.88, 429.42, 41108090, 408.96, 466.16, -68.14, -73.42, 10.56], ["11-26", 417.94, 430.18, 413.0, 440.0, 46271280, 413.32, 458.56, -63.56, -71.45, 15.78], ["11-27", 434.95, 516.15, 430.69, 516.15, 70822017, 437.91, 456.72, -52.39, -67.64, 30.5], ["11-30", 510.99, 532.19, 488.0, 542.51, 68142512, 460.9, 455.83, -41.75, -62.46, 41.41], ["12-01", 514.0, 494.81, 492.1, 521.55, 43219499, 476.47, 456.56, -35.93, -57.15, 42.45], ["12-02", 505.01, 494.61, 490.87, 510.99, 36002300, 493.59, 454.62, -30.98, -51.92, 41.89], ["12-03", 489.2, 484.13, 480.01, 503.0, 30812173, 504.38, 454.16, -27.58, -47.05, 38.95], ["12-04", 494.0, 440.0, 440.0, 501.56, 53808717, 489.15, 453.76, -28.12, -43.26, 30.29], ["12-07", 430.22, 409.6, 404.26, 438.8, 43703600, 464.63, 451.64, -30.65, -40.74, 20.18]]}, {"sym": "sh603986", "n": "兆易创新", "cat": "🔴富时剔除破位", "c": 218.5, "chg": -5.77, "vwap": 227.52, "wma5": 235.98, "trap": 86.4, "vr": "0.78x", "pat": ["破225止损", "富时A50 12/18剔除"], "sup": "210.0 / 202.0", "supRule": "已破225止损线，先减半控仓避12/18被动流出", "res": "227.5(MA20) / 236.0(MA5)", "resLvl": "12/18富时调仓落地前逢反抽减仓", "target": "等12/18出清后接回", "catText": "富时中国A50季检12/18剔除触发外资抢跑", "why": "🚨真相查明：富时A50指数12/18收盘剔除兆易创新引发外资提前砸盘，今日收218.50(-5.77%)跌穿225止损线！有明确被动卖压日期时绝不硬扛，减仓避险、等12/18尾盘黄金针再接回！", "b": [["11-17", 218.0, 214.56, 212.0, 224.6, 34271399, 240.45, 260.05, -23.95, -23.5, -0.9], ["11-18", 217.0, 219.56, 213.43, 224.44, 28241038, 232.44, 256.63, -24.37, -23.67, -1.39], ["11-19", 215.01, 218.81, 212.59, 220.88, 22118856, 224.43, 253.73, -24.48, -23.83, -1.29], ["11-20", 210.0, 205.88, 205.77, 212.8, 27699434, 216.41, 249.42, -25.31, -24.13, -2.37], ["11-23", 200.0, 214.61, 198.66, 215.77, 34514285, 214.68, 246.33, -24.99, -24.3, -1.37], ["11-24", 229.0, 212.5, 212.03, 229.5, 35596688, 214.27, 243.51, -24.61, -24.36, -0.5], ["11-25", 205.6, 198.28, 198.28, 210.98, 28640687, 210.02, 238.93, -25.18, -24.53, -1.3], ["11-26", 202.0, 197.58, 194.0, 202.83, 24381123, 205.77, 235.01, -25.38, -24.7, -1.37], ["11-27", 199.0, 217.34, 197.25, 217.34, 43255181, 208.06, 232.98, -23.68, -24.49, 1.62], ["11-30", 224.0, 239.07, 222.34, 239.07, 62337233, 212.95, 231.65, -20.35, -23.66, 6.64], ["12-01", 241.0, 242.63, 239.09, 252.49, 56782497, 218.98, 231.28, -17.22, -22.37, 10.32], ["12-02", 247.0, 245.95, 241.0, 251.11, 38812148, 228.51, 230.01, -14.3, -20.76, 12.92], ["12-03", 241.66, 240.92, 238.17, 245.83, 28492553, 237.18, 228.89, -12.26, -19.06, 13.6], ["12-04", 249.89, 231.89, 231.48, 259.43, 60348355, 240.09, 228.51, -11.24, -17.5, 12.52], ["12-07", 226.0, 218.5, 215.17, 230.98, 38452600, 235.98, 227.52, -11.38, -16.27, 9.79]]}, {"sym": "sz300502", "n": "新易盛", "cat": "🔴暴跌破位", "c": 180.63, "chg": -8.08, "vwap": 192.11, "wma5": 206.83, "trap": 74.1, "vr": "0.99x", "pat": ["单日-8.08%", "砸穿MA5/20"], "sup": "172.0 / 160.0", "supRule": "已有效跌破MA20(192.1)，彻底回避接飞刀", "res": "192.1(MA20) / 206.8(MA5)", "resLvl": "192上方套牢盘74%，反弹即减仓点", "target": "待NVDA 12/09 10-Q明朗", "catText": "海外CPO链遭NVDA+OpenAI双重核击", "why": "🚨三连暴跌彻底跌穿MA5(206.8)与MA20(192.1)，收180.63(-8.08%)！11/30我们已提示高位止盈，此刻切忌盲目抄底，等12/09 NVDA 10-Q无重述且缩量止跌再看！", "b": [["11-17", 163.62, 160.0, 155.24, 167.46, 87637324, 186.99, 209.87, -41.44, -44.15, 5.42], ["11-18", 162.01, 158.21, 155.3, 163.35, 80424967, 175.63, 203.07, -41.18, -43.56, 4.76], ["11-19", 153.05, 167.06, 152.0, 171.08, 90211546, 167.93, 198.53, -39.79, -42.8, 6.03], ["11-20", 160.01, 165.0, 158.31, 170.96, 89040283, 163.41, 193.73, -38.42, -41.93, 7.02], ["11-23", 165.24, 181.36, 165.24, 183.6, 117388486, 166.33, 190.21, -35.6, -40.66, 10.13], ["11-24", 197.0, 180.01, 180.01, 201.99, 130300886, 170.33, 187.33, -33.09, -39.15, 12.11], ["11-25", 175.1, 181.3, 175.1, 188.56, 90198097, 174.95, 183.56, -30.65, -37.45, 13.6], ["11-26", 185.99, 189.03, 179.61, 189.7, 88319954, 179.34, 181.59, -27.77, -35.51, 15.49], ["11-27", 189.77, 226.84, 188.2, 226.84, 130416099, 191.71, 183.13, -22.18, -32.84, 21.33], ["11-30", 225.0, 240.4, 216.0, 247.37, 126486602, 203.52, 185.58, -16.46, -29.57, 26.21], ["12-01", 230.4, 220.92, 220.58, 233.89, 93516349, 211.7, 187.95, -13.35, -26.33, 25.94], ["12-02", 225.0, 221.98, 220.63, 229.5, 80442971, 219.83, 189.23, -10.68, -23.2, 25.03], ["12-03", 219.0, 214.14, 211.82, 223.77, 77227617, 224.86, 190.66, -9.09, -20.37, 22.57], ["12-04", 218.45, 196.5, 196.5, 224.88, 106081210, 218.79, 191.88, -9.15, -18.13, 17.97], ["12-07", 191.77, 180.63, 176.8, 194.36, 96167400, 206.83, 192.11, -10.35, -16.57, 12.44]]}, {"sym": "sz300476", "n": "胜宏科技", "cat": "🔴富时剔除破位", "c": 123.5, "chg": -6.23, "vwap": 126.84, "wma5": 135.07, "trap": 82.1, "vr": "0.71x", "pat": ["三连阴-6.2%", "富时A50 12/18剔除"], "sup": "115.0 / 108.0", "supRule": "跌穿MA20(126.8)且遭富时剔除，严控仓位", "res": "126.8(MA20) / 135.1(MA5)", "resLvl": "127–135反抽减仓区", "target": "等12/18富时出清", "catText": "富时A50 12/18剔除+NVDA PCB映射承压", "why": "🚨今日-6.23%收123.50一举跌破MA5/MA20/MA60（套牢82%），叠加12/18富时中国A50剔除被动卖压，12月中旬前只做防守不左侧加仓！", "b": [["11-17", 107.14, 106.88, 105.0, 111.96, 36107982, 124.58, 146.53, -21.42, -20.28, -2.28], ["11-18", 113.91, 113.74, 109.87, 115.55, 42524497, 118.14, 142.82, -21.25, -20.48, -1.55], ["11-19", 111.5, 112.96, 110.33, 114.5, 26843746, 113.17, 139.57, -20.94, -20.57, -0.73], ["11-20", 110.1, 108.22, 108.22, 112.8, 27654422, 110.16, 135.81, -20.83, -20.62, -0.41], ["11-23", 106.62, 115.1, 105.0, 116.2, 45750228, 111.38, 132.16, -19.96, -20.49, 1.06], ["11-24", 130.0, 122.32, 121.0, 134.8, 65697848, 114.47, 129.57, -18.47, -20.09, 3.23], ["11-25", 116.55, 121.49, 116.55, 128.99, 47856432, 116.02, 126.63, -17.16, -19.5, 4.67], ["11-26", 127.35, 123.7, 120.51, 129.25, 47297860, 118.17, 124.8, -15.77, -18.75, 5.97], ["11-27", 123.7, 142.36, 119.31, 142.66, 76401387, 124.99, 124.97, -13.0, -17.6, 9.2], ["11-30", 141.88, 145.86, 135.95, 148.5, 79101348, 131.15, 125.51, -10.41, -16.17, 11.51], ["12-01", 141.23, 137.8, 137.31, 143.6, 43071251, 134.24, 126.26, -8.91, -14.71, 11.61], ["12-02", 140.5, 142.14, 139.84, 146.85, 49714258, 138.37, 126.61, -7.28, -13.23, 11.9], ["12-03", 140.61, 140.2, 138.0, 144.46, 33044330, 141.67, 126.87, -6.08, -11.8, 11.44], ["12-04", 144.0, 131.71, 131.7, 148.38, 54490966, 139.54, 127.24, -5.74, -10.59, 9.69], ["12-07", 127.9, 123.5, 121.0, 129.85, 37005500, 135.07, 126.84, -6.07, -9.68, 7.23]]}, {"sym": "sh600406", "n": "国电南瑞", "cat": "🟢多头压舱", "c": 24.88, "chg": 1.06, "vwap": 24.34, "wma5": 24.53, "trap": 0.0, "vr": "1.10x", "pat": ["三连阳", "0%套牢盘!"], "sup": "24.53(MA5) / 24.34(MA20)", "supRule": "稳站双均线之上，跌破23.80才警示", "res": "25.50 / 26.80", "resLvl": "0%套牢盘轻装上阵，沿MA5推升", "target": "稳健目标 27.5–29", "catText": "特高压+电网出海+防御科技完美结合", "why": "🏆全市场罕见的0%套牢盘三连阳多头！在大盘连续震荡时国电南瑞逆势+1.06%收24.88稳站MA5/20/60，是最省心的稳健压舱石！", "b": [["11-17", 24.39, 24.5, 24.19, 24.59, 96127967, 23.65, 23.53, 0.27, 0.23, 0.09], ["11-18", 24.85, 24.6, 24.34, 24.85, 69646031, 23.95, 23.62, 0.33, 0.25, 0.16], ["11-19", 24.44, 24.84, 24.41, 24.9, 59775713, 24.28, 23.7, 0.39, 0.27, 0.22], ["11-20", 24.61, 24.94, 24.38, 24.94, 72471378, 24.61, 23.77, 0.44, 0.31, 0.26], ["11-23", 24.81, 24.92, 24.4, 24.92, 61899708, 24.76, 23.82, 0.47, 0.34, 0.26], ["11-24", 24.85, 24.72, 24.4, 24.93, 59609611, 24.8, 23.88, 0.47, 0.37, 0.21], ["11-25", 24.6, 24.6, 24.42, 24.78, 44984984, 24.8, 23.94, 0.46, 0.39, 0.15], ["11-26", 24.72, 24.59, 24.46, 24.73, 31342314, 24.75, 24.01, 0.45, 0.4, 0.1], ["11-27", 24.69, 24.81, 24.22, 24.92, 58303956, 24.73, 24.09, 0.45, 0.41, 0.08], ["11-30", 24.6, 24.47, 24.23, 25.09, 67209590, 24.64, 24.14, 0.41, 0.41, 0.01], ["12-01", 24.45, 24.4, 24.3, 24.68, 33758141, 24.57, 24.16, 0.38, 0.4, -0.05], ["12-02", 24.34, 24.26, 24.11, 24.47, 39636375, 24.51, 24.19, 0.34, 0.39, -0.11], ["12-03", 24.12, 24.47, 24.08, 24.51, 35060643, 24.48, 24.24, 0.32, 0.37, -0.12], ["12-04", 24.64, 24.62, 24.26, 24.65, 44600380, 24.44, 24.28, 0.31, 0.36, -0.11], ["12-07", 24.78, 24.88, 24.31, 24.88, 48656800, 24.53, 24.34, 0.32, 0.35, -0.07]]}, {"sym": "sz002714", "n": "牧原股份", "cat": "🟢富时新纳入", "c": 43.15, "chg": 0.35, "vwap": 44.14, "wma5": 42.68, "trap": 34.8, "vr": "1.17x", "pat": ["二连阳站MA5", "富时A50 12/18纳入!"], "sup": "42.64(MA5/60) / 41.20", "supRule": "守住42.50即多头转强，回踩可低吸", "res": "44.14(MA20) / 46.00", "resLvl": "放量突破44.2(MA20)开启跨年主升", "target": "富时被动买盘催化", "catText": "富时A50 12/18新纳入+政治局扩消费+社保新进", "why": "🔥逆势二连阳收43.15(+0.35%)重新站稳MA5与MA60！叠加富时中国A50 12/18新纳入被动资金流入 + 政治局定调扩消费，是科技破位期绝佳的防御对冲！", "b": [["11-17", 45.99, 45.82, 45.41, 46.18, 33686556, 45.34, 43.1, 1.09, 0.72, 0.75], ["11-18", 45.81, 45.57, 45.08, 45.81, 31686800, 45.63, 43.28, 1.1, 0.79, 0.62], ["11-19", 45.37, 44.45, 44.04, 45.57, 42994813, 45.6, 43.4, 1.01, 0.84, 0.35], ["11-20", 44.15, 44.85, 43.8, 44.99, 40899745, 45.4, 43.56, 0.96, 0.86, 0.19], ["11-23", 44.52, 45.38, 44.29, 45.5, 36418240, 45.21, 43.76, 0.95, 0.88, 0.14], ["11-24", 45.0, 45.31, 44.5, 45.88, 36036848, 45.11, 43.95, 0.92, 0.89, 0.07], ["11-25", 45.2, 44.1, 43.87, 45.48, 39815123, 44.82, 44.14, 0.8, 0.87, -0.14], ["11-26", 43.85, 43.22, 43.1, 44.28, 28317796, 44.57, 44.24, 0.62, 0.82, -0.4], ["11-27", 43.55, 42.95, 42.12, 43.55, 54604928, 44.19, 44.37, 0.45, 0.75, -0.59], ["11-30", 42.72, 42.22, 42.1, 43.17, 57702460, 43.56, 44.41, 0.26, 0.65, -0.78], ["12-01", 42.4, 42.7, 42.01, 43.19, 41125520, 43.04, 44.39, 0.14, 0.55, -0.81], ["12-02", 42.49, 42.35, 42.1, 42.74, 33305284, 42.69, 44.35, 0.02, 0.44, -0.85], ["12-03", 42.5, 42.22, 41.9, 42.7, 26042713, 42.49, 44.28, -0.09, 0.34, -0.85], ["12-04", 42.13, 43.0, 42.08, 43.05, 43335811, 42.5, 44.21, -0.11, 0.25, -0.71], ["12-07", 43.0, 43.15, 42.3, 43.6, 47330700, 42.68, 44.14, -0.11, 0.18, -0.57]]}, {"sym": "sz300059", "n": "东方财富", "cat": "🟡均线粘合", "c": 18.24, "chg": 0.88, "vwap": 18.37, "wma5": 18.35, "trap": 60.5, "vr": "0.79x", "pat": ["三线粘合18.35", "缩量0.79x"], "sup": "17.80 / 17.40", "supRule": "跌破17.50才破坏箱体", "res": "18.50(突破位) / 19.50", "resLvl": "放量站上18.50且成交破2万亿即起爆", "target": "牛市二浪哨兵 21–23", "catText": "政治局明文「完善资本市场稳市机制」", "why": "🟡今日逆势收红+0.88%报18.24，MA5(18.35)/MA20(18.37)/MA60(18.33)三线罕见极致粘合！若本周四12/10议息落地放量站上18.50，将是跨年行情启动第一信号弹！", "b": [["11-17", 18.3, 18.37, 18.08, 18.42, 161872992, 18.36, 18.42, 0.03, 0.05, -0.04], ["11-18", 18.3, 18.38, 18.17, 18.42, 132359189, 18.32, 18.44, 0.02, 0.05, -0.05], ["11-19", 18.37, 18.37, 18.22, 18.41, 122138893, 18.35, 18.47, 0.02, 0.04, -0.05], ["11-20", 18.21, 18.41, 17.91, 18.49, 224628809, 18.37, 18.46, 0.01, 0.04, -0.05], ["11-23", 18.45, 18.62, 18.38, 18.67, 218286542, 18.43, 18.47, 0.03, 0.03, -0.01], ["11-24", 18.61, 18.01, 17.95, 18.62, 250250048, 18.36, 18.46, -0.01, 0.02, -0.07], ["11-25", 17.89, 17.72, 17.71, 17.94, 161432066, 18.23, 18.45, -0.06, 0.01, -0.14], ["11-26", 17.81, 17.53, 17.39, 17.92, 156621446, 18.06, 18.43, -0.12, -0.02, -0.2], ["11-27", 17.58, 19.13, 17.44, 19.28, 474719998, 18.2, 18.5, -0.03, -0.02, -0.03], ["11-30", 18.81, 18.96, 18.7, 19.17, 374890957, 18.27, 18.51, 0.02, -0.01, 0.07], ["12-01", 18.8, 18.51, 18.5, 18.82, 205037840, 18.37, 18.5, 0.03, -0.01, 0.06], ["12-02", 18.5, 18.48, 18.35, 18.72, 209134764, 18.52, 18.46, 0.03, 0.0, 0.05], ["12-03", 18.43, 18.44, 18.39, 18.56, 129294117, 18.7, 18.43, 0.03, 0.01, 0.04], ["12-04", 18.53, 18.08, 18.06, 18.56, 214574085, 18.49, 18.4, -0.01, 0.0, -0.02], ["12-07", 18.1, 18.24, 17.96, 18.37, 178847300, 18.35, 18.37, -0.02, -0.0, -0.03]]}, {"sym": "sz000426", "n": "兴业银锡", "cat": "🟡金银反攻", "c": 20.88, "chg": 1.85, "vwap": 20.99, "wma5": 21.25, "trap": 77.2, "vr": "0.94x", "pat": ["央行25连买金", "紧贴MA20反攻"], "sup": "20.00 / 19.30", "supRule": "守住20.00看突破MA20(20.99)", "res": "21.25(MA5) / 22.80", "resLvl": "明日放量站上21.3确立二次主升", "target": "黄金破$3800+白银$46", "catText": "央行11月再增64万盎司黄金+国际金破$3,804", "why": "🟡借金银飙升逆势收红+1.85%报20.88，已紧贴MA20(20.99)下方；今日16:00央行宣布25连增持黄金，明日若放量站上21.30则正式重启多头！", "b": [["11-17", 20.74, 21.07, 20.05, 21.7, 57737747, 22.72, 24.61, -2.24, -2.24, 0.01], ["11-18", 20.8, 20.12, 19.58, 20.8, 67943699, 21.74, 24.17, -2.35, -2.26, -0.17], ["11-19", 19.99, 19.81, 19.34, 20.2, 51031433, 20.95, 23.78, -2.43, -2.3, -0.27], ["11-20", 19.0, 18.62, 18.45, 19.08, 58912520, 20.1, 23.32, -2.56, -2.35, -0.42], ["11-23", 18.68, 19.65, 18.38, 19.79, 69198264, 19.85, 22.97, -2.55, -2.39, -0.33], ["11-24", 20.41, 18.63, 18.6, 20.5, 80087986, 19.37, 22.6, -2.6, -2.43, -0.33], ["11-25", 17.66, 17.77, 17.66, 18.83, 61714225, 18.9, 22.21, -2.67, -2.48, -0.39], ["11-26", 18.56, 18.61, 18.25, 19.19, 73372832, 18.66, 21.92, -2.63, -2.51, -0.25], ["11-27", 18.72, 20.47, 18.2, 20.47, 96965201, 19.03, 21.79, -2.43, -2.49, 0.14], ["11-30", 20.86, 21.62, 20.2, 21.74, 100033875, 19.42, 21.73, -2.14, -2.42, 0.56], ["12-01", 21.0, 21.18, 20.7, 21.68, 69223884, 19.93, 21.7, -1.93, -2.33, 0.79], ["12-02", 20.86, 21.32, 20.53, 21.48, 68107566, 20.64, 21.56, -1.73, -2.21, 0.95], ["12-03", 21.75, 22.38, 21.39, 22.75, 96091868, 21.39, 21.38, -1.47, -2.06, 1.17], ["12-04", 22.55, 20.5, 20.23, 22.55, 99591502, 21.4, 21.17, -1.4, -1.93, 1.05], ["12-07", 21.49, 20.88, 20.52, 21.58, 81496600, 21.25, 20.99, -1.3, -1.8, 1.0]]}, {"sym": "sh601398", "n": "工商银行", "cat": "🟡贴MA20防御", "c": 9.05, "chg": -1.2, "vwap": 9.04, "wma5": 9.09, "trap": 24.0, "vr": "0.88x", "pat": ["稳守MA20", "高股息压舱"], "sup": "9.04(MA20) / 8.57(MA60)", "supRule": "稳守9.00关口，中长线红利底仓", "res": "9.25 / 9.45", "resLvl": "9.30上方防阶段双顶", "target": "纯红利底仓", "catText": "10Y国债破1.537%历史新低凸显高股息价值", "why": "🟡今日微调-1.20%报9.05精准踩在MA20(9.04)支撑上；中国10年期国债收益下探1.537%创历史新低，高股息防御底仓价值愈发稳固！", "b": [["11-17", 9.05, 9.06, 8.93, 9.07, 347894070, 8.84, 8.63, 0.14, 0.1, 0.08], ["11-18", 9.03, 9.06, 8.97, 9.1, 285881782, 8.94, 8.66, 0.15, 0.11, 0.09], ["11-19", 9.07, 9.1, 9.0, 9.1, 241864775, 9.02, 8.68, 0.17, 0.12, 0.09], ["11-20", 9.09, 9.4, 9.04, 9.49, 485906167, 9.13, 8.74, 0.2, 0.14, 0.13], ["11-23", 9.28, 9.15, 9.08, 9.37, 566433506, 9.15, 8.76, 0.2, 0.15, 0.11], ["11-24", 8.9, 9.22, 8.85, 9.27, 523265883, 9.19, 8.79, 0.21, 0.16, 0.1], ["11-25", 9.22, 9.2, 9.05, 9.27, 490445256, 9.21, 8.83, 0.21, 0.17, 0.08], ["11-26", 9.1, 9.23, 9.05, 9.27, 389918967, 9.24, 8.85, 0.21, 0.18, 0.06], ["11-27", 9.2, 9.1, 9.05, 9.3, 504369921, 9.18, 8.87, 0.2, 0.18, 0.03], ["11-30", 9.0, 9.0, 8.88, 9.13, 636837232, 9.15, 8.88, 0.18, 0.18, -0.01], ["12-01", 8.95, 9.07, 8.89, 9.1, 436532792, 9.12, 8.91, 0.17, 0.18, -0.03], ["12-02", 9.0, 9.1, 8.96, 9.14, 370697458, 9.1, 8.94, 0.16, 0.18, -0.03], ["12-03", 9.1, 9.08, 8.99, 9.19, 314920566, 9.07, 8.98, 0.15, 0.17, -0.04], ["12-04", 9.07, 9.16, 8.93, 9.19, 512567269, 9.08, 9.01, 0.14, 0.16, -0.04], ["12-07", 9.12, 9.05, 8.98, 9.15, 401800800, 9.09, 9.04, 0.13, 0.16, -0.05]]}];
 
-    let currentMode = '1600', activeIdxKey = 'SH', activeStockIdx = 0, quizAnswers = {};
+    let currentMode = '0830', activeIdxKey = 'SH', activeStockIdx = 0, quizAnswers = {};
 
     const PA_CASES = [{"n": "🔥 案例1：盛达资源 (000603 · 12/14) · 急洗踩26.26黄金坑「下影反攻阳棒」+2.16%！", "c": 27.02, "chg": 2.16, "vwap": 25.59, "wma5": 27.39, "meta": "12/14收 27.02 (+2.16%) · 低26.26/高27.65 · MA20 25.59 · 10虎领涨王!", "ctx": "<b>裸K形态：支撑位空头陷阱反攻阳棒（Failed Bear Breakout / Higher Low Reversal）</b>。上周五受外盘剧震急洗 -7.16% 回踩 26.45，今早惯性下探最低精准触及 <b>26.26</b>（守住前低支撑与 MA20 之上），随即买盘涌入强力反攻冲至 <b>27.65</b>，收盘站稳 <b>27.02 (+2.16%)</b> 领涨跨年 10 大猛虎！", "plan": "<b>Al Brooks 实操铁律（急洗不破结构低点＝高盈亏比买点！）</b>：急跌次日下探前低附近立刻被拉回且收强阳，证明周五急跌是情绪错杀洗盘。<b>操作纪律</b>：锁稳低吸筹码，明日紧盯 <b>27.83 (MA60)</b> 放量突破确认，防守线 <b>25.80</b>！", "b": [["11-24", 24.89, 22.7, 22.6, 25.23, 47243500, 23.81, 24.76, -0.68, -0.46, -0.44], ["11-25", 21.66, 21.69, 21.22, 22.98, 33388000, 23.18, 24.66, -0.87, -0.54, -0.65], ["11-26", 22.85, 23.86, 22.23, 23.86, 46036800, 23.11, 24.71, -0.83, -0.6, -0.46], ["11-27", 24.37, 26.25, 23.2, 26.25, 63536900, 23.78, 24.95, -0.61, -0.6, -0.01], ["11-30", 26.45, 26.6, 25.7, 27.0, 56750000, 24.22, 25.21, -0.39, -0.56, 0.34], ["12-01", 25.9, 26.0, 25.37, 26.57, 41823500, 24.88, 25.43, -0.27, -0.5, 0.47], ["12-02", 25.65, 26.19, 25.5, 26.58, 35246300, 25.78, 25.56, -0.15, -0.43, 0.56], ["12-03", 26.51, 27.66, 26.12, 27.93, 51198400, 26.54, 25.64, 0.06, -0.33, 0.78], ["12-04", 28.0, 25.66, 25.19, 28.2, 49594100, 26.42, 25.6, 0.06, -0.26, 0.63], ["12-07", 26.5, 26.23, 25.62, 27.0, 39489400, 26.35, 25.52, 0.11, -0.18, 0.58], ["12-08", 26.01, 27.8, 25.9, 28.38, 45423000, 26.71, 25.51, 0.27, -0.09, 0.72], ["12-09", 27.32, 27.17, 26.61, 27.59, 31466600, 26.9, 25.42, 0.34, -0.01, 0.7], ["12-10", 27.52, 28.49, 26.98, 29.36, 44526500, 27.07, 25.49, 0.5, 0.1, 0.81], ["12-11", 26.46, 26.45, 26.06, 26.77, 36395100, 27.23, 25.5, 0.46, 0.17, 0.58], ["12-14", 26.58, 27.02, 26.26, 27.65, 29845700, 27.39, 25.59, 0.46, 0.23, 0.47]]}, {"n": "🎯 案例2：瑞芯微 (603893 · 12/14) · 连续急跌后「精准踩MA20缩量止跌信号棒」+0.97%！", "c": 213.37, "chg": 0.97, "vwap": 212.64, "wma5": 221.08, "meta": "12/14收 213.37 (+0.97%) · 低210.33/高219.00 · MA20 212.64 · 完美验真!", "ctx": "<b>裸K形态：第二腿衰竭后的均线止跌信号棒（MA20 Pullback Signal Bar）</b>。此前放量拉升后连跌 3 天，我们连续三日铁律强调「绝不在 220 半山腰接飞刀，死等第二腿回踩 MA20」。今日最低探 <b>210.33</b> 精准触及 <b>MA20 ({rk_bars[-1][7]:.2f})</b> 后缩量止跌翻红收 <b>213.37 (+0.97%)</b>！", "plan": "<b>Al Brooks 实操铁律（等信号棒确认，不猜下跌中继！）</b>：连续阴线后首次在关键均线（MA20）收出带下影止跌阳棒，才构成右侧试仓信号。<b>操作纪律</b>：明日若突破今日阳棒高点并放量跟进，确认重启波段；若有效跌破 <b>208</b> 则严格止损！", "b": [["11-24", 209.77, 207.49, 205.8, 214.97, 22970400, 196.36, 203.96, 0.52, 2.14, -3.26], ["11-25", 205.81, 193.69, 193.57, 211.0, 18596700, 195.59, 203.33, -0.29, 1.66, -3.9], ["11-26", 196.9, 192.47, 188.18, 198.72, 15096500, 196.19, 203.45, -1.02, 1.12, -4.29], ["11-27", 194.02, 211.72, 193.0, 211.72, 21864500, 201.65, 205.09, -0.05, 0.89, -1.87], ["11-30", 216.0, 232.89, 213.2, 232.89, 26390900, 207.65, 207.67, 2.41, 1.19, 2.43], ["12-01", 233.22, 231.09, 229.26, 244.48, 27704100, 212.37, 210.22, 4.16, 1.79, 4.75], ["12-02", 231.0, 233.0, 228.47, 240.99, 19243100, 220.23, 211.97, 5.64, 2.56, 6.16], ["12-03", 230.0, 220.0, 218.0, 230.4, 19700000, 225.74, 212.08, 5.69, 3.18, 5.02], ["12-04", 221.0, 224.8, 218.88, 242.0, 27161900, 228.36, 212.69, 6.06, 3.76, 4.6], ["12-07", 220.0, 220.96, 218.86, 233.1, 18841800, 225.97, 213.14, 5.97, 4.2, 3.53], ["12-08", 220.86, 243.06, 218.1, 243.06, 17172300, 228.36, 213.63, 7.59, 4.88, 5.42], ["12-09", 244.0, 221.02, 218.75, 244.8, 30777600, 225.97, 212.93, 7.02, 5.31, 3.42], ["12-10", 222.52, 216.62, 213.36, 227.64, 22979200, 225.29, 212.72, 6.14, 5.47, 1.33], ["12-11", 208.2, 211.33, 206.67, 214.97, 15372300, 222.6, 212.4, 4.95, 5.37, -0.83], ["12-14", 215.55, 213.37, 210.33, 219.0, 12682900, 221.08, 212.64, 4.14, 5.12, -1.97]]}];
     let activePaIdx = 0;
@@ -2336,66 +2336,66 @@ const Q1_PLAN_DATA = {"meta": {"title": "实盘20持仓精简优化版：10核�
 
     /* ====================== 🗓️ 美股日历推演（12月 → 2027.01 → 2027.02）· 每日美股收盘滚动更新 ====================== */
     const US_CAL_FORECAST = {
-      asof: '2026-12-14 11:30 BJT (美东12/11收)',
-      base: '基准：标普 12/10 遭CPI+Nscale暴跌 -2.91% 至 7,046 → 12/11 借博通飙+8.7%/油价跌5%反弹收 7,066.17 (+0.28%) · 纳100 +1.28% · 费半+4.24% · 10Y 4.88% · 关键位：7,040(周四底)/ 7,267(MA20)/ 7,406(12月高)',
+      asof: '美东12/14 11:27 盘中 (BJT 12/15 00:27)',
+      base: '基准：美东12/14盘中标普 7,086.1(+0.28%) · 纳100 26,466(+0.58% 收复MA5!) · AVGO+2.9%/MU+3.5%/ORCL+4.6%/TSLA+4.2% · 10Y 4.88% · 关键位：7,040(底)/ 7,244(MA20)/ 7,406(高)',
       detail: [
-        { d: '2026-12-14', wd: '周一', title: '亚太期指高开 · 油价暴挫+博通延续 vs NVDA算力出租杂音', bias: 'up', biasTxt: '震荡修复', range: '7,060 – 7,175', ndx: '26,250–26,750 (QQQ $639–$651)',
+        { d: '2026-12-14', wd: '周一(盘中)', title: 'AVGO3连飙+TSLA反攻 · 今夜盘后甲骨文ORCL财报定调AI云!', bias: 'up', biasTxt: '盘中修复·偏强', range: '7,060 – 7,145', ndx: '26,300–26,680 (QQQ $641–$650)',
           events: [
-            ['亚太期指', '标普 ES 7,105 (+0.51%)、纳指 NQ 26,405 (+0.31%) 延续周五修复，布油跌破 $84 降至 $83.48 大幅缓解通胀担忧'],
-            ['AI催化', '周末 OpenAI 发布 GPT-6.3 Astra + Anthropic 全球开放 Claude Duet (Opus 5.5)，刺激软件与机器人链；反面留意 NVDA 传改向区域云出租算力'],
-            ['全周前瞻', '进入 12 月超级周：美光 MU Q1 财报窗口 (12/16 预计) → 12/17 英国央行决议 → 12/18 年终四巫日！']
+            ['盘中实况', '标普 7,086.1 (+0.28%)、纳100 26,466 (+0.58% 率先收复MA5!)，AVGO +2.9%、MU +3.5%、TSLA +4.2% 领涨，VIX 续落至 22.31'],
+            ['盘后核弹', '🔥 今夜收盘后 甲骨文 ORCL 公布季报（盘中已抢跑 +4.59% 至 $101.6），检验 AI 云算力资本开支成色！'],
+            ['重大公告', '纳指100 官宣 12/21 纳入 Anthropic &amp; GM、剔除 CoreWeave；Anthropic 首个解禁日跌超 -3.5%；G20 传中美探讨延长贸易休战期']
           ],
           sc: [
-            ['基准', 55, 'up', '10Y 稳守 4.90% 下方 + 布油破 $84 → 标普顺势修复至 7,120–7,165，博通/设备/中概延续领涨，QQQ 试探 MA5 ($644) 上方！'],
-            ['震荡', 30, 'flat', 'NVDA 商业模式与参院听证传闻拖累权重 → 标普在 7,060–7,120 区间拉锯消化上周四阴线。'],
-            ['弱势', 15, 'down', '高开低走再探上周四低点 7,040 附近做二次双底确认，关注 VIX 是否重新站回 25。']
+            ['基准', 55, 'up', '尾盘稳守 7,080–7,130 收阳，若盘后 ORCL 财报超预期 → 明日直接冲击 7,150 负 Gamma 关键位！'],
+            ['震荡', 30, 'flat', '受美元走强 (105.9) 与本周三央行加息压制，尾盘回吐部分涨幅收于 7,065–7,090 十字星。'],
+            ['弱势', 15, 'down', '若 ORCL 财报指引不及预期 → 盘后期指跳水回测上周四低点 7,046。']
           ],
-          plan: '<b>上周四暴跌已释放恐慌，但仍处于 MA20 (7,267) 下方修复期！</b> 优先关注已率先收复 MA20 的强势核心 <b>博通 AVGO / 设备 AMAT / 中概 KWEB / 黄金 GLD</b>，弱势破位股反弹逢高减仓，严禁追高！',
-          watch: 'SPX 7,170 (MA5) · QQQ $644(MA5) / $651(MA20) · AVGO ($350站稳) · 10Y美债 (4.88%) · BZ=F ($83.5)',
-          risk: '若有效跌破 <b>7,000</b> 整数心理关（击穿 12/10 低点 7,046）→ 降美股权益仓位至 50% 以下静待四巫日出清！'
+          plan: '<b>标普仍处于 7,150 下方负 Gamma 高波动区！</b> 优配强势主线 <b>博通 AVGO / 美光 MU</b>，金银回踩 $3,680/$42.0 观望待美元见顶，不博弈弱势破位的 NVDA！',
+          watch: 'ORCL (今夜盘后!) · SPX 7,143 (MA5) · QQQ $649.6 (MA20) · DXY 105.9 · GC=F $3,700',
+          risk: '若有效跌破 <b>7,000</b> 整数心理关 → 降美股权益仓位至 50% 以下静待周五四巫日出清！'
         },
-        { d: '2026-12-15', wd: '周二', title: '美零售/工业数据 + IEDM 半导体顶会 + 美光财报前夜', bias: 'flat', biasTxt: '震荡蓄势', range: '7,080 – 7,210', ndx: '26,350–26,900 (QQQ $642–$655)',
+        { d: '2026-12-15', wd: '周二', title: '消化 ORCL 财报 + 美零售/工业数据 + IEDM 半导体顶会', bias: 'flat', biasTxt: '震荡蓄势', range: '7,070 – 7,185', ndx: '26,350–26,850 (QQQ $642–$653)',
           events: [
-            ['21:30 BJT', '美国 11 月零售销售 / 工业产出窗口（预计），检验高利率下美国消费韧性'],
-            ['科技焦点', 'IEDM 国际电子器件大会（旧金山 12/12–16）聚焦先进制程/HBM4；市场提前博弈明日美光 MU Q1 财报！'],
-            ['欧央行前瞻', '欧洲/英国央行周四 12/17 议息前夕，全球债市波动率收敛']
+            ['盘前消化', '消化今夜甲骨文 ORCL 财报业绩与 AI 云指引，以及盘前中国 11 月工业/社零数据对中概的映射'],
+            ['21:30 BJT', '美国 11 月零售销售 / 工业产出窗口，检验高利率下美国消费韧性'],
+            ['央行前瞻', '距周四欧/英央行 + 美光财报与周五日本央行加息仅剩 2 天，债市与美元保持谨慎']
           ],
           sc: [
-            ['基准', 50, 'flat', '零售数据温和 + 美光财报前观望 → 标普在 7,100–7,180 缩量整理，为周中事件蓄势。'],
-            ['强势', 35, 'up', '消费数据稳健不热 + 芯片设备/AI应用扩散 → 标普收复 MA5 (7,170) 逼近 7,210！'],
-            ['弱势', 15, 'down', '零售超预期过热重燃 2027 多次加息担忧 → 10Y 重回 5.0%，标普回踩 7,050。']
+            ['基准', 50, 'flat', 'ORCL 财报温和 + 零售数据平稳 → 标普在 7,090–7,160 区间整理蓄势。'],
+            ['强势', 35, 'up', 'ORCL 财报炸裂 + 零售温和 → 标普一举收复 MA5 (7,143) 冲向 7,185–7,200！'],
+            ['弱势', 15, 'down', '零售过热或 ORCL 失速 → 10Y 重冲 4.95%，标普回踩 7,050。']
           ],
-          plan: '周中美光财报 + 周四英央行 + 周五四巫日三连大考前，<b>仓位保持 65%–70% 攻守平衡</b>，冲近 QQQ MA20 ($651) 适当高抛锁利，留现金应对四巫日波动！',
-          watch: 'MU (财报前 $750–$780 博弈) · QQQ $651 (MA20阻力) · VIX 20 (恐慌回落线) · GC=F ($3,764 MA5)',
-          risk: '若 10Y 美债重冲 <b>5.05%</b> 且 VIX 飙破 26 → 收缩杠杆与高 Beta 仓位。'
+          plan: '周四美光+欧英央行、周五日央行+四巫日连环大考前，<b>仓位控在 65%–70%</b>，冲近 QQQ MA20 ($650) 逢高锁利留现金！',
+          watch: 'QQQ $649.6 (MA20阻力) · MU (周四财报前博弈) · DXY 106.0 · VIX 20',
+          risk: '若 10Y 美债重冲 <b>5.05%</b> 且 VIX 飙破 26 → 收缩高 Beta 仓位。'
         },
-        { d: '2026-12-16', wd: '周三', title: '美光 MU Q1 财报窗口 + 英/欧央行议息前夜', bias: 'flat', biasTxt: '财报变盘日', range: '7,090 – 7,240', ndx: '26,400–27,050 (QQQ $643–$658)',
+        { d: '2026-12-16', wd: '周三', title: '周四「美光财报 + 欧/英央行双决议」终极前夜', bias: 'flat', biasTxt: '大战前夜·观望', range: '7,080 – 7,210', ndx: '26,400–26,950 (QQQ $643–$655)',
           events: [
-            ['盘后焦点', '🔥 美光科技 MU Q1 FY27 财报窗口（预计中旬，市场紧盯 $615亿 营收指引兑现度 + HBM4 产能与 $351亿回购节奏！）'],
-            ['海外央行', '明日 12/17 英国央行利率决议（90%概率加息）+ 欧洲央行议息前夜'],
-            ['期权压仓', '距周五 12/18 年终四巫日仅剩 2 天，做市商 Gamma 对冲引发尾盘异动']
+            ['前夜博弈', '明日周四 12/17 迎来 <b>欧央行 ECB + 英国央行 BoE 双双预计加息 +25bp</b> 以及盘后 <b>美光 MU 正式财报</b>！'],
+            ['日元警报', '周五 12/18 日本央行 BoJ 预计加息至 1.50%（短观 27 创 1991 来新高），警惕日元套息交易波动'],
+            ['期权压仓', '距周五 12/18 年终四巫日仅剩 2 天，7,150 附近做市商 Gamma 波动放大']
           ],
           sc: [
-            ['基准', 50, 'up', '美光指引稳健 + 油价维持低位 → 芯片与科技延续反攻，标普测试 MA20 (7,267) 附近压力！'],
-            ['震荡', 35, 'flat', '英央行与四巫日前资金克制，标普在 7,120–7,200 窄幅拉锯。'],
-            ['弱势', 15, 'down', '若美光存储定价低于预期（呼应伯恩斯坦降级警告）→ SOX 回吐砸盘，拖累大盘回探 7,050。']
+            ['基准', 55, 'flat', '三央行与美光财报前夕多空观望，标普在 7,100–7,180 缩量窄幅拉锯。'],
+            ['强势', 25, 'up', '资金抢跑美光 HBM4 超预期 → 费半 SOX 冲击 MA20 (9,288) 带动大盘逼近 7,210！'],
+            ['弱势', 20, 'down', '欧英日加息避险情绪升温 → 提前回踩 7,050 筑底。']
           ],
-          plan: '<b>美光财报前不重仓押注存储单股！</b> 若美光过关叠加周五四巫日出清，将在 12/18–12/21 正式迎来 <b>圣诞老人行情（Santa Claus Rally）</b>主升窗！',
-          watch: 'MU ($760伯恩斯坦目标锚) · SOX 9,335 (MA20) · SPX 7,267 (MA20) · SI=F ($44.0 MA20)',
+          plan: '<b>周四美光财报与三央行落地前不加杠杆！</b> 只要守住 7,000 大关，周五 12/18 四巫日+BoJ 出清后即正式迎来 <b>圣诞老人行情（Santa Claus Rally）</b>主升窗！',
+          watch: 'MU ($783→$800 财报前) · USD/JPY (161.9 日央行预期) · SOX 9,288 (MA20) · SPX 7,244 (MA20)',
           risk: '三天共同硬防守线 <b>7,000</b> 整数关与 <b>10Y 5.15%</b>。'
         }
       ],
       months: [
-        { key: '2026-12', label: '12月', tag: '挖坑出清·圣诞修复', tone: 'flat',
-          title: '12月：12/10 CPI挖坑 → 博通领衔反攻 → 四巫日/PCE落地迎圣诞老人行情',
+        { key: '2026-12', label: '12月', tag: '三央行出清·圣诞修复', tone: 'flat',
+          title: '12月：12/10 CPI挖坑 → 博通3连飙 → 周四美光/欧英央行+周五BoJ/四巫日后迎圣诞行情',
           range: '7,000 – 7,450', pos: '65% → 80%',
-          theme: 'AI ASIC & 设备 (AVGO / AMAT) + 中概东升 (KWEB / PDD / BABA) + 黄金白银 (GLD / SLV) + 低油价受益消费/航空',
-          risk: '美光财报预期差；12/17 英国央行加息；12/18 年终四巫日放量剧震；12/23 11月PCE通胀',
+          theme: 'AI ASIC & 存储 (AVGO / MU) + 中概东升 (KWEB / BABA) + 黄金白银回踩低吸 (GLD / SLV) + 低油价受益消费/航空',
+          risk: '12/14 盘后ORCL财报；12/17 美光财报+ECB/BoE加息；12/18 BoJ加息至1.50%+年终四巫日；12/23 11月PCE',
           weeks: [
             ['第1周 12/01–12/04', 'past', '实际：SOX 破万点后遭 NVDA 延报 10-Q 暴击，标普收 7,297 (-1.47%)'],
-            ['第2周 12/07–12/11', 'past', '实际：周三 FOMC 4.6%点阵图深V → 周四 CPI+Nscale 暴跌 -2.91% 至 7,046 → 周五博通+8.7%/油价跌5%止跌收 7,066 (+0.28%)'],
-            ['第3周 12/14–12/18', 'flat', '本周：美光 MU 财报（预计）+ 12/17 英国央行 + 12/18 年终四巫日出清，构筑 7,040 双底后挑战 MA20 (7,267)'],
-            ['第4周 12/21–12/25', 'up', '12/21 纳指100年度调样 + 12/23 11月PCE（BEA官方，低油价助力）+ 12/24 半日市 / 12/25 圣诞休市'],
+            ['第2周 12/07–12/11', 'past', '实际：周三 FOMC 4.6%点阵图深V → 周四 CPI+Nscale 暴跌 -2.91% → 周五博通+8.7%/油价跌6%止跌收 7,066 (+0.28%)'],
+            ['第3周 12/14–12/18', 'flat', '本周：周一盘中标普+0.28%+盘后ORCL财报 → 周四美光MU正式财报+ECB/BoE加息 → 周五BoJ加息+年终四巫日出清！'],
+            ['第4周 12/21–12/25', 'up', '12/21 纳指100调样(纳Anthropic/GM踢CoreWeave) + 12/23 11月PCE + 12/24 半日市 / 12/25 圣诞休市'],
             ['第5周 12/28–12/31', 'up', '圣诞老人行情核心窗 + 年末税损卖盘结束，多头主导冲击 7,350–7,450 收官']
           ] },
         { key: '2027-01', label: '2027年1月', tag: '开门冲高·月末大考', tone: 'flat',
@@ -2432,11 +2432,11 @@ const Q1_PLAN_DATA = {"meta": {"title": "实盘20持仓精简优化版：10核�
         '2026-12-09': { b: 'past', a: 0.01, ev: 'FOMC深V', n: '美联储全票+25bp，27点阵图鹰跳4.6%瞬砸7,157，但沃什安抚令10Y跌破5%回4.94%！标普深V收7,258.07，SOX+3.29%/银+4.96%/BTC破$50k，盘后博通王炸+NVDA踩线交10-Q！' },
         '2026-12-10': { b: 'past', a: -2.91, ev: 'CPI暴跌', n: '11月CPI 3.7%/核2.9%落地但受Nscale停工+NVDA警告出口罚款+鹰派担忧血洗，标普暴跌 -2.91% 收 7,046.57、道指砸1,500点！' },
         '2026-12-11': { b: 'past', a: 0.28, ev: '博通飙9%', n: '博通AVGO核爆 +8.72%、费半SOX +4.24%、中概KWEB +3.27% + 国际油价暴跌-5%，标普止跌收 7,066.17 (+0.28%)、纳指 +1.09%！' },
-        '2026-12-14': { b: 'det', p: 'up', ev: '期指修复' },
+        '2026-12-14': { b: 'det', p: 'up', ev: 'ORCL财报' },
         '2026-12-15': { b: 'det', p: 'flat', ev: '零售/IEDM' },
-        '2026-12-16': { b: 'det', p: 'flat', ev: '美光财报?' },
-        '2026-12-17': { b: 'flat', ev: '英国央行', n: '英国央行(BoE)利率决议（市场定价 90% 加息）+ 美初请失业金，全球债市波动传导致盘面震荡。' },
-        '2026-12-18': { b: 'flat', ev: '年终四巫日', n: 'Q4 四巫日（股指期货/期权/个股期权集中到期）+ 纳指100年度调样尾盘被动换仓，放量剧震但往往砸出圣诞买点！' },
+        '2026-12-16': { b: 'det', p: 'flat', ev: '大战前夜' },
+        '2026-12-17': { b: 'flat', ev: '美光+欧英', n: '超级周四：欧央行(ECB)+英国央行(BoE)双双预计加息+25bp，盘后迎来美光科技(MU)官方Q1 FY27财报，芯片与债市双向大震！' },
+        '2026-12-18': { b: 'flat', ev: 'BoJ+四巫日', n: '日本央行(BoJ)预计加息至1.50%(短观27创1991来新高) + Q4年终四巫日 + 纳指100尾盘被动调仓，放量剧震往往砸出圣诞黄金坑！' },
         '2026-12-21': { b: 'up', ev: 'NDX调样', n: '纳斯达克100年度调样生效（含 Anthropic 纳入争议节点），四巫日出清后资金开启圣诞周布局。' },
         '2026-12-22': { b: 'flat', ev: 'PCE前夜', n: '明日公布 11 月 PCE 通胀，市场提前缩量观望，防御板块与黄金占优。' },
         '2026-12-23': { b: 'up', ev: '11月PCE', n: 'BEA 官方日程 08:30 EST 公布美国 11 月 PCE 通胀（美联储最看重指标）！能源回落助力数据温和，点燃节前反弹。' },
