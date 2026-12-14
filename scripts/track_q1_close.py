@@ -291,6 +291,63 @@ def main():
             s["amount_yi"] = q["amount_yi"]
         s["signal"] = calc_signal(s)
 
+    # Auto-refresh capital flow (1D/5D main-force net inflow) & technicals (MA5/20/60, vol_ratio, tech_tag) for consumer_5
+    for s in full_stocks:
+        if s.get("group") != "consumer_5":
+            continue
+        sym = f"{s['market']}{s['code']}"
+        try:
+            u_kl = (
+                "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/"
+                f"CN_MarketData.getKLineData?symbol={sym}&scale=240&ma=no&datalen=65"
+            )
+            kl = json.loads(
+                urllib.request.urlopen(
+                    urllib.request.Request(u_kl, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://finance.sina.com.cn/"}),
+                    timeout=10,
+                ).read().decode("utf-8")
+            )
+            if kl:
+                closes = [float(r["close"]) for r in kl]
+                vols = [float(r["volume"]) for r in kl]
+                if len(closes) >= 5:
+                    s["ma5"] = round_px(sum(closes[-5:]) / 5, s["code"])
+                if len(closes) >= 20:
+                    s["ma20"] = round_px(sum(closes[-20:]) / 20, s["code"])
+                if len(closes) >= 60:
+                    s["ma60"] = round_px(sum(closes[-60:]) / 60, s["code"])
+                if len(vols) >= 6 and sum(vols[-6:-1]) > 0:
+                    s["vol_ratio"] = round(vols[-1] / (sum(vols[-6:-1]) / 5), 2)
+                c_px = s["close"]
+                if c_px >= s.get("ma5", 0) >= s.get("ma20", 0) >= s.get("ma60", 0) and s.get("ma60", 0) > 0:
+                    s["tech_tag"] = "📈 均线完美多头排列"
+                elif c_px >= s.get("ma60", 0) and c_px >= s.get("ma20", 0):
+                    s["tech_tag"] = "🔥 站稳MA20/MA60多头"
+                elif c_px >= s.get("ma20", 0):
+                    s["tech_tag"] = "⚖️ MA20上方蓄势整理"
+                else:
+                    s["tech_tag"] = "⚠️ 失守MA20偏弱观察"
+        except Exception as exc:
+            print(f"[WARN] consumer_5 kline {sym}: {exc}")
+        try:
+            u_fl = (
+                "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/"
+                f"MoneyFlow.ssl_qsfx_lscjfb?page=1&num=5&sort=opendate&asc=0&daima={sym}"
+            )
+            fl = json.loads(
+                urllib.request.urlopen(
+                    urllib.request.Request(u_fl, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://finance.sina.com.cn/"}),
+                    timeout=10,
+                ).read().decode("utf-8")
+            )
+            if fl:
+                s["flow_1d_wan"] = round((float(fl[0].get("r0_net", 0)) + float(fl[0].get("r1_net", 0))) / 1e4, 0)
+                s["flow_5d_wan"] = round(
+                    sum(float(x.get("r0_net", 0)) + float(x.get("r1_net", 0)) for x in fl) / 1e4, 0
+                )
+        except Exception as exc:
+            print(f"[WARN] consumer_5 flow {sym}: {exc}")
+
     latest_date = max(dates) if dates else datetime.now(BJT).strftime("%Y-%m-%d")
     latest_time = max(times) if times else datetime.now(BJT).strftime("%H:%M")
     phase = "收盘" if latest_time >= "15:00" else ("午盘" if "11:29" <= latest_time <= "13:00" else "盘中")
