@@ -27,7 +27,7 @@ BJT = timezone(timedelta(hours=8))
 
 
 def round_px(val, code=""):
-    is_etf = str(code).startswith(("159", "51", "56", "58"))
+    is_etf = str(code).startswith(("159", "16", "51", "56", "58"))
     return round(float(val), 3) if (is_etf or float(val) < 2.0) else round(float(val), 2)
 
 
@@ -272,7 +272,7 @@ def main():
         if q.get("time"):
             times.append(q["time"])
         updated_full += 1
-        is_etf = str(s["code"]).startswith(("159", "51", "56", "58"))
+        is_etf = str(s["code"]).startswith(("159", "16", "51", "56", "58"))
         px_fmt = f"{s['close']:.3f}" if (is_etf or s["close"] < 2) else f"{s['close']:.2f}"
         if "红灯破位" in s["signal"] or "破位急跌" in s["signal"]:
             swap_alerts.append(f"{s['name']}({px_fmt}/{s['chg_pct']:+.2f}%) {s['signal']}")
@@ -318,7 +318,7 @@ def main():
     if buy_alerts:
         tips.append("⭐ 支撑/压力触发：" + "；".join(buy_alerts[:4]))
     if not tips:
-        tips.append("实盘7核+待配标的全部绿灯运行，严守强支撑与15%现金纪律！")
+        tips.append("实盘核心+待配标的全部绿灯运行，严守强支撑与15%现金纪律！")
     tip_text = " | ".join(tips)
 
     anomalies = []
@@ -327,7 +327,7 @@ def main():
         chg = s["chg_pct"]
         grp = s.get("group", "")
         mkt = s.get("market", "")
-        is_etf = str(s["code"]).startswith(("159", "51", "56", "58"))
+        is_etf = str(s["code"]).startswith(("159", "16", "51", "56", "58"))
         cur_pfx = "$" if mkt == "us" else ("HK$" if mkt == "hk" else "")
         mkt_tag = "🇺🇸" if mkt == "us" else ("🇭🇰" if mkt == "hk" else "")
         px_fmt = f"{cur_pfx}{p:.3f}" if (is_etf or p < 2) else f"{cur_pfx}{p:.2f}"
