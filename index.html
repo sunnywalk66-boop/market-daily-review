@@ -1326,6 +1326,52 @@
           <div id="cal-day-detail" class="inset-box" style="margin-top:10px;font-size:12.5px;"></div>
           <div id="cal-month-summary" style="margin-top:10px;"></div>
         </div>
+
+        <!-- C. 🗺️ 2027 全年 12 个月大势推演（全球加息·中国除外 / 六张网 / 消费主线 / 美港A全球共振 & 主跌避风港） -->
+        <div class="card" id="cal-2027-card" style="border:1.5px solid var(--orange);margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+            <strong style="font-size:15.5px;">🗺️ 2027 年全年（1–12月）宏观周期推演 &amp; 主线总图</strong>
+            <span class="tag t-warn mono">全球加息 · 中国除外</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">
+            核心定调：<b>前松后压再反转（N型大周期）</b>——Q1 A股靠「唯独宽松 + 两会六张网/消费」走独立 B-c 主升 → Q2末–Q3初警惕美股加息尾声引爆「美/港/A 全球共振下行 C 浪」→ Q4 全球转向降息开启大牛市起点！
+          </div>
+
+          <!-- 4大核心概率总控卡 (2x2 紧凑手机网格) -->
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px;">
+            <div class="inset-box" style="padding:8px 9px;border-left:3px solid var(--down);">
+              <div class="muted" style="font-size:10.5px;">圣诞后 2027 美股下跌概率</div>
+              <div class="mono down" style="font-size:13.5px;font-weight:800;margin-top:2px;">Q1-Q2 70–75%</div>
+              <div style="font-size:10.5px;color:var(--text-2);margin-top:2px;">全年技术熊市(-20%) 45–50%</div>
+            </div>
+            <div class="inset-box" style="padding:8px 9px;border-left:3px solid var(--orange);">
+              <div class="muted" style="font-size:10.5px;">反弹后美港A共振下行概率</div>
+              <div class="mono" style="font-size:13.5px;font-weight:800;color:var(--orange);margin-top:2px;">60% – 65%</div>
+              <div style="font-size:10.5px;color:var(--text-2);margin-top:2px;">高危窗：2027年4月下旬–7月</div>
+            </div>
+            <div class="inset-box" style="padding:8px 9px;border-left:3px solid var(--up);">
+              <div class="muted" style="font-size:10.5px;">⚡「六张网」主升启动窗</div>
+              <div class="mono up" style="font-size:13.5px;font-weight:800;margin-top:2px;">2月下旬 – 4月</div>
+              <div style="font-size:10.5px;color:var(--text-2);margin-top:2px;">1月算力网先行 · 两会电网爆发</div>
+            </div>
+            <div class="inset-box" style="padding:8px 9px;border-left:3px solid var(--blue);">
+              <div class="muted" style="font-size:10.5px;">🛍️ 2027 消费行情定位</div>
+              <div class="mono blue" style="font-size:13.5px;font-weight:800;margin-top:2px;">三足鼎立主力</div>
+              <div style="font-size:10.5px;color:var(--text-2);margin-top:2px;">政策波段强 · 非单一疯牛主升</div>
+            </div>
+          </div>
+
+          <!-- 12个月节奏预测交互切换 -->
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">📆 2027 年 1–12 月逐月节奏预测（按季/全年切换）</div>
+          <div id="y27-q-tabs" class="chip-scroller" style="padding:0 0 8px;"></div>
+          <div id="y27-q-body" style="margin-bottom:12px;"></div>
+
+          <!-- 3大深度专题交互切换 -->
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">🔍 2027 三大核心战略专题（点击切换）</div>
+          <div id="y27-topic-tabs" class="chip-scroller" style="padding:0 0 8px;"></div>
+          <div id="y27-topic-body"></div>
+        </div>
+
         <div style="font-size:10.5px;color:var(--muted);text-align:center;margin-bottom:4px;">推演为概率情景，非投资建议；节假日/会议日期标「预计」者以官方公告为准。</div>
       </section>
 
@@ -2635,12 +2681,170 @@ const Q1_PLAN_DATA = {"meta": {"title": "实盘20持仓精简优化版：10核�
         <div style="font-size:11.5px;color:var(--muted);line-height:1.5;">📝 ${x.dailyLog}</div>`;
     }
 
+    /* ====================== 🗺️ 2027 年全年（1–12月）宏观周期推演 & 三大专题 ====================== */
+    const YEAR_2027_PLAN = {
+      quarters: [
+        { tab: '🌐 全年12月总览', key: 'all' },
+        { tab: '🌸 Q1 (1-3月·春季B-c)', key: 'Q1' },
+        { tab: '⛈️ Q2 (4-6月·筑顶共振)', key: 'Q2' },
+        { tab: '🍂 Q3 (7-9月·主跌寻底)', key: 'Q3' },
+        { tab: '🔥 Q4 (10-12月·降息反转)', key: 'Q4' }
+      ],
+      months: [
+        { q: 'Q1', m: '2027年1月', tone: 'flat', tag: '先扬后抑 · 破轨验证', sh: '3,580 – 3,800', pos: '80%→65%→80%',
+          global: '美股圣诞行情结束后面临 1/27 FOMC 再加息 25bp（高盛/美银共识），纳指/标普转入承压震荡',
+          event: '元旦开门红 + 公募开年建仓 + CES 2027（1/6起）→ 中旬年报业绩预告排雷 + 1/27 美联储加息落地',
+          theme: '纯国产科技先锋（588780 / 半导体设备 / 端侧AI / 机器人）+ 「六张网」算力网先行' },
+        { q: 'Q1', m: '2027年2月', tone: 'up', tag: '红包行情 · 六张网点火', sh: '3,660 – 3,840', pos: '70%→85%',
+          global: '美股受 1 月加息滞后与 Q4 财报指引下修走弱，但 A 股/港股凭「唯独宽松」走出独立春季躁动',
+          event: '2/1–2/4 节前红包 → 春节休市（2/5 除夕起）→ 2月下旬复工 + 两会预期全面升温 + 电网/管网首批招标启动',
+          theme: '节前政策消费（三只松鼠/文旅）→ 节后 2 月下旬「六张网」（新型电网思源电气/特变 + 水网/地下管网）正式点火！' },
+        { q: 'Q1', m: '2027年3月', tone: 'up', tag: '两会主升 · B-c浪高潮', sh: '3,750 – 3,930', pos: '85%→70%锁利',
+          global: '美银预计 3 月美联储再加息 25bp（利率逼近 4.5%–4.75% 峰值），美股高估值成长股与 AI 信贷承压加剧',
+          event: '全国两会敲定 2027 财政赤字、超长期特别国债与「六张网」年度投资清单 + 居民增收/养老生育消费细则落地',
+          theme: '两会双主线高潮：「六张网」新型电网/算力/管网 + 政策新消费 + 纯国产科技二波；冲近图1缺口②③（3,880–3,934）务必分批锁利！' },
+        { q: 'Q2', m: '2027年4月', tone: 'down', tag: '⚠️ 财报决战 · 冲高筑顶', sh: '3,620 – 3,880', pos: '70%→45%–50%',
+          global: '美股 Q1 财报季检验高利率对企业利润与银行信贷的真实伤害，标普面临年内首轮深跌警报',
+          event: 'A 股 2026 年报 + 2027 一季报强制披露收官（4/30），题材股证伪退潮；两会政策真空期 + 4月下旬政治局会议',
+          theme: '⚠️ 全年最重要减仓逃顶窗口（4月中下旬）！从高弹性纯题材全面切向「业绩硬兑现的思源电气/设备龙头 + 银行高股息 + 黄金」' },
+        { q: 'Q2', m: '2027年5月', tone: 'down', tag: '⚠️ 全球共振下行 C 浪', sh: '3,480 – 3,680', pos: '40%–45% 防守',
+          global: '欧/美/日上半年加息累积效应集中爆发（全球加息尾声最暗时刻），外资被迫无差别收缩流动性，港股首当其冲承压',
+          event: '美联储/欧央行高利率维持 + 美元流动性抽血 + Sell in May 魔咒，A/港/美大概率触发 60%–65% 全球共振下行',
+          theme: '🛡️ 主跌避风港：银行高股息（A+H 5%–7% 股息）+ 黄金/贵金属 + 刚需必选消费/创新药 + 现金短债' },
+        { q: 'Q2', m: '2027年6月', tone: 'down', tag: '加息见顶 · 情绪出清', sh: '3,380 – 3,580', pos: '40%→50% 试探',
+          global: '美银预期全球加息周期于 2027 Q2 正式见顶！美股若砸出技术性熊市（-15%～-20%）将倒逼美联储口风松动',
+          event: '年中资金结算 + 半年末考核 + 陆家嘴论坛金融政策 + 全球通胀/就业数据拐点确认',
+          theme: '严禁盲目抄底纯概念股！紧盯「黄金/盛达资源（逆转抢跑）+ 高股息电力/水网 + 超跌优质电网/设备」左侧分批观察' },
+        { q: 'Q3', m: '2027年7月', tone: 'flat', tag: '共振尾声 · 磨大底', sh: '3,350 – 3,560', pos: '50%→60%',
+          global: '美股消化半年报盈利底，市场开始交易「下半年全球降息周期（机构预计 H2 全球合计降息 21 次）」',
+          event: '7 月下旬中共中央政治局会议定调下半年稳增长加码 + A 股中报业绩预告期（检验消费/六张网实物工作量）',
+          theme: '大级别 C 浪末端双底构筑！中报高增的「六张网」电网/算力龙头 + 居民增收政策兑现的新消费龙头率先抗跌走平' },
+        { q: 'Q3', m: '2027年8月', tone: 'flat', tag: '中报出清 · 港股先醒', sh: '3,420 – 3,620', pos: '60%→70%',
+          global: '杰克逊霍尔全球央行年会释放明确转向鸽派/降息信号，美债收益率见顶回落，离岸美元流动性止血',
+          event: 'A/港股中报披露完毕（8/31）+ 杰克逊霍尔年会；港股因估值极低且对美元利率最敏感，有望率先止跌反弹',
+          theme: '港股互联网龙头（回购+业绩）+ 黄金/白银（盛达资源迎降息周期主升）+ 国产半导体设备二次布局' },
+        { q: 'Q3', m: '2027年9月', tone: 'up', tag: '降息拐点 · 右侧启动', sh: '3,550 – 3,750', pos: '70%→80%',
+          global: '欧美主要央行开启首轮降息试探，全球资产从「杀估值」切换为「流动性修复」，美/港/A 转向共振向上',
+          event: '美联储 9 月议息（降息预期落地窗口）+ 中国金九银十消费旺季 + 十一黄金周前资金提前布局',
+          theme: '顺周期反转启动：新消费/文旅免税 + 有色贵金属（盛达）+ 科创板（588780）+ 港股恒生科技' },
+        { q: 'Q4', m: '2027年10月', tone: 'up', tag: '银十主升 · 消费+科技共振', sh: '3,680 – 3,900', pos: '80%–85%',
+          global: '全球降息周期确立、美元指数走弱，外资重新回流新兴市场与估值洼地中国资产',
+          event: '国庆消费数据验证内需复苏斜率 + A 股三季报业绩兑现 + 十五五“六张网”年度投资冲刺',
+          theme: '内需消费业绩兑现（三季报改善）+ 纯国产 AI/机器人产业爆发 + 港股外资回补共振！' },
+        { q: 'Q4', m: '2027年11月', tone: 'up', tag: '估值切换 · 冲刺前高', sh: '3,800 – 4,050', pos: '85%→75%',
+          global: '美股走出高利率阴霾展开年终修复行情，全球风险偏好全面回暖',
+          event: '双十一消费验证 + 机构开始提前切换 2028 年估值 + 2027 重要政策会议预热',
+          theme: '全年最赚钱的主升窗口之一：国产科技（588780/设备/机器人）+ 电网出海/AIDC 电力基建 + 消费白马' },
+        { q: 'Q4', m: '2027年12月', tone: 'flat', tag: '收官整固 · 孕育2028大牛', sh: '3,850 – 4,100', pos: '70%–75%',
+          global: '全球进入温和降息下半场，无风险利率中枢系统性下移',
+          event: '2027 中央经济工作会议定调 2028 + 公募年度排名兑现结算',
+          theme: '高位兑现纯题材获利盘，留核心纯国产科技 + 消费白马 + 高股息底仓，迎接 2028 全球宽松大牛市！' }
+      ],
+      topics: [
+        {
+          tab: '⚡ 六张网 & 思源电气',
+          title: '「六张网」（28万亿十五五底座）何时反弹？伯恩斯坦看好思源电气怎么跟？',
+          body: `
+            <div class="inset-box" style="border-left:3px solid var(--up);font-size:12px;line-height:1.6;margin-bottom:8px;">
+              <b>📌 政策硬底：</b>2026/12/9–10 中央经济工作会议两次重磅部署「六张网」——<b>水网、新型电网（十五五预计超 5 万亿）、算力网（智算同比 +146%）、新一代通信网（5G-A/万兆光网）、城市地下管网（年内1,600亿）、物流网</b>，机构测算十五五总投资高达 <b>28 万亿元</b>！
+            </div>
+            <div class="inset-box" style="border-left:3px solid var(--blue);font-size:12px;line-height:1.6;margin-bottom:8px;">
+              <b>🏦 伯恩斯坦（12/08）看好思源电气逻辑：</b>调研 2026 EP 上海电气展指出，中国数据中心用电量将从 2025 年 170 TWh 暴增至 2030 年 <b>800 TWh（CAGR 36%）</b>，叠加七部委强制 <b>800V 高压直流 + PUE≤1.20/1.25</b> 与全球电网设备熟工/核心件紧缺，给予 <b>思源电气 (002028) / 特变电工</b> 跑赢大盘评级！
+            </div>
+            <div class="inset-box" style="border-left:3px solid var(--orange);font-size:12px;line-height:1.6;">
+              <b>⏰ 精确启动时间表（不提前瞎埋伏，精准踩节奏！）：</b><br/>
+              • <b>12月–1月（滞涨磨底/算力网先行）</b>：跨年短线弹性属于纯国产芯片/机器人，「六张网」里仅<b>算力网/国产超算</b> 1 月跟涨；<b>新型电网（思源电气）</b>因机构年末调仓 + 担忧 1 月欧美加息压制出海估值，大概率先在箱体震荡消化。<br/>
+              • <b>🔥 2月下旬 – 4月中旬（真正大级别主升窗口！）</b>：春节复工 + <b>3 月全国两会敲定 2027 专项债/特别国债与「六张网」项目清单</b> + 国家电网/南网 2027 首批招标 + 一季报业绩预增四重共振！此时是<b>思源电气 / 特变电工 / 地下管网 / 水网</b>胜率与赔率最高的主升期！
+            </div>`
+        },
+        {
+          tab: '🛍️ 消费能否成主升',
+          title: '全球加息、中国唯独宽松：2027 年大消费是不是 A 股主升行情？',
+          body: `
+            <div class="inset-box" style="border-left:3px solid var(--blue);font-size:12px;line-height:1.6;margin-bottom:8px;">
+              <b>🎯 核心裁决：大消费是 2027 年「政策托底主线 + 阶段性大波段主力」，但不是唯一单边疯牛！</b> 2027 年 A 股更接近 <b>「内需新消费 + 六张网新基建 + 纯国产科技自主」三足鼎立</b>。
+            </div>
+            <div class="inset-box" style="font-size:12px;line-height:1.6;margin-bottom:8px;">
+              <b>✅ 为什么 2027 消费必有大波段（3 大底气）：</b><br/>
+              1. <b>顶层优先级拉满</b>：12 月中央经济工作会议把「扩大内需 + 居民增收 + 养老生育支持」放首要位置；<br/>
+              2. <b>估值与筹码极度便宜</b>：2026 年消费跌透、机构低配，且 12/16 旅游零售跌停潮进一步洗出短线浮筹；<br/>
+              3. <b>全球「非加息洼地」效应</b>：当美欧英日加息杀科技估值时，中国唯独适度宽松，内需消费与外围利率完全脱钩。
+            </div>
+            <div class="inset-box" style="border-left:3px solid var(--orange);font-size:12px;line-height:1.6;">
+              <b>⚠️ 为什么难走 2020 年那种单边翻倍主升 &amp; 怎么选？</b><br/>
+              • 11 月社零仅 +0.5%、地产控增量仍在磨底，居民收入修复是慢变量，业绩拐点要到 <b>2027 Q2–Q3</b> 才真正体现；<br/>
+              • <b>全年节奏</b>：1月底–2月初（春节红包波段）→ 3月两会（补贴政策催化）→ Q3末–Q4（社零/三季报业绩真反转主升）；<br/>
+              • <b>选股铁律</b>：弃纯靠提价的旧消费，紧盯 <b>高性价比零食/情绪消费（三只松鼠）+ 养老/生育政策受益 + 文旅免税修复</b>！
+            </div>`
+        },
+        {
+          tab: '🛡️ 共振风险 & 主跌看谁',
+          title: '圣诞后美股下跌概率？美港A会共振下行吗？主跌行情下还能看好谁？',
+          body: `
+            <div class="inset-box" style="border-left:3px solid var(--down);font-size:12px;line-height:1.6;margin-bottom:8px;">
+              <b>🇺🇸 圣诞行情结束后 2027 美股下跌概率：</b><br/>
+              • <b>Q1–Q2 开启阶段性下跌模式（标普回调 -12%～-18%）概率：70%–75%！</b>（12/10 美联储已加至 4.00–4.25%，高盛/美银预警 2027 年 1 月 &amp; 3 月继续加息，美国银行股已入熊市；美银直言「美联储需要股市下跌抑通胀，或待熊市才救市」！）<br/>
+              • <b>2027 全年跌入技术性熊市（≥-20%）概率：45%–50%</b>；但机构共识全球加息有望于 <b>Q2 见顶、H2 转向降息</b>，故大概率「前砸后修」！
+            </div>
+            <div class="inset-box" style="border-left:3px solid var(--orange);font-size:12px;line-height:1.6;margin-bottom:8px;">
+              <b>🌊 明年反弹结束后，美/港/A 会全球共振下行吗？</b><br/>
+              • <b>会！高危窗口锁定 2027 年 4 月下旬 → 7 月（发生概率 60%–65%）！</b><br/>
+              • <b>推演路径</b>：1–3 月 A 股凭两会政策走独立 B-c 主升（上证冲 3,760–3,930）；但 4 月底两会利好+一季报出尽后，恰逢美联储 3 月加息滞后效应引爆外资流动性抽血，<b>港股首当其冲二次探底、A 股同步走大 C 浪回踩 3,350–3,500</b>，直至 Q3 末全球降息信号出现才共振反转！
+            </div>
+            <div class="inset-box" style="border-left:3px solid var(--up);font-size:12px;line-height:1.6;">
+              <b>🛡️ 全球加息周期 &amp; 主跌行情（4月底–7月）5 大硬核避风港：</b><br/>
+              <b>① 🏦 A+H 银行与公用事业高股息（核心防守）</b>：国债收益率新低 + 上市银行利息净收入已转正 +8.34%，股息率 5%–7%，险资+国家队越跌越买；<br/>
+              <b>② 🥇 黄金 &amp; 贵金属（盛达资源 000603）</b>：对冲高利率引发的美债信用裂痕与滞胀风险；白银在 Q2 末若随工业品急跌反而是 H2 降息翻倍黄金坑；<br/>
+              <b>③ ⚡ 「六张网」强财政订单兑现股（新型电网/水网央企龙头）</b>：如思源电气等逆周期硬业绩龙头，主跌期极抗跌；<br/>
+              <b>④ 💊 刚需必选消费 &amp; 创新药出海 BD</b>：脱离宏观利率周期的现金奶牛；<br/>
+              <b>⑤ 💵 40%–55% 现金/国债逆回购</b>：主跌段保住本金即跑赢 90% 投资者，留满子弹抄 2027 Q3 末全球降息大底！
+            </div>`
+        }
+      ]
+    };
+    let activeY27Q = 0, activeY27Topic = 0;
+    function render2027Roadmap(qi) {
+      const tabs = document.getElementById('y27-q-tabs'), body = document.getElementById('y27-q-body');
+      if (!tabs || !body) return;
+      activeY27Q = qi;
+      tabs.innerHTML = YEAR_2027_PLAN.quarters.map((q, k) => `<button onclick="render2027Roadmap(${k})" class="chip${k === qi ? ' active' : ''}">${q.tab}</button>`).join('');
+      const qKey = YEAR_2027_PLAN.quarters[qi].key;
+      const list = qKey === 'all' ? YEAR_2027_PLAN.months : YEAR_2027_PLAN.months.filter(x => x.q === qKey);
+      body.innerHTML = `<div style="display:flex;flex-direction:column;gap:7px;">${list.map(x => {
+        const B = CAL_B[x.tone];
+        return `<div class="inset-box" style="padding:8px 10px;border-left:3px solid ${B.c};">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+            <b style="font-size:13px;">${x.m} · <span style="color:${B.c};">${x.tag}</span></b>
+            <span class="tag ${B.tag} mono">沪指 ${x.sh}</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-bottom:4px;">
+            <span>建议仓位：<b class="mono" style="color:var(--text-1);">${x.pos}</b></span>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-2);line-height:1.55;">
+            <div><b>🌍 外围/节奏：</b>${x.global}</div>
+            <div><b>📌 核心催化：</b>${x.event}</div>
+            <div><b style="color:${B.c};">🎯 博弈主线：</b>${x.theme}</div>
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+    }
+    function render2027Topic(ti) {
+      const tabs = document.getElementById('y27-topic-tabs'), body = document.getElementById('y27-topic-body');
+      if (!tabs || !body) return;
+      activeY27Topic = ti;
+      tabs.innerHTML = YEAR_2027_PLAN.topics.map((t, k) => `<button onclick="render2027Topic(${k})" class="chip${k === ti ? ' active' : ''}">${t.tab}</button>`).join('');
+      const t = YEAR_2027_PLAN.topics[ti];
+      body.innerHTML = `<div style="font-size:13px;font-weight:700;margin-bottom:8px;line-height:1.45;">${t.title}</div>${t.body}`;
+    }
+
     function renderCalendar() {
       const eb = document.getElementById('cal-eyebrow');
-      if (eb) eb.textContent = 'CALENDAR PROJECTION · ' + CAL_FORECAST.asof + ' · 三大指数通道跟踪 + 箱体做T + 未来3天详推';
+      if (eb) eb.textContent = 'CALENDAR PROJECTION · ' + CAL_FORECAST.asof + ' · 三大指数通道 + 箱体做T + 2027全年12月总图';
       renderChannelTracker(activeChIdx);
       renderCalDetail(0);
       renderCalMonth('2026-12');
+      render2027Roadmap(activeY27Q);
+      render2027Topic(activeY27Topic);
     }
 
 
