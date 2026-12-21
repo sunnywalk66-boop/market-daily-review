@@ -348,6 +348,57 @@ def main():
         except Exception as exc:
             print(f"[WARN] consumer_5 flow {sym}: {exc}")
 
+    # Auto-refresh five_themes_10 & ssf_10 quotes and 1D/5D main-force flows
+    extra_items = []
+    for key_pool in ("five_themes_10", "ssf_10"):
+        pool_obj = data.get(key_pool)
+        if isinstance(pool_obj, dict) and isinstance(pool_obj.get("items"), list):
+            extra_items.extend(pool_obj["items"])
+    if extra_items:
+        extra_req = []
+        seen_ex = set()
+        for it in extra_items:
+            c = str(it.get("code", ""))
+            m = it.get("market") or ("sh" if c.startswith(("6", "5")) else "sz")
+            sym = f"{m}{c}"
+            if sym not in seen_ex:
+                seen_ex.add(sym)
+                extra_req.append({"market": m, "code": c})
+        try:
+            ex_quotes = fetch_tencent_quotes(extra_req)
+            quotes.update(ex_quotes)
+        except Exception as exc:
+            print(f"[WARN] five_themes/ssf quotes: {exc}")
+        flow_cache = {}
+        for req_s in extra_req:
+            sym = f"{req_s['market']}{req_s['code']}"
+            try:
+                u_fl = (
+                    "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/"
+                    f"MoneyFlow.ssl_qsfx_lscjfb?page=1&num=5&sort=opendate&asc=0&daima={sym}"
+                )
+                fl = json.loads(
+                    urllib.request.urlopen(
+                        urllib.request.Request(u_fl, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://finance.sina.com.cn/"}),
+                        timeout=10,
+                    ).read().decode("utf-8")
+                )
+                if fl:
+                    f1 = round((float(fl[0].get("r0_net", 0)) + float(fl[0].get("r1_net", 0))) / 1e4, 0)
+                    f5 = round(sum(float(x.get("r0_net", 0)) + float(x.get("r1_net", 0)) for x in fl) / 1e4, 0)
+                    flow_cache[sym] = (f1, f5)
+            except Exception as exc:
+                print(f"[WARN] pool flow {sym}: {exc}")
+        for it in extra_items:
+            c = str(it.get("code", ""))
+            m = it.get("market") or ("sh" if c.startswith(("6", "5")) else "sz")
+            sym = f"{m}{c}"
+            if sym in quotes:
+                it["close"] = quotes[sym]["close"]
+                it["chg_pct"] = quotes[sym]["chg_pct"]
+            if sym in flow_cache:
+                it["flow_1d_wan"], it["flow_5d_wan"] = flow_cache[sym]
+
     latest_date = max(dates) if dates else datetime.now(BJT).strftime("%Y-%m-%d")
     latest_time = max(times) if times else datetime.now(BJT).strftime("%H:%M")
     phase = "收盘" if latest_time >= "15:00" else ("午盘" if "11:29" <= latest_time <= "13:00" else "盘中")
