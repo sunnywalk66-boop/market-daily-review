@@ -323,15 +323,14 @@
         <a href="#live-afternoon" class="chip" style="background:var(--warn-bg);color:var(--orange);">🔮下午预测与操作</a>
       </div>
       <div id="chips-1600" class="chip-scroller">
-        <a href="#s-sentiment" class="chip accent">🌡️情绪 68分(+24)</a>
-        <a href="#s-mainline-pool" class="chip" style="background:var(--up-bg);color:var(--up);">🎯三大主线股票池+回踩位!</a>
+        <a href="#s-sentiment" class="chip accent">🌡️情绪 68分</a>
+        <a href="#s-mainline-pool" class="chip" style="background:var(--up-bg);color:var(--up);">🎯五大主线10强池!</a>
+        <a href="#s-nextday-dip" class="chip" style="background:var(--warn-bg);color:var(--orange);">🧲明日12/22低吸清单</a>
         <a href="#s-plan" class="chip" style="background:var(--blue-bg);color:var(--blue);">🗓️A股日历(12/22-24)</a>
         <a href="#s-hk" class="chip" style="background:var(--blue-bg);color:var(--blue);">🇭🇰港股恒科+2.53%</a>
-        <a href="#s-breaking-jensen" class="chip">🔥网安/机器人/AI应用</a>
-        <a href="#s-tldr" class="chip">⚡收盘核心</a>
-        <a href="#s-index" class="chip">📊创指+1.15% / 4700+涨</a>
+        <a href="#s-index" class="chip">📊创指+1.15%</a>
         <a href="#s-4beacons" class="chip">🧭四大风向标</a>
-        <a href="#s-top20" class="chip">🏆主力10强+雷达</a>
+        <a href="#s-top20" class="chip">🏆主力雷达</a>
         <a href="#s-teach" class="chip" style="background:var(--up-bg);color:var(--up);">🎓价格行为学</a>
       </div>
     </div>
@@ -992,24 +991,67 @@
       <!-- 一、★ 12/21 主线核心股票池 × 回踩买点与天数作战图（零688 · 聚焦机器人/AI应用/网络安全） ★ -->
       <section id="s-mainline-pool" class="card" style="border:2px solid var(--up);">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-          <strong style="font-size:15.5px;" class="up">🎯 12/21 盘后全新主线股票池（聚焦：机器人 · AI应用 · 网络安全 · 零688！）</strong>
-          <span class="tag t-warn mono">明起防1-3天回踩 · 绝不追高 · 按标注价格低吸!</span>
+          <strong style="font-size:15.5px;" class="up">🎯 五大主线资金精锐池（每方向2只=10只 · 零688 · 实时资金换血！）</strong>
+          <span class="tag t-up mono">12/21 盘后更新 · 净流出即踢</span>
         </div>
         <div class="inset-box" style="margin-bottom:10px;background:var(--warn-bg);border-left:3px solid var(--orange);font-size:12px;color:var(--text-1);line-height:1.55;">
-          <b>⏱️ 回踩节奏总预判（12/22 周二 → 12/24 周四）：</b><br/>
-          • <b>🛡️ AI网络安全（今日一致高潮）：</b> 预计回踩 <b>2–3 天（12/22–24）</b>，明日早盘极易冲高分歧/炸板，<b>周三下午或周四缩量踩 5日线</b> 才是第一黄金买点！<br/>
-          • <b>🤖 人形机器人（连强 4 日）：</b> 预计回踩 <b>1–3 天</b>，高标连板（兆威）需回踩 2–3 天，趋势中军（三花/双环/拓邦）回踩 <b>1–2 天</b>即可低吸，底仓可拿到 <b>1/06 CES 催化</b>！<br/>
-          • <b>🧠 AI应用 / 端侧AI（港股快手/智谱强共振）：</b> 预计回踩 <b>1–2 天</b>（20cm 拓尔思/宇信回踩 2–3 天），分歧消化快、弹性最大！<br/>
-          • <b>🔬 半导体/有色底仓（今日休整）：</b> <b>588780 / 北方华创</b> 稳拿；<b>长川科技 (`300604`)</b> 盯 <b>205–210 元</b> 回踩低吸；<b>盛达资源 (`000603`)</b> 随金价杀跌严禁低位割肉！
+          <b>⚙️ 资金面铁律（动态淘汰与补位）：</b> 聚焦 <b>🛡️AI网安 + 🤖人形机器人 + 🧠AI应用 + 🛍️消费 + 🌐六张网</b> 五大主线，每方向仅留 <b>资金认可度最高的前 2 只</b>！已清理前期资金撤退的旧票（如白酒/银行/高位连板退潮股），每日盘后紧盯主力净流入，<b>连续净流出立刻踢出、资金新进龙头立刻补入</b>！每只均标明 <b>回踩买点 / 压力位 / 目标价 / 防守位 / 预计回踩天数</b>。
         </div>
 
         <div id="mp-tabs" class="chip-scroller" style="padding:0 0 10px;">
-          <button data-mp="ALL" onclick="renderMainlinePool('ALL')" class="chip active">🌐 全部主线核心(12只)</button>
-          <button data-mp="CYBER" onclick="renderMainlinePool('CYBER')" class="chip" style="background:var(--up-bg);color:var(--up);">🛡️ AI网安/量子(4)</button>
-          <button data-mp="ROBOT" onclick="renderMainlinePool('ROBOT')" class="chip" style="background:var(--blue-bg);color:var(--blue);">🤖 人形机器人(4)</button>
-          <button data-mp="AIAPP" onclick="renderMainlinePool('AIAPP')" class="chip" style="background:var(--warn-bg);color:var(--orange);">🧠 AI应用/端侧(4)</button>
+          <button data-mp="ALL" onclick="renderMainlinePool('ALL')" class="chip active">🌐 全部五大主线(10)</button>
+          <button data-mp="CYBER" onclick="renderMainlinePool('CYBER')" class="chip" style="background:var(--up-bg);color:var(--up);">🛡️ AI网安(2)</button>
+          <button data-mp="ROBOT" onclick="renderMainlinePool('ROBOT')" class="chip" style="background:var(--blue-bg);color:var(--blue);">🤖 机器人(2)</button>
+          <button data-mp="AIAPP" onclick="renderMainlinePool('AIAPP')" class="chip" style="background:var(--warn-bg);color:var(--orange);">🧠 AI应用(2)</button>
+          <button data-mp="CONS" onclick="renderMainlinePool('CONS')" class="chip">🛍️ 消费(2)</button>
+          <button data-mp="NET6" onclick="renderMainlinePool('NET6')" class="chip">🌐 六张网(2)</button>
         </div>
         <div class="ios-list" id="mainline-pool-list"></div>
+      </section>
+
+      <!-- ★ 新增永久板块：隔日可关注低吸的板块与个股 ★ -->
+      <section id="s-nextday-dip" class="card" style="border:2px solid var(--orange);background:var(--warn-bg);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <strong style="font-size:15.5px;">🧲 隔日（12/22 周二）可关注低吸的板块与个股清单</strong>
+          <span class="tag t-warn mono">严禁早盘追高 · 只接缩量回踩!</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-1);line-height:1.58;margin-bottom:8px;">
+          今日 4,700+ 股普涨、86 涨停但三市仅 <b>1.37 万亿</b>，明日早盘三大强主线必然分化；<b>低吸分三档优先级</b>（优先买今天已经提前回调的，其次买强主线回踩浅的，最后等高潮板块踩到位）：
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <div class="inset-box" style="padding:8px 10px;border-left:3px solid var(--up);background:var(--card);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+              <b style="font-size:13px;">🥇 第一档（今日提前回调 · 明日直接可盯低吸！）</b>
+              <span class="tag t-up mono">国产半导体设备 + 贵金属错杀</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-2);line-height:1.55;">
+              • <b>半导体设备</b>：今日逆势休整洗出浮筹，但上周五宽基 ETF 净申购 118 亿 + 北方华创净买 +3.06 亿 → 盯 <b>北方华创 (`002371`)</b> 缩量回踩 5日线（540–550元）低吸；<b>长川科技 (`300604`)</b> 盯 <b>205–210 元</b> 回踩低吸；<b>588780</b> 守底仓逢回踩做正T。<br/>
+              • <b>有色贵金属</b>：今日随金价日内转跌急杀，<b>盛达资源 (`000603`)</b> 若明早低开缩量不破前低，属情绪错杀正T低吸点。
+            </div>
+          </div>
+
+          <div class="inset-box" style="padding:8px 10px;border-left:3px solid var(--blue);background:var(--card);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+              <b style="font-size:13px;">🥈 第二档（强主线回踩浅 · 明日午后踩5日线先接1/3！）</b>
+              <span class="tag t-blue mono">机器人中军 + AI应用</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-2);line-height:1.55;">
+              • <b>人形机器人趋势中军</b>：<b>三花智控 (`002050`)</b>（回踩 `-2%～-4%` 至 5日线）、<b>双环传动 (`002472`)</b>（回吐今日半幅 `-3%～-5%`）— 资金锁仓稳、预计仅回踩 1–2 天。<br/>
+              • <b>AI应用</b>：<b>万兴科技 (`300624`)</b>（今日 +12.13% 未封死 20cm，换手健康，明踩 <b>42.5–43.8 元</b> 即可盯吸）。
+            </div>
+          </div>
+
+          <div class="inset-box" style="padding:8px 10px;border-left:3px solid var(--orange);background:var(--card);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+              <b style="font-size:13px;">🥉 第三档（低位轮动潜伏 + 网安等2–3天深踩！）</b>
+              <span class="tag t-warn mono">六张网 / 消费潜伏 · 网安明早禁追</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-2);line-height:1.55;">
+              • <b>低位潜伏</b>：若明日科技主线分歧回落，资金易切向低位轮动 → 盯 <b>思源电气 (`002028`)</b>（95–98元区间低吸，六张网总龙）与 <b>三只松鼠 (`300783`)</b>（18.0 附近缩量企稳低吸）。<br/>
+              • <b>AI网络安全（三六零 / 启明星辰）</b>：今日封单太大太一致，<b>明早高开坚决不追</b>，耐心等 <b>周二尾盘至周四（2–3天）</b> 缩量回踩 5日线（三六零 `8.15–8.35` / 启明星辰 `15.30–15.65`）再出手！
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 二、A股大盘复盘 -->
@@ -1048,29 +1090,7 @@
         </div>
       </section>
 
-      <!-- 永久每日追踪：🛡️ 社保基金2026 Q3 五大核心方向 & 24只核心重仓股每日追踪雷达 -->
-      <section id="s-ssf-watch">
-        <div class="sec-header">
-          <div class="sec-eyebrow">NATIONAL SOCIAL SECURITY FUND · TOP 10 CORE HOLDINGS · 2026-12-15 15:00 收盘刷新</div>
-          <h2 class="sec-h2">🛡️ 社保基金五大方向 &amp; 10只核心股每日追踪（安培龙飙+5.66% · 巨星+1.81% 机器人双雄领跑!）</h2>
-        </div>
-
-        <div class="card card-tight">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-            <span style="font-size:12.5px;color:var(--text-2);">五大方向各精选最硬 <b>2 只核心重仓 = 10 只精锐雷达</b>！今日 <b>安培龙 +5.66% (冲百元!) / 巨星科技 +1.81% / 华能蒙电 +0.18% / 思源电气 +0.05%</b> 领跑机器人制造方向，<b>6 只紧贴 ⭐ MA20 黄金低吸区</b>！</span>
-          </div>
-          <div id="ssf-filters" class="chip-scroller" style="padding:0 0 10px;">
-            <button data-sf="ALL" onclick="filterSsf('ALL')" class="chip active">全部10只</button>
-            <button data-sf="BUY" onclick="filterSsf('BUY')" class="chip" style="background:var(--up-bg);color:var(--up);">⭐回踩MA20低吸(6)</button>
-            <button data-sf="AI硬件PCB" onclick="filterSsf('AI硬件PCB')" class="chip">AI硬件PCB (2)</button>
-            <button data-sf="机器人制造" onclick="filterSsf('机器人制造')" class="chip">机器人制造 (2)</button>
-            <button data-sf="电网能源" onclick="filterSsf('电网能源')" class="chip">电网能源 (2)</button>
-            <button data-sf="有色特钢" onclick="filterSsf('有色特钢')" class="chip">有色特钢 (2)</button>
-            <button data-sf="防御医药车" onclick="filterSsf('防御医药车')" class="chip">防御医药车 (2)</button>
-          </div>
-          <div class="ios-list" id="ssf-list"></div>
-        </div>
-      </section>
+      
 
       <section id="s-aquant" class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
@@ -1134,10 +1154,10 @@
         <div id="mf-radar-box" class="card card-tight" style="margin-top:12px;border:1.5px solid var(--up);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
             <strong style="font-size:14.5px;">📡 当周成交最火爆·主力异动预警 &amp;「连续3日回流」雷达</strong>
-            <span class="tag t-up mono">12/16 15:00 铁血换血 · 净流出即踢出!</span>
+            <span class="tag t-up mono">12/21 16:00 资金面清理 · 撤退即踢出!</span>
           </div>
           <div class="inset-box" style="margin-bottom:8px;background:var(--up-bg);font-size:11.5px;color:var(--text-1);line-height:1.5;">
-            <b>⚙️ 动态换血三条铁律（12/16 15:00 铁血洗牌）</b>：① <b>🔥只跟全市场当周成交额最火爆股票</b>（零科创 688 · 自动剔除宁德时代与英伟达海外链中际/新易盛/天孚/太辰光）；② <b>❌今日净流出/跌停即刻秒踢</b>：昨日在队的 <b>浙大网新 (跌停!) / 峨眉山A (跌停!) / 巨轮智能 (净流出居前!)</b> 以及 <b>常山北明 / 荣联 / 华胜 / 拓维 / 宁德</b> 全部踢出！③ <b>🟢12/16 火爆在队王牌</b>：<b>北方华创 (2日强势冲575)、三花智控 (Choice净买前十+H股+6.8%)、二六三 (7天5板)、首开股份 (3连板)、广宇集团 (2连板)、电科芯片 (2连板)、鸣志电器 (涨停)、雷赛智能 (涨停)、青山纸业 (涨停)、超声电子 (涨停)</b>！</div>
+            <b>⚙️ 12/21 资金面清理铁律</b>：① <b>❌已清理资金撤退票</b>：白酒/银行/黄金流出股、浙大网新/峨眉山A/巨轮智能/前期高位退潮股全部移出；② <b>🟢新纳入资金主攻票</b>：<b>三六零 (封单194万手)、启明星辰、拓尔思 (20cm)、万兴科技、三花智控、双环传动、九阳股份 (成交30.8亿)、思源电气</b>；③ 每日收盘跟踪主力净额，净流出立刻踢出！</div>
           <div id="mf-radar-tabs" class="chip-scroller" style="padding:0 0 8px;">
             <button data-rt="HOT" onclick="renderMfRadar('HOT')" class="chip active">🔥 当周火爆·主力净流入在队军(10只)</button>
             <button data-rt="EJECTED" onclick="renderMfRadar('EJECTED')" class="chip" style="background:var(--down-bg);color:var(--down);">❌ 今日净流出/非主线·已踢出(10只)</button>
@@ -1159,105 +1179,7 @@
         </div>
       </section>
 
-      <!-- 六、🎯 12月—明年Q1 精选6股实战手册（3只长线看2027下半年 + 3只中短线当下反弹王 + 每日红绿灯换股机制） -->
-      <section id="s-q1-plan">
-        <div class="sec-header">
-          <div class="sec-eyebrow">SNIPER 6 PORTFOLIO · 精简至 3 长线 + 3 中短线 · 每日 15:10 自动体检调仓</div>
-          <h2 class="sec-h2">🎯 12月—明年Q1 精选6股配置（3长线看2027H2 + 3中短线反弹王）</h2>
-        </div>
-
-        <!-- A. 30秒精选6股总纲 + 总资金折算 + 每日红绿灯换股铁律 -->
-        <div class="card" style="border:1.5px solid var(--blue);margin-bottom:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-            <span class="tag t-blue">🥧 55% 长线3股 + 35% 中短线3股 + 10% 机动现金</span>
-          </div>
-          <p style="font-size:12.5px;color:var(--text-2);margin:0 0 10px;">
-            <b>拒绝杂乱分散，严格执行「零科创688 + 去海外英伟达链 + 15:10 破位秒换股」纪律！</b> <b>12/09 15:00 最新实盘体检</b>：🟢 您持仓的 <b>588780 科创芯片设计ETF 逆势翻红收 0.741 (+0.82%)</b>、<b>恒立液压 强势破百飙 +4.99% (104.11)</b>、<b>精测电子 主力逆势净买 +0.73亿</b>、<b>汇川 (+0.88%)</b> 全线抗跌；🚨 <b>宁德时代 正式跌破 200 元 (199.58)</b>、海外 CPO 遭砸超 26 亿继续零配置！</p>
-
-          <!-- 交互式总资金折算条 -->
-          <div class="inset-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
-            <div style="font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;">
-              <span>💰 我的总资金：</span>
-              <input id="q1CapInput" type="number" min="1" step="5" value="50" oninput="onQ1CapChange(this.value)" style="width:74px;padding:5px 8px;border-radius:10px;border:1px solid var(--sep);background:var(--surface);color:var(--text);font-weight:700;font-size:13.5px;text-align:right;" class="mono" />
-              <span>万元</span>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button onclick="setQ1Cap(20)" class="chip" style="padding:4px 10px;font-size:11.5px;">20万</button>
-              <button onclick="setQ1Cap(50)" class="chip active" id="q1cap-50" style="padding:4px 10px;font-size:11.5px;">50万</button>
-              <button onclick="setQ1Cap(100)" class="chip" style="padding:4px 10px;font-size:11.5px;">100万</button>
-              <button onclick="setQ1Cap(300)" class="chip" style="padding:4px 10px;font-size:11.5px;">300万</button>
-            </div>
-          </div>
-
-          <div class="grid split-7-5" style="align-items:center;margin-bottom:10px;">
-            <div class="ios-list" id="q1-sector-list"></div>
-            <div class="chart-box" style="min-height:190px;"><canvas id="q1DonutCanvas"></canvas></div>
-          </div>
-
-          <!-- 每日收盘红绿灯体检 & 立刻调仓换股纪律 -->
-          <div class="inset-box" style="border-left:3px solid var(--up);margin-bottom:8px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
-              <b style="font-size:13px;" class="up">🚨 每日 15:10 红绿灯体检 &amp;「发现不对立刻调仓换股」铁律</b>
-              <span class="mono muted" id="q1-asof" style="font-size:11px;">2026-12-09 15:05 (收盘)</span>
-            </div>
-            <div style="font-size:12px;color:var(--text-2);line-height:1.6;">
-              • <b>🟢 绿灯持有</b>：守住 MA5/MA20 且逻辑完好 → 2/3 底仓不动，1/3 遇压力位分批锁利；<br/>
-              • <b>🟡 黄灯预警</b>：中短线无利好放量跌超 -5.5% 或破 MA20 → 停止低吸补仓，次日 10:30 收不回先减半；<br/>
-              • <b>🔴 红灯立刻换股（绝不幻想！）</b>：<b>收盘有效跌破红灯止损线（兆易&lt;225 / 中际&lt;470 / 恒立&lt;89.5；长线三花&lt;32.5 / 华创&lt;518 / 宁德&lt;198）</b> → 次日果断清仓，100% 切入下方 <b>「4只替补换股池」</b> 中形态最强一只！
-            </div>
-            <div id="q1-daily-check" style="margin-top:6px;padding-top:6px;border-top:1px solid var(--sep);font-size:12px;"></div>
-          </div>
-
-          <details class="ios-acc">
-            <summary><span>🚫 点此展开：坚决避开 / 1月年报排雷红牌组</span></summary>
-            <div class="acc-body" id="q1-avoid-list" style="display:flex;flex-direction:column;gap:6px;font-size:12px;"></div>
-          </details>
-        </div>
-
-        <!-- B. 6只核心股 + 4只替补换股池 · 仓位 / 止损换股线 / 每日信号雷达 -->
-        <div class="card card-tight" style="margin-bottom:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-            <strong style="font-size:15.5px;">📡 精选6股（3长线+3中短线）&amp; 4只替补换股池雷达</strong>
-            <span class="tag t-up mono" id="q1-status-badge">6股体检实时更新</span>
-          </div>
-          <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">金额随上方总资金自动折算 · 每只股均写死「🔴止损换股线」与「🔄不对立刻换哪只」</div>
-          <div id="q1-stock-filters" class="chip-scroller" style="padding:0 0 10px;">
-            <button data-qf="core" onclick="filterQ1Stocks('core')" class="chip active">🎯 全部核心 (6)</button>
-            <button data-qf="long_term" onclick="filterQ1Stocks('long_term')" class="chip">🏆 长线看2027H2 (3)</button>
-            <button data-qf="swing" onclick="filterQ1Stocks('swing')" class="chip" style="color:var(--up);">⚡ 中短线反弹王 (3)</button>
-            <button data-qf="buy" onclick="filterQ1Stocks('buy')" class="chip">⭐ 今日低吸区</button>
-            <button data-qf="standby" onclick="filterQ1Stocks('standby')" class="chip">🔄 替补换股池 (4)</button>
-          </div>
-          <div class="ios-list" id="q1-stock-list"></div>
-        </div>
-
-        <!-- C. 几月份看好什么板块（12月 → 3月热力图 + 逐月作战日历 + 12月四周节奏） -->
-        <div class="card" style="margin-bottom:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-            <strong style="font-size:15.5px;">🔥 几月份看好什么板块？（2026.12 → 2027.03 月度节奏）</strong>
-            <span class="tag t-blue">按月动态控仓</span>
-          </div>
-
-          <div class="inset-box" style="padding:8px 10px;margin-bottom:12px;">
-            <div style="display:grid;grid-template-columns:1.55fr repeat(4,1fr);gap:4px;font-size:11.5px;font-weight:700;color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--sep);">
-              <div>核心赛道</div><div style="text-align:center;">12月</div><div style="text-align:center;">1月</div><div style="text-align:center;">2月</div><div style="text-align:center;">3月</div>
-            </div>
-            <div id="q1-heatmap" style="font-size:11.5px;"></div>
-          </div>
-
-          <div class="grid cols-2" id="q1-month-cards" style="margin-bottom:12px;"></div>
-
-          <details class="ios-acc">
-            <summary><span>📅 展开：12月四周精确作战节奏（第2周 12/09 议息为最佳黄金坑）</span></summary>
-            <div class="acc-body" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;">
-              <div><b style="color:var(--orange);">• 第1周（12/01–12/05）高潮分歧 · 低吸不追高</b>：12/3 黄仁勋参院听证 &amp; 特斯拉股东会 + 12/4 恒科扩容调仓；只低吸中际(回购托底)/兆易/恒立，不追情绪连板。</div>
-              <div><b class="blue">• 第2周（12/08–12/12）★ 12月最佳黄金坑加仓窗</b>：<b>12/9 美联储议息会议</b> + 12/11 科创50调样，用 10% 机动现金把 6 股仓位补足至 <b>85%–90%</b>！</div>
-              <div><b class="up">• 第3周（12/15–12/19）中央经济工作会议 · 国产链主升</b>：定调 2027 新质生产力，6 只核心股底仓稳拿吃主升。</div>
-              <div><b class="down">• 第4周（12/22–12/31）去弱留强 · 备战 1 月 CES 与年报</b>：12/29 第63号出口管制生效，中短线若触红灯立刻调仓换入替补强势股，长线 3 股拿稳穿越至 2027H2！</div>
-            </div>
-          </details>
-        </div>
-      </section>
+      
 
       <!-- 七、🇭🇰 港股 & 恒生科技企稳专题 -->
       <section id="s-hk">
@@ -2054,7 +1976,7 @@
 
     const SSF_WATCHLIST = [{"sym": "sh603175", "n": "超颖电子", "sec": "AI硬件PCB", "tag": "持股20.03%第1", "ssf": "流通比20.03%全A最高", "date": "2026-12-15", "c": 99.4, "chg": -0.25, "chg20": 14.34, "ma5": 102.86, "ma20": 97.43, "dist20": 2.02, "sig": "⭐回踩MA20低吸", "p": 99.4}, {"sym": "sz002947", "n": "恒铭达", "sec": "AI硬件PCB", "tag": "持股7.84%", "ssf": "流通比7.84%第3名", "date": "2026-12-15", "c": 47.4, "chg": -0.55, "chg20": 8.0, "ma5": 50.07, "ma20": 46.52, "dist20": 1.89, "sig": "⭐回踩MA20低吸", "p": 47.4}, {"sym": "sz301413", "n": "安培龙", "sec": "机器人制造", "tag": "社保涨幅第1", "ssf": "10月以来社保重仓涨幅王", "date": "2026-12-15", "c": 97.2, "chg": 5.66, "chg20": 10.56, "ma5": 90.93, "ma20": 86.77, "dist20": 12.02, "sig": "🔥趋势主升持有", "p": 97.2}, {"sym": "sz002444", "n": "巨星科技", "sec": "机器人制造", "tag": "4家扎堆5.05%", "ssf": "4家社保5,798万股(+7.0%)", "date": "2026-12-15", "c": 28.17, "chg": 1.81, "chg20": 0.76, "ma5": 26.59, "ma20": 26.69, "dist20": 5.55, "sig": "🔥趋势主升持有", "p": 28.17}, {"sym": "sz002028", "n": "思源电气", "sec": "电网能源", "tag": "Q3新进>5亿", "ssf": "特高压电网核心·Q3新进", "date": "2026-12-15", "c": 98.73, "chg": 0.05, "chg20": -8.99, "ma5": 107.49, "ma20": 106.46, "dist20": -7.26, "sig": "🟡MA20下方磨底", "p": 98.73}, {"sym": "sh600863", "n": "华能蒙电", "sec": "电网能源", "tag": "新进8,356万股", "ssf": "高股息公用事业Q3新进", "date": "2026-12-15", "c": 5.48, "chg": 0.18, "chg20": 0.37, "ma5": 5.39, "ma20": 5.39, "dist20": 1.67, "sig": "⭐回踩MA20低吸", "p": 5.48}, {"sym": "sh601899", "n": "紫金矿业", "sec": "有色特钢", "tag": "重仓25.6亿", "ssf": "社保106组合加仓至8,580万股", "date": "2026-12-15", "c": 24.63, "chg": -1.48, "chg20": -3.7, "ma5": 24.55, "ma20": 24.44, "dist20": 0.78, "sig": "⭐回踩MA20低吸", "p": 24.63}, {"sym": "sh603993", "n": "洛阳钼业", "sec": "有色特钢", "tag": "新进+18亿回购", "ssf": "Q3新进5,700万股+18亿回购贷", "date": "2026-12-15", "c": 12.35, "chg": -1.36, "chg20": 0.16, "ma5": 12.46, "ma20": 12.3, "dist20": 0.41, "sig": "⭐回踩MA20低吸", "p": 12.35}, {"sym": "sz002594", "n": "比亚迪", "sec": "防御医药车", "tag": "第1重仓45.6亿", "ssf": "社保114组合加仓至5,470万股", "date": "2026-12-15", "c": 76.66, "chg": -0.64, "chg20": -4.15, "ma5": 72.77, "ma20": 75.62, "dist20": 1.38, "sig": "⭐回踩MA20低吸", "p": 76.66}, {"sym": "sz002262", "n": "恩华药业", "sec": "防御医药车", "tag": "持股5.72%", "ssf": "2家社保增持+15.6%", "date": "2026-12-15", "c": 23.84, "chg": -0.63, "chg20": 5.78, "ma5": 22.94, "ma20": 22.93, "dist20": 3.97, "sig": "🔥趋势主升持有", "p": 23.84}];
 
-    function filterSsf(cat) {
+    function filterSsf(cat) { if(!document.getElementById('ssf-list')) return;
       document.querySelectorAll('#ssf-filters button').forEach(b => b.classList.toggle('active', b.dataset.sf === cat));
       const list = cat === 'ALL' ? SSF_WATCHLIST
         : (cat === 'BUY' ? SSF_WATCHLIST.filter(x => x.sig.includes('低吸区')) : SSF_WATCHLIST.filter(x => x.sec === cat));
@@ -2349,7 +2271,7 @@ const Q1_PLAN_DATA = {"meta": {"title": "实盘20持仓精简优化版：10核�
       }
     }
 
-    function filterQ1Stocks(f) {
+    function filterQ1Stocks(f) { if(!document.getElementById('q1-stocks-list')) return;
       q1Filter = f;
       document.querySelectorAll('#q1-stock-filters button').forEach(b => b.classList.toggle('active', b.dataset.qf === f));
       const list = Q1_PLAN_DATA.stocks.filter(s => {
@@ -3222,32 +3144,63 @@ const Q1_PLAN_DATA = {"meta": {"title": "实盘20持仓精简优化版：10核�
   
     /* ====================== 🎯 12/21 主线核心股票池 × 回踩价格与天数（零688） ====================== */
     const MAINLINE_POOL = [
-      {cat:'CYBER', catTxt:'🛡️AI网安', n:'三六零', sym:'601360', close:'8.76', chg:'+10.05%', tag:'封单194万手·总龙', pb:'8.15 – 8.35', def:'7.90', days:'2–3天 (12/22–24)', note:'参编信通院AI应用安全规范+推出主权AI系统，换手仅1.41%极度一致；明早高开切忌追高，等周三/四缩量回踩5日线与涨停下沿低吸！'},
-      {cat:'CYBER', catTxt:'🛡️AI网安', n:'启明星辰', sym:'002439', close:'16.49', chg:'+10.01%', tag:'中国移动背书白马', pb:'15.30 – 15.65', def:'14.85', days:'2–3天 (12/22–24)', note:'机构认可度最高的网安中军，微软AI安全催化+2027订单检验期；等分歧回踩缺口/5日线低吸！'},
-      {cat:'CYBER', catTxt:'🛡️AI网安', n:'吉大正元', sym:'003029', close:'23.67', chg:'+9.99%', tag:'后量子密码纯正龙头', pb:'21.80 – 22.40', def:'20.90', days:'2–3天 (12/22–24)', note:'微软2027后量子密码迁移+香港金管局量子金融小组双催化，弹性极大；忌追高，踩22元附近分批吸！'},
-      {cat:'CYBER', catTxt:'🛡️AI网安', n:'天融信 / 太极股份', sym:'002212 / 002368', close:'7.55 / 23.01', chg:'双双涨停', tag:'弹性/3连板高标', pb:'7.00–7.20 / 20.5–21.3', def:'6.80 / 19.8', days:'2–3天 (12/22–24)', note:'天融信低价AI防火墙弹性佳；太极股份已3连板严禁追4板，只做回踩5日线低吸！'},
-      {cat:'ROBOT', catTxt:'🤖机器人', n:'兆威机电', sym:'003021', close:'112.02', chg:'+10.00%', tag:'5天3板·灵巧手总龙', pb:'101.0 – 105.0', def:'97.50', days:'2–3天 (12/22–24)', note:'微型传动+灵巧手总龙，成交15.89亿、PE较高且5天3板；明日极易冲高分歧，坚决等回踩101–105元再接！'},
-      {cat:'ROBOT', catTxt:'🤖机器人', n:'三花智控', sym:'002050', close:'盘中+3.69%', chg:'+3.69%', tag:'Optimus执行器中军', pb:'回踩5日线 (-2%～-4%)', def:'10日线', days:'1–2天 (12/22–23)', note:'特斯拉人形机器人核心中军，走趋势不走连板、回踩浅且快，底仓可稳拿到1/06 CES大会！'},
-      {cat:'ROBOT', catTxt:'🤖机器人', n:'双环传动', sym:'002472', close:'收涨+6.34%', chg:'+6.34%', tag:'减速器/齿轮核心', pb:'回吐半幅 (-3%～-5%)', def:'10日线', days:'1–2天 (12/22–23)', note:'机器人+汽车零部件双共振（ETF涨+3.08%），九部门2028标准受益，缩量回踩5日线即黄金低吸！'},
-      {cat:'ROBOT', catTxt:'🤖机器人', n:'拓邦股份', sym:'002139', close:'11.91', chg:'+9.97%', tag:'空心杯电机低位补涨', pb:'11.00 – 11.30', def:'10.65', days:'1–2天 (12/22–23)', note:'空心杯电机+控制器低位首板补涨，筹码结构轻、赔率高，回踩11.0–11.3元性价比极佳！'},
-      {cat:'AIAPP', catTxt:'🧠AI应用', n:'拓尔思', sym:'300229', close:'14.64', chg:'+20.00%', tag:'20cm·AI语料/MCP', pb:'13.10 – 13.60', def:'12.50', days:'2–3天 (12/22–24)', note:'AI语料库+政务智能体20cm标杆，MCP概念暴涨+7.91%；20cm首板次日易宽幅震荡，等回踩大阳线中位低吸！'},
-      {cat:'AIAPP', catTxt:'🧠AI应用', n:'宇信科技', sym:'300674', close:'19.52', chg:'+19.98%', tag:'20cm·金融AI+鸿蒙', pb:'17.60 – 18.20', def:'16.80', days:'2–3天 (12/22–24)', note:'金融AI智能体+华为生态20cm猛虎，同步叠加信创/软件ETF大涨+7.5%，回踩17.6–18.2元低吸！'},
-      {cat:'AIAPP', catTxt:'🧠AI应用', n:'万兴科技', sym:'300624', close:'46.22', chg:'+12.13%', tag:'AI视频/多模态核心', pb:'42.50 – 43.80', def:'40.80', days:'1–2天 (12/22–23)', note:'呼应港股快手+12.48%与DeepSeek调用暴增，未封死20cm反而更利于次日换手，回踩1–2天即可盯吸！'},
-      {cat:'AIAPP', catTxt:'🧠AI应用', n:'国光电器 / 利欧股份', sym:'002045 / 002131', close:'14.81 / 4.35', chg:'双双涨停', tag:'10天6板 / AI营销', pb:'13.2–13.7 / 4.00–4.12', def:'12.5 / 3.85', days:'2–3天 / 1–2天', note:'国光电器(换手26%+)为端侧AI情绪高标严禁追高，只看5日线；利欧股份为AI营销/漫剧低价人气标，回踩4.00–4.12元轻仓博弈！'}
+      {cat:'CYBER', catTxt:'🛡️AI网安', n:'三六零', sym:'601360', close:'8.76', chg:'+10.05%',
+       flow:'🔥 封单超194万手 · 换手仅1.41% · 资金极度一致抢筹',
+       pb:'8.15 – 8.35', res:'9.20 – 9.50', tgt:'10.50 – 11.20', def:'7.90', days:'2–3天 (12/22–24)',
+       note:'参编信通院AI应用安全规范+推出企业级主权AI系统，网安总龙；明日高开严禁追高，等周三/四缩量回踩5日线低吸！'},
+      {cat:'CYBER', catTxt:'🛡️AI网安', n:'启明星辰', sym:'002439', close:'16.49', chg:'+10.01%',
+       flow:'🔥 涨停放量封板 · 机构认可度最高网安中军',
+       pb:'15.30 – 15.65', res:'17.50 – 18.00', tgt:'19.50 – 21.00', def:'14.85', days:'2–3天 (12/22–24)',
+       note:'中国移动入主背书+AI安全订单2027兑现期，资金介入深；等分歧回踩缺口/5日线低吸！'},
+      {cat:'ROBOT', catTxt:'🤖机器人', n:'三花智控', sym:'002050', close:'盘中+3.69%', chg:'+3.69%',
+       flow:'🔥 机构连续净流入 · H股联动走强 · 趋势锁仓极稳',
+       pb:'回踩5日线 (-2%～-4%)', res:'前高平台 (+6%～+8%)', tgt:'CES 1/06 冲 +15%～+20%', def:'10日线', days:'1–2天 (12/22–23)',
+       note:'特斯拉 Optimus 执行器核心中军，走趋势不走连板、回踩浅且快，底仓拿到 1/06 CES！'},
+      {cat:'ROBOT', catTxt:'🤖机器人', n:'双环传动', sym:'002472', close:'收涨+6.34%', chg:'+6.34%',
+       flow:'🔥 汽车零部件+机器人ETF双路增量资金持续加仓',
+       pb:'回吐半幅 (-3%～-5%)', res:'前高压力 (+5%～+8%)', tgt:'波段看 +18%～+25%', def:'10日线', days:'1–2天 (12/22–23)',
+       note:'减速器/精密齿轮核心，九部门2028机器人标准体系直接受益，明日缩量踩5日线即可低吸！'},
+      {cat:'AIAPP', catTxt:'🧠AI应用', n:'拓尔思', sym:'300229', close:'14.64', chg:'+20.00%',
+       flow:'🔥 20cm强封涨停 · MCP/AI语料资金主攻龙头',
+       pb:'13.10 – 13.60', res:'15.80 – 16.50', tgt:'18.00 – 19.50', def:'12.50', days:'2–3天 (12/22–24)',
+       note:'AI语料库+政务智能体20cm标杆，MCP概念暴涨+7.91%；首板次日易宽幅震荡，等踩大阳中位低吸！'},
+      {cat:'AIAPP', catTxt:'🧠AI应用', n:'万兴科技', sym:'300624', close:'46.22', chg:'+12.13%',
+       flow:'🔥 放量中大阳未封板 · 换手充分承接强（呼应港股快手+12.5%）',
+       pb:'42.50 – 43.80', res:'49.50 – 51.00', tgt:'55.00 – 58.00', def:'40.80', days:'1–2天 (12/22–23)',
+       note:'AI视频/多模态应用核心，受益DeepSeek调用暴增；未封死反而利于次日换手，回踩1–2天即看低吸！'},
+      {cat:'CONS', catTxt:'🛍️消费', n:'九阳股份', sym:'002242', close:'36.70', chg:'+10.00%',
+       flow:'🔥 12/21午后封板成交30.76亿 · 12/18主力净买+3.64亿（活跃资金聚集！）',
+       pb:'33.20 – 34.50', res:'39.50 – 41.00', tgt:'44.00 – 46.37(前高)', def:'31.80', days:'1–2天 (12/22–23)',
+       note:'当前消费板块资金最活跃的高弹性标杆（换手11.7%）；属筹码博弈型，绝不追高、只做回踩低吸快进快出！'},
+      {cat:'CONS', catTxt:'🛍️消费', n:'三只松鼠', sym:'300783', close:'低位整固', chg:'缩量蓄势',
+       flow:'🟡 资金未大规模撤退 · 严守18.0底线静待年货节+消费税改革催化',
+       pb:'18.00 – 18.60', res:'20.80 – 21.50', tgt:'23.50 – 25.00', def:'17.60', days:'已回踩到位(盯企稳)',
+       note:'消费复苏+春节年货节高弹性标的；当前白酒资金撤退，切忌碰白酒，三只松鼠守18.0缩量阳线低吸！'},
+      {cat:'NET6', catTxt:'🌐六张网', n:'思源电气', sym:'002028', close:'~98.7', chg:'震荡蓄势',
+       flow:'🟢 伯恩斯坦重点看好 · 机构长线锁仓 · 电网出海+新型电网双逻辑',
+       pb:'94.50 – 97.50', res:'104.0 – 106.0', tgt:'115.0 – 122.0 (Q1)', def:'91.50', days:'已回踩蓄势(可潜伏)',
+       note:'“十五五”六张网（5万亿新型电网）+AI算力特种变压器出海绝对龙头，明日科技分歧时可逢低潜伏！'},
+      {cat:'NET6', catTxt:'🌐六张网', n:'中国能建', sym:'601868', close:'低位筑底', chg:'红利+六网',
+       flow:'🟢 央企低位承接稳 · 水网订单连2年超千亿+布局5大国家算力枢纽',
+       pb:'回踩20日线低吸', res:'前高箱体上沿 (+8%)', tgt:'2027 Q1 估值重塑 +20%+', def:'前低支撑', days:'低位潜伏(无需等深踩)',
+       note:'水网+新型电网+算力网“三网合一”核心央企，兼具2027低利率红利防御属性，适合科技高潮时均衡潜伏！'}
     ];
     function renderMainlinePool(cat='ALL'){
       const box=document.getElementById('mainline-pool-list'); if(!box) return;
       document.querySelectorAll('#mp-tabs button').forEach(b=>b.classList.toggle('active', b.dataset.mp===cat));
       const rows = cat==='ALL' ? MAINLINE_POOL : MAINLINE_POOL.filter(x=>x.cat===cat);
-      box.innerHTML = rows.map(s=>`<div class="ios-row" style="padding:8px 0;">
+      box.innerHTML = rows.map(s=>`<div class="ios-row" style="padding:9px 0;">
         <div class="row-top" style="margin-bottom:4px;">
           <div><b>${s.n}</b> <span class="mono muted" style="font-size:11.5px;">${s.sym}</span> <span class="tag t-blue" style="font-size:10.5px;">${s.catTxt}</span></div>
           <div class="mono up" style="font-weight:700;font-size:12.5px;">${s.close} (${s.chg})</div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;font-size:11.5px;">
-          <span class="tag t-up mono">🎯回踩买点: ${s.pb}</span>
-          <span class="tag t-warn mono">⏱️预计回踩: ${s.days}</span>
+        <div style="font-size:11.5px;color:var(--text-1);margin-bottom:5px;"><b>💰资金面：</b>${s.flow}</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px;font-size:11px;">
+          <span class="tag t-up mono">🎯低吸: ${s.pb}</span>
+          <span class="tag t-warn mono">⚡压力: ${s.res}</span>
+          <span class="tag t-blue mono">🏔️目标: ${s.tgt}</span>
           <span class="tag t-down mono">🛡️防守: ${s.def}</span>
+          <span class="tag mono" style="background:var(--card-2);color:var(--text-2);">⏱️回踩: ${s.days}</span>
         </div>
         <div style="font-size:11.5px;color:var(--text-2);line-height:1.48;">${s.note}</div>
       </div>`).join('');
