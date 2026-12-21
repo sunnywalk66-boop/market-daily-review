@@ -293,7 +293,7 @@ def main():
 
     # Auto-refresh capital flow (1D/5D main-force net inflow) & technicals (MA5/20/60, vol_ratio, tech_tag) for consumer_5, robot_4, and key holdings (300503/300496/002415)
     for s in full_stocks:
-        if s.get("group") not in ("consumer_5", "robot_4") and s.get("code") not in ("300496", "002415", "002979", "300058", "300475", "605133", "605499"):
+        if s.get("group") not in ("consumer_5", "robot_4") and s.get("code") not in ("300454", "300496", "002415", "002979", "300058", "300475", "605133", "605499", "002371"):
             continue
         sym = f"{s['market']}{s['code']}"
         try:
