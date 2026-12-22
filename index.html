@@ -1945,7 +1945,7 @@
         const pStr = isClose ? (x.cls_pTxt || ('HK$' + p.toFixed(2))) : (x.mid_pTxt || ('HK$' + p.toFixed(2)));
         const cStr = isClose ? (x.cls_chgTxt || ((chg >= 0 ? '+' : '') + chg.toFixed(2) + '%')) : (x.mid_chgTxt || ((chg >= 0 ? '+' : '') + chg.toFixed(2) + '%'));
         const note = isClose ? x.cls_note : x.mid_note;
-        const lbl = isClose ? '12/16 16:00港收' : '12/16 午盘追踪';
+        const lbl = isClose ? '12/21 16:00港收' : '12/22 午盘追踪';
         return `<div class="ios-row" style="padding:7px 0;">
           <div class="row-top" style="margin-bottom:3px;">
             <div class="row-left"><b style="font-size:13.5px;">${idx+1}. ${x.n}</b> <span class="mono muted" style="font-size:11px;">${x.sym}</span> <span class="tag t-gray">${x.sec}</span></div>
