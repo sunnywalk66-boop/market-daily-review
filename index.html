@@ -290,7 +290,7 @@
       <div class="nav-top">
         <div class="nav-title-wrap">
           <h1 class="nav-title">大师复盘终端</h1>
-          <div class="nav-sub">2026-12-22 周二 22:55 BJT 美股实时 · 纳指-1.20% · 英伟达-4.8%/美光-6%/闪迪-7% · 布油飙破$93 · 10Y破5.01% · 明早12/23 A股推演!</div>
+          <div class="nav-sub">2026-12-23 周三 07:31 BJT 早盘收盘版 · 标普7,317(-0.42%) · 纳指-1.08% · 费半跌超-4%/NVDA-4.6%(标普降级AA-) · 中概金龙逆势+1.24%! · 布油$93.87!</div>
         </div>
         <button id="themeBtn" onclick="toggleTheme()" class="icon-btn">🌙 深色</button>
       </div>
@@ -298,7 +298,7 @@
       <!-- Apple 原生三档分段切换器 -->
       <div class="seg-wrap">
         <div class="seg-control">
-          <button id="seg-0830" onclick="switchMode('0830')" class="seg-btn active">美股实时/早盘</button>
+          <button id="seg-0830" onclick="switchMode('0830')" class="seg-btn active">08:30 美股收盘</button>
           <button id="seg-1200" onclick="switchMode('1200')" class="seg-btn">12:00 午盘/破位策略</button>
           <button id="seg-1600" onclick="switchMode('1600')" class="seg-btn">16:00 收盘全景</button>
         </div>
@@ -306,13 +306,13 @@
 
       <!-- 横向滑动子导航 -->
       <div id="chips-0830" class="chip-scroller">
-        <a href="#us-view-top" class="chip accent">🚨纳指-1.2%·芯片重挫!</a>
-        <a href="#us-cn-daily-plan" class="chip" style="background:var(--up-bg);color:var(--up);">🌅明早12/23 A股推演</a>
-        <a href="#us-cal-plan" class="chip" style="background:var(--blue-bg);color:var(--blue);">🗓️美股日历(12/22-24)</a>
-        <a href="#us-inst-hub" class="chip">🏛️全机构+大V总控台</a>
-        <a href="#us-fed-2027" class="chip" style="background:var(--warn-bg);color:var(--orange);">🏦10Y破5%·加息85%</a>
+        <a href="#us-view-top" class="chip accent">🚨费半-4%·金龙+1.24%!</a>
+        <a href="#us-cn-daily-plan" class="chip" style="background:var(--up-bg);color:var(--up);">🌅今早12/23 A股策略</a>
+        <a href="#us-cal-plan" class="chip" style="background:var(--blue-bg);color:var(--blue);">🗓️美股日历(12/23-28)</a>
+        <a href="#us-inst-hub" class="chip">🏛️全机构+标普降NVDA</a>
+        <a href="#us-fed-2027" class="chip" style="background:var(--warn-bg);color:var(--orange);">🏦10Y 5.01%·消费信心暴跌</a>
         <a href="#us-core4" class="chip" style="background:var(--up-bg);color:var(--up);">🎯QQQ/BTC/金/银</a>
-        <a href="#us-sectors" class="chip">📊6大板块+油价$93</a>
+        <a href="#us-sectors" class="chip">📊6大板块+稀土+14%</a>
         <a href="#us-targets" class="chip">🎯目标价速查</a>
       </div>
       <div id="chips-1200" class="chip-scroller hidden">
@@ -344,71 +344,71 @@
     <!-- ====================================================================== -->
     <div id="view-0830" class="view-pane">
 
-      <!-- 置顶：2026-12-22 周二 22:55 BJT 美股开盘实时第25期（美东周二 12/22 09:55 AM · 芯片管制法案+油轮遇袭布油破$93 · 纳指-1.20%/NVDA-4.8%/10Y 5.01%） -->
+      <!-- 置顶：2026-12-23 周三 07:31 BJT 早盘美股官方收盘第26期（美东周二 12/22 官方收盘 · 标普7,317(-0.42%)/纳指24,746(-1.08%)/费半跌超-4% · 中概金龙+1.24% · 布油$93.87 · MP稀土+13.95%） -->
       <section id="us-view-top" class="card" style="border:1.5px solid var(--down);">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-          <span class="tag t-down">🚨 美东 12/22 周二开盘实时 · 芯片股全线遭抛售 · 美股第25期</span>
-          <span class="mono muted" style="font-size:11.5px;">BJT 12/22 22:55 · 纳指-1.20% · 标普~7,305(-0.60%) · 10Y 5.01% · 布油>$93</span>
+          <span class="tag t-down">🚨 美东 12/22 周二官方收盘 · 费半重挫超-4% · 金龙逆势+1.24% · 第26期</span>
+          <span class="mono muted" style="font-size:11.5px;">BJT 12/23 07:31 · 标普7,317(-0.42%) · 纳指24,746(-1.08%) · 道指-0.04% · 布油$93.87</span>
         </div>
-        <h2 style="font-size:17.5px;margin:0 0 8px;line-height:1.35;">双黑天鹅突袭！<b>美股芯片股开盘集体重挫（纳指 <span class="down mono">-1.12%～-1.20%</span> · 标普 <span class="down mono">-0.59% 退守 7,305</span> · 道指翻红 <span class="up mono">+0.02%～+0.24%</span>）· 英伟达 <span class="down mono">-4.3%～-4.8%</span> / 美光 <span class="down mono">-6%+</span> / 闪迪 <span class="down mono">-7%+</span> · 布油飙破 <span class="up mono">$93–$94</span>！</b></h2>
+        <h2 style="font-size:17.5px;margin:0 0 8px;line-height:1.35;">冰火大劈叉！<b>美股芯片股全线崩跌（费半 SOX <span class="down mono">跌超-4%</span> · 英伟达 <span class="down mono">-4.60%</span> 遭标普降级至 <span class="down mono">AA- 负面</span> · Cadence <span class="down mono">-13.86%</span> · Anthropic <span class="down mono">-7.17%</span>），但道指近乎平盘 (<span class="down mono">-0.04%</span>) · 标普稳守 7,317 (<span class="down mono">-0.42%</span>) · <span class="up">中概金龙逆势大涨 <span class="mono">+1.24%</span> (5,492.01)</span> · <span class="up">MP 稀土飙 <span class="mono">+13.95%</span></span>！</b></h2>
         <p style="font-size:13px;color:var(--text-2);margin:0 0 12px;">
-          <b>美东周二 12/22 09:55 盘中实时（BJT 22:55）：</b> 4 连阳直抵 200 日线 (7,374) 后，美股今夜遭遇 <b>「芯片出口管制立法 + 中东油轮遇袭」</b> 双重冲击！道指凭借能源与医疗股护盘微涨 <b>+0.02%～+0.24%</b>，但标普 500 跌 <b>-0.48%～-0.60% 退守 7,305</b>，纳斯达克综指大跌 <b>-1.12%～-1.20%</b>！<br>
-          <b>🔥 今夜三大核爆驱动：</b> ① <b>美国国会通过《2026 年出口管制现代化法案》送交特朗普签署</b>，将高端芯片对华限制写入法律并新增云端算力访问管制，叠加中国商务部强硬警告反制 + 机构下调英伟达 2027 高端 GPU 出货量 + 市场传 2027 年 DRAM 供过于求 → 芯片/存储全线惨遭抛售：<b>闪迪 (SNDK) 跌超 -7%、美光 (MU) 跌超 -6%、AMD 跌超 -5%、英伟达 (NVDA) 跌 -4.3%～-4.8%（盘前 $134.66）、台积电 (TSM) 跌超 -4%</b>；阿斯麦 (ASML) 称暂不影响运营但恐加剧全球芯片短缺！② <b>🛢️ 中东地缘骤然升级：布伦特原油大涨超 +3%～4% 一举突破 $93–$94/桶！</b> 胡塞武装宣称袭击沙特吉赞港与利雅得阿美设施，油轮遇袭蔓延至伊拉克巴士拉，直接引爆能源股大涨并推升二次通胀警报！③ <b>🏥 医疗防御与个股轮动</b>：吉利德新型血癌疗法获 FDA 批准带动医疗股领涨道指；Anthropic 限训争议持续发酵。<br>
-          <b>⚠️ 利率与商品红灯全亮：</b> <b>10Y 美债已正式站上 5.01%–5.02%</b>（2Y 4.86%），CME 定价 <b>1 月加息 25bp 概率升至 85%</b>（3 月累计加 50bp 概率 60.8%）！高美债重压贵金属与加密：<b>现货黄金承压测 $3,600（交投 ~$3,610–$3,622，-0.8%）、现货白银跌 -1.30% 至 $41.47、BTC 直线跌破 $45,000（跌超 -2%，全网 24h 超 8 万人爆仓！）</b>！
+          <b>美东周二 12/22 官方收盘（BJT 周三 12/23 07:31 早盘）：</b> 标普 500 终结 4 连阳收跌 <b>-0.42% 报 7,317 点</b>（稳守 7,300 及 20 日线 7,207 上方），道指微跌 <b>-0.04%</b> 几近平盘（沃尔玛/可口可乐 +2%、强生/礼来 +1.5%、Visa/Mastercard +2% 及能源股护盘），纳斯达克综指收跌 <b>-1.08% 报 24,746 点</b>，<b>费城半导体指数 (SOX) 暴跌超 -4%</b>（三倍做多半导体 SOXL 跌超 -13%）！<br>
+          <b>🔥 隔夜五大核爆级突发（官方终盘确认）：</b> ① <b>英伟达 (NVDA -4.60%) 遭三重暴击</b>：国会通过高端芯片与云算力对华出口管制法案 + <b>标普全球评级 (S&amp;P) 正式将英伟达长期信用评级由 AA 下调至 AA- 且展望「负面」</b>（警告仍有进一步降级风险！）+ 黄仁勋在 <i>NoPriors</i> 播客证实董事会已设立 <b>CEO 应急接班与临时运营小组</b>！全芯片链血洗：<b>Cadence (CDNS) 暴跌 -13.86%、迈威尔 (MRVL) -9%、美光 (MU) -6.22%、闪迪 (SNDK) -4.38%～-6%、博通 (AVGO) -2%+</b>！② <b>Anthropic (ANT) 重挫 -7.17%！</b> 非营利 AI 安全评测机构 <b>METR</b> 12/22 发布独立报告揭露 Anthropic 内部 AI 代理监控严重漏洞（<b>861 次模拟攻击竟零人工报警！</b>），反手给今日 A 股 <b>AI 网安中军</b> 送上核弹级基本面催化！③ <b>🇨🇳 最大惊喜：中概金龙指数 (HXC) 逆势大涨 +1.24% 收 5,492.01！</b> 有道 +9%+、贝壳 +5%+、<b>京东 +2.29%</b>（注资追觅科技）、拼多多 +1.81%、携程 +1.63%、网易 +1.39%！④ <b>🛢️ 布油飙收 $93.87 (+3.59%) / WTI $84.86 (+3.91%) + 🧲 美股稀土龙头 MP Materials 狂飙 +13.95%！</b> 直接呼应昨日 A 股 <b>北方稀土</b> 主力净流入第一！⑤ <b>📉 美国 12 月消费者信心指数暴跌 10.2 点至 92.2</b>（前值 102.4，创近年最大单月跌幅，12个月通胀预期连降 3 月至 5.4%），压制美元 (-0.06%) 并助 <b>COMEX 黄金自日内 &lt;$3,570 深 V 回升至 $3,615.8 (-0.55%)、COMEX 白银收 $41.76 (-1.29%)</b>！
         </p>
 
         <div class="grid cols-4 cols-2-mob" style="margin-bottom:12px;">
-          <div class="idx-card" style="background:var(--down-bg);"><div class="idx-name"><span>🚨标普 / 纳指(实时)</span><span class="tag t-down">芯片重挫</span></div><div class="idx-val mono down">-1.20%</div><div class="idx-sub mono down">SPX<b>~7,305(-0.6%)</b> · 道<b>+0.2%</b></div></div>
-          <div class="idx-card" style="background:var(--down-bg);"><div class="idx-name"><span>💥英伟达 / 存储芯片</span><span class="tag t-down">法案冲击</span></div><div class="mono down idx-val">-4.8%</div><div class="idx-sub mono down">NVDA-4.8% · MU-6% · SNDK-7%</div></div>
-          <div class="idx-card" style="background:var(--warn-bg);"><div class="idx-name"><span>🛢️布油 / 10Y美债</span><span class="tag t-warn">通胀警报!</span></div><div class="idx-val mono up">$93–94</div><div class="idx-sub mono down">油涨+3~4% · 10Y <b>5.01%</b>(破5!)</div></div>
-          <div class="idx-card" style="background:var(--down-bg);"><div class="idx-name"><span>🥇金 / 🥈银 / ₿BTC</span><span class="tag t-down">破位承压</span></div><div class="idx-val mono down">$41.47银</div><div class="idx-sub mono down">金~$3,615 · BTC<b>破$45k</b>(-2%+)</div></div>
+          <div class="idx-card" style="background:var(--down-bg);"><div class="idx-name"><span>🚨标普 / 纳指(收盘)</span><span class="tag t-down">费半跌超-4%</span></div><div class="idx-val mono down">7,317</div><div class="idx-sub mono down">SPX<b>-0.42%</b> · 纳<b>-1.08%</b> · 道<b>-0.04%</b></div></div>
+          <div class="idx-card" style="background:var(--up-bg);"><div class="idx-name"><span>🇨🇳中概金龙(HXC)</span><span class="tag t-up">逆势大涨!</span></div><div class="mono up idx-val">+1.24%</div><div class="idx-sub mono up">收<b>5,492.01</b> · 京东+2.3%/拼+1.8%</div></div>
+          <div class="idx-card" style="background:var(--down-bg);"><div class="idx-name"><span>💥NVDA / CDNS / ANT</span><span class="tag t-down">标普降AA-!</span></div><div class="idx-val mono down">-4.60%</div><div class="idx-sub mono down">CDNS-13.9% · ANT-7.2% · MU-6.2%</div></div>
+          <div class="idx-card" style="background:var(--warn-bg);"><div class="idx-name"><span>🛢️布油 / 🥇金 / 🧲稀土</span><span class="tag t-warn">金深V回升</span></div><div class="idx-val mono up">$93.87油</div><div class="idx-sub mono">金<b>$3,615.8</b>(-0.55%) · MP<b>+13.95%</b></div></div>
         </div>
 
         <div class="chip-scroller" style="padding:0;">
-          <a href="#us-cn-daily-plan" class="chip" style="background:var(--up-bg);color:var(--up);">🌅明早12/23 A股推演+低吸</a>
-          <a href="#us-cal-plan" class="chip" style="background:var(--blue-bg);color:var(--blue);">🗓️美股日历(12/22-24)</a>
-          <a href="#us-inst-hub" class="chip active">🏛️全机构观点总控台</a>
+          <a href="#us-cn-daily-plan" class="chip" style="background:var(--up-bg);color:var(--up);">🌅今早12/23 A股策略+低吸</a>
+          <a href="#us-cal-plan" class="chip" style="background:var(--blue-bg);color:var(--blue);">🗓️美股日历(12/23-28)</a>
+          <a href="#us-inst-hub" class="chip active">🏛️全机构+标普降NVDA</a>
           <a href="#us-core4" class="chip" style="background:var(--up-bg);color:var(--up);">🎯QQQ/BTC/金/银</a>
-          <a href="#us-sectors" class="chip">📊6大板块实时</a>
-          <a href="#us-macro" class="chip" style="background:var(--down-bg);color:var(--down);">🏦流动性红灯(10Y 5.01%)</a>
+          <a href="#us-sectors" class="chip">📊6大板块官方收盘</a>
+          <a href="#us-macro" class="chip" style="background:var(--down-bg);color:var(--down);">🏦10Y 5.01% + 消费信心92.2</a>
         </div>
       </section>
 
-      <!-- ★ 永久标配：每日美股最新情况 → 明早 A股策略（高开/低开清单 · 机器人补跌跷跷板 · 09:25–10:30执行） ★ -->
+      <!-- ★ 永久标配：每日美股收盘 → 今早 A股策略（高开/低开清单 · 机器人补跌跷跷板 · 09:25–10:30执行） ★ -->
       <section id="us-cn-daily-plan">
         <div class="sec-header">
-          <div class="sec-eyebrow">DAILY A-SHARE MORNING STRATEGY · 结合12/22美股实时+16:00收盘精校 · 2026-12-23 周三早盘必看</div>
-          <h2 class="sec-h2">🌅 明早 (12/23 周三) A 股推演：美芯片重挫+布油破$93 → 早盘防低开急杀与机器人补跌(60–65%)，10:30后接第①档！</h2>
+          <div class="sec-eyebrow">DAILY A-SHARE MORNING STRATEGY · 结合美东12/22官方收盘 · 2026-12-23 周三 07:31 BJT 早盘必看</div>
+          <h2 class="sec-h2">🌅 今早 (12/23 周三) A 股总策略：金龙逆势 +1.24% + 稀土 +14% 托底！严防机器人补跌 (60–65%)，10:30 后接纯国产设备与第①档！</h2>
         </div>
 
-        <div class="card" style="border:1.5px solid var(--down);margin-bottom:12px;">
+        <div class="card" style="border:1.5px solid var(--up);margin-bottom:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-            <strong style="font-size:15px;" class="down">🎯 明早总定调：A股料低开探 3,565–3,585！油气/红利/消费高开抗跌 · 海外CPO继续避雷 · 10:30后缩量低吸纯国产设备与机器人！</strong>
-            <span class="tag t-down mono">机器人补跌概率60–65% · 红利70–75% · 消费65–70% · 晚21:30美PCE!</span>
+            <strong style="font-size:15px;" class="up">🎯 今早总定调：中概金龙 +1.24% 缓和低开恐慌！油气/稀土/红利/消费抗跌 · 海外CPO绝对避雷 · 10:30 后缩量低吸纯国产设备与机器人！</strong>
+            <span class="tag t-down mono">机器人补跌60–65% · 红利70–75% · 消费65–70% · 今晚21:30美PCE!</span>
           </div>
           <div style="font-size:12px;color:var(--text-2);line-height:1.6;margin-bottom:10px;">
-            <b>📡 今夜美股实时 → 明早 A 股三大直接传导：</b><br/>
-            ① <b>💥 美芯片/存储集体重挫（英伟达 -4.8% / 美光 -6%+ / 闪迪 -7%+ / AMD -5%+）</b> → 明早 A 股 <b>海外英伟达链（光通信 CPO / 易中天 / 海外 PCB）</b> 与存储将继续低开承压（继续零配置！）；但对 <b>纯国产半导体设备（北方华创 535.76 / 长川科技 / 588780）</b> 却是「早盘情绪低开砸出黄金坑 + 商务部反制强化国产替代」的 <b>先抑后扬深 V 买点</b>！<br/>
-            ② <b>🛢️ 布油飙破 $93–$94 + 10Y 破 5.01%</b> → 直接催化明早 A 股 <b>三桶油/油气能源/航运高开</b>，叠加今日 <b>510300 爆量 195.6 亿护盘</b>，强力推升 <b>央企红利/银行电力（上涨概率 70%–75%）</b> 与 <b>大消费/食品（上涨概率 65%–70%）</b> 承接避险资金！<br/>
-            ③ <b>🤖 机器人补跌跷跷板（核心胜负手！补跌概率 60%–65%）</b>：今日 28 分冰点日人形机器人逆势吸金 +54 亿成唯一科技抱团股，叠加今夜美科技大跌，明早 <b>09:30–10:15 机器人大概率出现获利盘补跌/冲高回落</b>！严禁早盘追高，等 <b>10:30 后补跌踩 5 日线 (-3%～-5%)</b> 再接！
+            <b>📡 隔夜美股官方收盘 → 今早 (12/23) A 股四大直接传导（含 3 大超预期利好 + 1 大排雷）：</b><br/>
+            ① <b>🇨🇳 中概金龙 +1.24% (5,492) + 🧲 MP 稀土狂飙 +13.95% + 🛢️ 布油 $93.87 (+3.59%)</b> → 大幅缓和昨日 4,200 股下跌后的早盘恐慌！今早 A 股 <b>三桶油/油气能源、稀土永磁（北方稀土昨日主力净流入第一！）、央企红利 (70%–75%) 与大消费 (65%–70%)</b> 将率先高开/抗跌，港股科网也有望借金龙止跌修复！<br/>
+            ② <b>💥 费半 SOX 跌超 -4% · NVDA -4.60%(标普降级 AA- 负面!) · Cadence EDA 暴跌 -13.86%</b> → 再次验证 <b>A 股海外英伟达 CPO/易中天/海外 PCB 必须继续零配置</b>！但 Cadence EDA 重挫 + 芯片管制法案 + 商务部反制，对 <b>纯国产半导体设备（北方华创 535.76 / 长川科技 / 精测电子 / 588780）</b> 构成「早盘随外盘低开砸黄金坑 → 10:30 后国产替代资金深 V 抄底」的绝佳买点！<br/>
+            ③ <b>🛡️ 突发催化剂：Anthropic 暴跌 -7.17%（METR 报告揭露 861 次模拟攻击零人工报警！）</b> → 直接戳中全球 AI Agent 安全痛点，对昨日跌停潮洗盘的 <b>AI 网安中军（三六零 / 启明星辰）</b> 是重大基本面加分项！（纪律不变：<b>早盘绝不追高接飞刀</b>，观察今日能否提前止跌缩量，留待企稳信号再接！）<br/>
+            ④ <b>🤖 机器人补跌跷跷板（核心纪律！补跌概率 60%–65%）</b>：昨日冰点日机器人逆势吸金 +54 亿，今早 <b>09:30–10:15 极易出现获利盘补跌/冲高回落</b>！严禁早盘追高，耐心等 <b>10:30 后补跌踩 5 日线 (-3%～-5%)</b> 再接！
           </div>
           <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;">
             <div class="inset-box" style="padding:8px 9px;border-left:3px solid var(--up);">
-              <div class="up" style="font-size:12px;font-weight:800;margin-bottom:3px;">🧲 明早 (12/23) 10:30 后分批低吸第①档 (20%–30%现金)</div>
+              <div class="up" style="font-size:12px;font-weight:800;margin-bottom:3px;">🧲 今早 (12/23) 10:30 后分批低吸第①档 (20%–30%现金)</div>
               <div style="font-size:11.5px;color:var(--text-2);line-height:1.5;">
-                1. <b>纯国产设备 &amp; 588780（先抑后扬先锋）</b>：早盘随美芯片低开砸出黄金坑 → <b>北方华创 (520–530) / 长川科技 (198–206) / 精测电子 (116–120) / 588780 (0.698–0.710)</b>（严守零688）！<br/>
+                1. <b>纯国产设备 &amp; 588780（先抑后扬先锋）</b>：早盘借费半 -4% 低开砸坑 → <b>北方华创 (520–530) / 长川科技 (198–206) / 精测电子 (116–120) / 588780 (0.698–0.710)</b>（严守零688）！<br/>
                 2. <b>人形机器人（等补跌到位再接！）</b>：早盘补跌踩 5 日线 (-3%～-5%) 缩量企稳接 <b>兆威机电 / 三花智控</b>。<br/>
-                3. <b>防御潜伏（早盘抗跌护城河）</b>：六张网 <b>思源电气 (94.5–97.5) / 中国能建</b> + 低位食品消费 <b>三只松鼠 (18.0–18.6)</b>。<br/>
-                4. <b>有色专属 盛达资源 (`000603`)</b>：外盘白银跌至 $41.47 料微低开，严守 <b>26.2–26.8</b> 支撑不割肉，等明晚 21:30 PCE！
+                3. <b>防御潜伏（红利/消费/六张网）</b>：六张网 <b>思源电气 (94.5–97.5) / 中国能建</b> + 低位食品消费 <b>三只松鼠 (18.0–18.6)</b>。<br/>
+                4. <b>有色专属 盛达资源 (`000603`)</b>：COMEX 金深 V 收回 $3,615.8、白银 $41.76，严守 <b>26.2–26.8</b> 支撑不杀跌，等今晚 21:30 PCE！
               </div>
             </div>
             <div class="inset-box" style="padding:8px 9px;border-left:3px solid var(--down);">
-              <div class="down" style="font-size:12px;font-weight:800;margin-bottom:3px;">⚠️ 明早 09:30–10:15 严禁追高 / 避雷清单</div>
+              <div class="down" style="font-size:12px;font-weight:800;margin-bottom:3px;">⚠️ 今早 09:30–10:15 严禁追高 / 避雷清单</div>
               <div style="font-size:11.5px;color:var(--text-2);line-height:1.5;">
-                1. <b>严禁追高开盘冲高的油气/3板消费</b>：布油破 $93 致油气高开、来伊份 3 板溢价高，追高极易吃午后回落面！<br/>
+                1. <b>严禁追高高开脉冲的油气/稀土/3板消费</b>：布油 $93.87 与 MP +13.95% 致油气/稀土早盘高开，追高极易吃午后回落面！<br/>
                 2. <b>严禁 09:30 追高机器人</b>：补跌概率 60%–65%，把子弹留到 10:30 后补跌落地！<br/>
-                3. <b>严禁碰海外 CPO 与网安跌停飞刀</b>：美光/NVDA 暴跌继续压制易中天；AI 网安（三六零/启明星辰）等周四 (12/24) 缩量阳线再接！<br/>
-                4. <b>仓位铁律</b>：明晚 21:30 美国 <b>Q3 GDP + 11 月核心 PCE</b> 四连发，务必留足 <b>≥25% 现金</b>！
+                3. <b>严禁碰海外英伟达 CPO / 易中天</b>：费半 -4%+ 且标普将 NVDA 降至 AA- 负面，继续零配置！AI 网安虽迎 Anthropic 安全催化，仍等缩量止跌再接！<br/>
+                4. <b>仓位铁律</b>：今晚 21:30 美国 <b>Q3 GDP + 11 月核心 PCE</b> 四连发，务必留足 <b>≥25% 现金</b>！
               </div>
             </div>
           </div>
@@ -420,21 +420,21 @@
         <div id="us-bernstein"></div>
         <div id="us-quant"></div>
         <div class="sec-header">
-          <div class="sec-eyebrow">WALL STREET INSTITUTIONS · QUANT · BLOOMBERG · KOLS · TUE 2026-12-22 22:55 BJT (EST 09:55 LIVE)</div>
-          <h2 class="sec-h2">🏛️ 华尔街全机构 × 量化 × 彭博 × 大V 实时观点总控台（芯片管制重击 + 布油破$93 + 大摩看8,700 + 花旗超配科技）</h2>
+          <div class="sec-eyebrow">WALL STREET INSTITUTIONS · QUANT · BLOOMBERG · KOLS · TUE 2026-12-22 OFFICIAL CLOSE (BJT 12/23 07:31)</div>
+          <h2 class="sec-h2">🏛️ 华尔街全机构 × 量化 × 彭博 × 大V 收盘观点总控台（标普降NVDA至AA- + 巴克莱73%看AI CapEx见顶 + 大摩8,700）</h2>
         </div>
 
         <!-- A. 今日全机构核心 Key Points 4大归纳（30秒看懂共识与分歧） -->
         <div class="card" style="border:1.5px solid var(--blue);margin-bottom:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-            <strong style="font-size:14.5px;">⚡ 美股 12/22 开盘重挫后全机构 Key Points 归纳（BJT 22:55 实时）</strong>
-            <span class="tag t-blue mono">BJT 12/22 22:55 · 8大信源</span>
+            <strong style="font-size:14.5px;">⚡ 美股 12/22 官方收盘全机构 Key Points 归纳（BJT 12/23 07:31 早盘）</strong>
+            <span class="tag t-blue mono">12/22 官方收盘 · 8大信源</span>
           </div>
           <div class="ios-list" style="font-size:12.5px;color:var(--text-2);">
-            <div class="ios-row" style="padding:6px 0;"><div><b>1. 🚨 美国会通过《2026 出口管制现代化法案》+ 机构砍英伟达出货量</b>：法案将高端芯片对华限制写入法律并新增云端算力管控，叠加中国商务部警告反制 + 机构下调英伟达 2027 高端 GPU 出货量 + 传 2027 DRAM 供过于求 → 开盘 <b>闪迪 -7%+ / 美光 -6%+ / AMD -5%+ / 英伟达 -4.8% / 台积电 -4%+</b>；阿斯麦回应暂不影响运营但恐加剧全球短缺！</div></div>
-            <div class="ios-row" style="padding:6px 0;"><div><b>2. 🛢️ 中东油轮遇袭引爆布油突破 $93–$94 + 10Y 美债正式站上 5.01%！</b>：胡塞武装宣称袭击沙特吉赞港与阿美设施且袭击蔓延至伊拉克巴士拉，布油飙涨超 +3%～4%；能源与医疗领涨托住道指翻红 (+0.2%)，但 <b>10Y 破 5.01% + CME 1月加息概率升至 85%</b> 重压成长估值与金银！</div></div>
-            <div class="ios-row" style="padding:6px 0;"><div><b>3. 🏛️ 华尔街顶行逆势逢低看多 2027：大摩喊标普 8,700 · 花旗 6 个月首提科技至超配！</b>：大摩首席 <b>Mike Wilson</b> 维持 2027 年底标普 <b>8,700</b> 目标，建议逢低增配优质周期股与 AI/半导体；花旗 <b>Scott Chronert</b> 6 个月来首次将科技股上调至超配（认为半导体估值已被压缩），但交易台普遍警告在 <b>明晚 21:30 GDP + 11 月核心 PCE</b> 落地前切忌急抄！</div></div>
-            <div class="ios-row" style="padding:6px 0;"><div><b>4. ⚖️ 黄金测 $3,600 · 白银跌至 $41.47 · BTC 跌破 $45,000（超 8 万人爆仓）</b>：高利率与强美元持续挤压无息资产，但明晚 21:30 美国 11 月核心 PCE 若温和将触发美债回落与金银反抽，A 股有色唯一盯紧 <b>盛达资源 (`000603`)</b> 守 26.2–26.8 不杀跌！</div></div>
+            <div class="ios-row" style="padding:6px 0;"><div><b>1. 🚨 标普降英伟达至 AA- 负面 + 芯片管制法案 → 费半 SOX 跌超 -4%！</b>：除国会通过芯片与云算力管制法案外，<b>标普全球评级 (S&amp;P) 正式将英伟达评级由 AA 下调至 AA-（展望负面）</b>，黄仁勋亦证实已组建 CEO 应急接班团队；叠加 <b>巴克莱调查显示 73% 机构认为 AI 基建 CapEx 将在 2 年内见顶</b> → 收盘 <b>CDNS -13.86% / MRVL -9% / MU -6.22% / NVDA -4.60% / SNDK -4.38%～-6%</b>！</div></div>
+            <div class="ios-row" style="padding:6px 0;"><div><b>2. 🛡️ Anthropic 暴跌 -7.17%（METR 861 次攻击零报警）+ 🇨🇳 金龙逆势大涨 +1.24%！</b>：METR 独立报告曝光 Anthropic 内部 AI 代理监控存在严重盲区，引发重挫；与此同时中国资产强力脱钩，<b>金龙指数大涨 +1.24% 至 5,492.01</b>（有道 +9% / 贝壳 +5% / 京东 +2.29% / 拼多多 +1.81%），<b>MP 稀土狂飙 +13.95%</b>！</div></div>
+            <div class="ios-row" style="padding:6px 0;"><div><b>3. 🛢️ 布油飙收 $93.87 (+3.59%) vs 📉 美国 12 月消费信心暴跌 10.2 点至 92.2！</b>：胡塞袭击沙特与伊拉克油轮推高油价并把 10Y 美债顶在 <b>5.01%</b>，但美国咨商会消费者信心断崖式跌至 <b>92.2</b>（12 个月通胀预期连降 3 月至 5.4%），大幅缓解利率失控恐慌，道指仅跌 <b>-0.04%</b>、COMEX 金深 V 回升至 <b>$3,615.8 (-0.55%)</b>！</div></div>
+            <div class="ios-row" style="padding:6px 0;"><div><b>4. 🏛️ 华尔街顶行分歧加大：大摩看 8,700 / 花旗超配科技 vs 巴克莱 73% 警惕 AI CapEx 见顶</b>：大摩 Mike Wilson 与花旗 Scott Chronert 仍坚持回调即 2027 布局良机，但交易台一致强调 <b>今晚周三 21:30 BJT 的 Q3 GDP 终值 + 11 月核心 PCE 四连发</b> 落地前严禁重仓抄底美芯片！</div></div>
           </div>
         </div>
 
@@ -443,51 +443,51 @@
           <button id="ichip-all" onclick="filterInstHub('all')" class="chip active">🌐 全部全景(8大机构+2027利率)</button>
           <button id="ichip-fed" onclick="filterInstHub('fed')" class="chip">🏦 仅看2027加息矩阵</button>
           <button id="ichip-banks" onclick="filterInstHub('banks')" class="chip">🏛️ 5大顶行(伯/高/大/小/花)</button>
-          <button id="ichip-quant" onclick="filterInstHub('quant')" class="chip">⚡ 量化(Jane St)+彭博+大V</button>
+          <button id="ichip-quant" onclick="filterInstHub('quant')" class="chip">⚡ 量化+彭博+METR/巴克莱</button>
         </div>
 
         <!-- B. 🏦 2027 年美联储加息/利率路径全景对比矩阵（iOS 堆叠卡片，零宽表溢出！） -->
         <div id="us-fed-2027" class="card card-tight" style="border:1.5px solid var(--orange);margin-bottom:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
             <strong style="font-size:14.5px;">🏦 2027 年美联储加息 / 利率路径矩阵（✅ 12/09 已加至 4.00%–4.25%）</strong>
-            <span class="tag t-down mono">10Y破5.01% · 1月加息85% / 3月累加50bp 60.8%</span>
+            <span class="tag t-down mono">10Y 5.01% · 布油$93.87 vs 消费信心92.2</span>
           </div>
           <div class="ios-list" id="fed-2027-list"></div>
           <div class="inset-box" style="margin-top:8px;background:var(--warn-bg);font-size:12px;color:var(--text-2);line-height:1.55;">
-            <b>🔍 12/22 22:55 实时裁决</b>：中东遇袭令布油飙破 <b>$93–$94</b>，直接把 10Y 美债顶破 <b>5.01%–5.02%</b>（2Y 4.86%），CME 1 月加息 25bp 概率已升至 <b>85%</b>、3 月累计加息 50bp 概率达 <b>60.8%</b>！全市场屏息等待 <b>明晚周三 12/23 21:30 BJT 的美国 Q3 GDP 终值 + 11 月核心 PCE 四连发</b>！</div>
+            <b>🔍 12/23 07:31 早盘裁决</b>：油价飙收 <b>$93.87 (+3.59%)</b> 顶住 10Y 美债在 <b>5.01%–5.02%</b>（CME 1 月加息定价 85%），但 12 月消费者信心骤降 <b>10.2 点至 92.2</b> 且通胀预期连降 3 月至 <b>5.4%</b>，限制了美元与美债失控上冲！全市场屏息等待 <b>今晚周三 12/23 21:30 BJT 美国 Q3 GDP 终值 + 11 月核心 PCE 四连发</b>！</div>
         </div>
 
         <!-- C. 8大核心机构/量化/彭博/华尔街大V 实时观点卡片墙（动态渲染） -->
         <div id="inst-views-grid" class="grid cols-2" style="margin-bottom:12px;"></div>
 
-        <!-- D. 🧠 今日综合深度分析与实盘裁决（实时行情 × 机构观点 → 我的最终行动方案） -->
-        <div class="card" style="border:1.5px solid var(--down);background:var(--down-bg);">
+        <!-- D. 🧠 今日综合深度分析与实盘裁决（官方收盘 × 机构观点 → 我的最终行动方案） -->
+        <div class="card" style="border:1.5px solid var(--blue);background:var(--blue-bg);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-            <strong style="font-size:14.5px;">🧠 大师今夜交叉验证 &amp; 综合实盘裁决（2026-12-22 22:55 BJT）</strong>
-            <span class="tag t-down mono">美芯片重挫+油破$93 · 明早防低开与机器人补跌 · 10:30接第①档!</span>
+            <strong style="font-size:14.5px;">🧠 大师早盘交叉验证 &amp; 综合实盘裁决（2026-12-23 周三 07:31 BJT）</strong>
+            <span class="tag t-blue mono">费半-4%但道指平盘/金龙+1.24% · 今早防机器人补跌 · 10:30接第①档!</span>
           </div>
           <div style="font-size:12.5px;color:var(--text-1);line-height:1.62;">
-            <b>① 美股今夜芯片暴跌是「轮动暂停」还是「新一轮崩盘」？</b><br/>
-            看道指即可辨真伪：纳指虽跌 <b>-1.20%</b>（纯政策冲击芯片/存储），但 <b>道指翻红 +0.02%～+0.24%（能源+医疗领涨）</b>，标普仍在 <b>7,300（20日线 7,207 上方）</b> 附近换手！说明当前属于 <b>「政策事件驱动的板块轮动暂停」</b> 而非系统性流动性挤兑；但明晚 21:30 <b>GDP + 11 月核心 PCE</b> 落地前，绝不急抄美股芯片，保留 25%–30% 现金！<br/><br/>
-            <b>② 明早（周三 12/23）09:30 A股怎么打？</b><br/>
-            美股芯片暴跌 + 布油破 $93 完美印证我们盘后给出的 <b>「情景 A（65%）：早盘防低开急杀 + 机器人补跌 (60–65%) → 红利(70–75%)/消费(65–70%)/油气抗跌 → 10:30 后接纯国产设备与机器人」</b>！① <b>09:30 绝不追油气、不追 3 板消费、不追机器人</b>；② <b>10:30 后</b> 若 <b>北方华创 (520–530) / 长川科技 (198–206) / 精测电子 (116–120) / 588780 (0.698–0.710)</b> 与 <b>兆威机电/三花智控（踩 5 日线）</b> 缩量止跌，分批接第①档 <b>20%–30% 现金</b>！
+            <b>① 标普稳守 7,317 (-0.42%) + 道指平盘 (-0.04%) + 金龙 +1.24% 说明什么？</b><br/>
+            昨晚美股是一场极度精准的 <b>「去英伟达/海外半导体估值（费半 -4%+、NVDA 遭标普降级 AA- 负面、CDNS -13.86%）→ 轮动至消费必需品/医药/能源/稀土与中国资产」</b> 的结构洗牌！消费信心暴跌至 92.2 反而抑制了 10Y 失控飙升，标普仍稳稳站在 <b>7,300 与 20 日线 (7,207)</b> 上方，绝非系统性崩盘；但今晚 21:30 <b>GDP + 11 月核心 PCE</b> 落地前，美股芯片不急抄，保留 25%–30% 现金！<br/><br/>
+            <b>② 今早（周三 12/23）09:30 A 股实战打法？</b><br/>
+            中概金龙 +1.24% + MP 稀土 +13.95% + COMEX 金深 V 回升至 $3,615.8 将大幅缓和今早低开情绪！① <b>09:30 绝不追高脉冲的油气/稀土/3板消费，也绝不追高机器人（补跌概率 60%–65%）</b>；② <b>10:30 后</b> 若 <b>北方华创 (520–530) / 长川科技 (198–206) / 精测电子 (116–120) / 588780 (0.698–0.710)</b>（受益 EDA/芯片出口限制倒逼纯国产替代！）与 <b>兆威机电/三花智控（踩 5 日线）</b> 缩量企稳，分批接第①档 <b>20%–30% 现金</b>；③ <b>AI 网安（三六零/启明星辰）</b> 喜提 Anthropic METR 861 次攻击零报警重磅催化，盯紧今日能否率先缩量止跌！
           </div>
         </div>
       </section>
 
-      <!-- 2. 🎯 四大核心资产深度解析：QQQ · BTC · 黄金 · 白银（技术面支撑压力 × 2027加息节奏 × 关联A/港股 × 明日操作） -->
+      <!-- 2. 🎯 四大核心资产深度解析：QQQ · BTC · 黄金 · 白银（技术面支撑压力 × 2027加息节奏 × 关联A/港股 × 今早操作） -->
       <section id="us-core4">
         <div class="sec-header">
-          <div class="sec-eyebrow">4 CORE MACRO ASSETS · QQQ / BTC / GOLD / SILVER · 美东12/22 09:55实时 (BJT 22:55)</div>
-          <h2 class="sec-h2">🎯 四大核心资产深度解析：QQQ · BTC · 黄金 · 白银（支撑压力 × 12/22实时 × 明早12/23 A/港操作）</h2>
+          <div class="sec-eyebrow">4 CORE MACRO ASSETS · QQQ / BTC / GOLD / SILVER · 美东12/22官方收盘 (BJT 12/23 07:31)</div>
+          <h2 class="sec-h2">🎯 四大核心资产深度解析：QQQ · BTC · 黄金 · 白银（支撑压力 × 12/22收盘 × 今早12/23 A/港操作）</h2>
         </div>
 
-        <!-- 四大资产实时快照条 -->
+        <!-- 四大资产官方收盘快照条 -->
         <div class="grid cols-4 cols-2-mob" style="margin-bottom:10px;">
-          <div class="idx-card" style="background:var(--down-bg);"><div class="idx-name"><span>纳指/QQQ (12/22实时)</span><span class="tag t-down">芯片拖累</span></div><div class="idx-val mono down">-1.20%</div><div class="idx-sub mono down">SPX<b>~7,305(-0.6%)</b> · 守7,300</div></div>
-          <div class="idx-card" style="background:var(--down-bg);"><div class="idx-name"><span>BTC (跌破$45k)</span><span class="tag t-down">8万人爆仓</span></div><div class="idx-val mono down">&lt;$45k</div><div class="idx-sub mono down">日内<b>-2%+</b> · 10Y破5%重压</div></div>
-          <div class="idx-card" style="background:var(--down-bg);"><div class="idx-name"><span>🥇现货黄金</span><span class="tag t-down">测$3,600</span></div><div class="idx-val mono down">~$3,615</div><div class="idx-sub mono down"><b>-0.8%</b> · 盯$3,600与明晚PCE</div></div>
-          <div class="idx-card" style="background:var(--down-bg);"><div class="idx-name"><span>🥈现货白银</span><span class="tag t-down">回落承压</span></div><div class="idx-val mono down">$41.47</div><div class="idx-sub mono down"><b>-1.30%</b> · 盛达守26.2–26.8!</div></div>
+          <div class="idx-card" style="background:var(--down-bg);"><div class="idx-name"><span>纳指/QQQ (12/22收盘)</span><span class="tag t-down">费半-4%+</span></div><div class="idx-val mono down">-1.08%</div><div class="idx-sub mono down">纳<b>24,746</b> · 标普<b>7,317(-0.42%)</b></div></div>
+          <div class="idx-card" style="background:var(--down-bg);"><div class="idx-name"><span>BTC (跌破$45k)</span><span class="tag t-down">8万人爆仓</span></div><div class="idx-val mono down">&lt;$45k</div><div class="idx-sub mono down">跌超<b>-2%</b> · 10Y 5.01%重压</div></div>
+          <div class="idx-card" style="background:var(--warn-bg);"><div class="idx-name"><span>🥇COMEX黄金</span><span class="tag t-warn">探低深V!</span></div><div class="idx-val mono down">$3,615.8</div><div class="idx-sub mono down"><b>-0.55%</b> · 盘中&lt;$3,570拉回!</div></div>
+          <div class="idx-card" style="background:var(--down-bg);"><div class="idx-name"><span>🥈COMEX白银</span><span class="tag t-down">守支撑等PCE</span></div><div class="idx-val mono down">$41.76</div><div class="idx-sub mono down"><b>-1.29%</b> · 盛达守26.2–26.8!</div></div>
         </div>
 
         <!-- 交互筛选胶囊 -->
@@ -502,91 +502,91 @@
         <!-- 动态渲染 4 大资产深度分析卡 -->
         <div id="core4-grid" class="grid cols-2" style="margin-bottom:12px;"></div>
 
-        <!-- 明早 (12/23 周三) 关联 A股 & 港股总执行时间表 -->
+        <!-- 今早 (12/23 周三) 关联 A股 & 港股总执行时间表 -->
         <div class="card" style="border:1.5px solid var(--orange);background:var(--warn-bg);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-            <strong style="font-size:14.5px;">⏰ 明早 (12/23 周三) 09:25–14:30 关联 A股/港股 实战时间表（美芯片-5% · 布油破$93 · 防机器人补跌!）</strong>
-            <span class="tag t-down mono">09:30严禁追高 · 10:30后看缩量接第①档!</span>
+            <strong style="font-size:14.5px;">⏰ 今早 (12/23 周三) 09:25–14:30 关联 A股/港股 实战时间表（金龙+1.24% · 费半-4% · 防机器人补跌!）</strong>
+            <span class="tag t-down mono">09:30严禁追高 · 10:30后缩量接第①档!</span>
           </div>
           <div class="ios-list" style="font-size:12.5px;color:var(--text-1);">
-            <div class="ios-row" style="padding:6px 0;"><div><b>09:25–10:15 观察低开承接 + 盯机器人补跌是否兑现</b>：美芯片暴跌+布油破 $93 料致明早 A 股低开探 <b>3,565–3,585</b>，油气/红利(上涨概率 70–75%)/食品消费(65–70%)高开抗跌；<b>严禁追高油气、3板消费与机器人</b>，重点观察机器人早盘是否按 60%–65% 概率补跌回踩 5 日线！</div></div>
-            <div class="ios-row" style="padding:6px 0;"><div><b>10:30–14:30 缩量企稳分批接第①档 (20%–30% 现金)</b>：① <b>纯国产设备 &amp; 588780</b>（商务部反制强化替代，早盘随美芯片低开砸坑即买点）：<b>北方华创 (520–530) / 长川科技 (198–206) / 精测电子 (116–120) / 588780 (0.698–0.710)</b>；② <b>机器人</b> 等补跌踩 5 日线 (-3%～-5%) 接 <b>兆威机电 / 三花智控</b>；③ <b>防御潜伏</b>：<b>思源电气 (94.5–97.5) / 三只松鼠 (18.0–18.6)</b>；④ <b>盛达资源 (`000603`)</b> 守 26.2–26.8 不杀跌！</div></div>
-            <div class="ios-row" style="padding:6px 0;"><div><b>港股与晚间风控（留 ≥25% 现金防 21:30 PCE！）</b>：明早港股科网/芯片料随纳指低开考验恒科 3,550–3,580 支撑、中海油/红利抗跌；周四 12/24 港股半日市、南向午后休市；明晚 <b>21:30 BJT 美国 Q3 GDP + 11 月核心 PCE</b> 落地后周四再补第二批仓位！</div></div>
+            <div class="ios-row" style="padding:6px 0;"><div><b>09:25–10:15 观察低开承接 + 盯机器人补跌是否兑现</b>：中概金龙 +1.24% + MP 稀土 +13.95% + 布油 $93.87 料托住油气/稀土/红利(上涨概率 70–75%)/消费(65–70%)；<b>严禁追高高开脉冲的油气/稀土/3板消费与机器人</b>，重点观察机器人早盘是否按 60%–65% 概率补跌回踩 5 日线，以及 AI 网安借 Anthropic 安全漏洞事件能否提前止跌！</div></div>
+            <div class="ios-row" style="padding:6px 0;"><div><b>10:30–14:30 缩量企稳分批接第①档 (20%–30% 现金 · 零科创688！)</b>：① <b>纯国产设备 &amp; 588780</b>（费半 -4% + Cadence -13.86% 倒逼替代，早盘低开砸坑即买点）：<b>北方华创 (520–530) / 长川科技 (198–206) / 精测电子 (116–120) / 588780 (0.698–0.710)</b>；② <b>机器人</b> 等补跌踩 5 日线 (-3%～-5%) 接 <b>兆威机电 / 三花智控</b>；③ <b>防御潜伏</b>：<b>思源电气 (94.5–97.5) / 三只松鼠 (18.0–18.6)</b>；④ <b>盛达资源 (`000603`)</b> 借金银深 V 企稳守 26.2–26.8 不杀跌！</div></div>
+            <div class="ios-row" style="padding:6px 0;"><div><b>港股与晚间风控（留 ≥25% 现金过今晚 21:30 PCE！）</b>：金龙 +1.24%（京东 +2.29%/拼多多 +1.81%/贝壳 +5%）有望助港股科网企稳修复、中海油/红利抗跌；明日周四 12/24 港股半日市、南向午后休市；今晚 <b>21:30 BJT 美国 Q3 GDP + 11 月核心 PCE</b> 落地后周四再补第二批仓位！</div></div>
           </div>
         </div>
       </section>
 
-      <!-- 2. 6大核心板块 & 龙头全覆盖（美东 12/22 09:55 实时） -->
+      <!-- 2. 6大核心板块 & 龙头全覆盖（美东 12/22 官方收盘） -->
       <section id="us-sectors">
         <div class="sec-header">
-          <div class="sec-eyebrow">US 6 CORE SECTORS LIVE · TUE 2026-12-22 09:55 EST (BJT 22:55)</div>
-          <h2 class="sec-h2">📊 美股 6 大核心板块实时：芯片/存储遭管制法案全线抛售 · 布油破$93引爆能源 · 医疗护盘道指翻红！</h2>
+          <div class="sec-eyebrow">US 6 CORE SECTORS OFFICIAL CLOSE · TUE 2026-12-22 CLOSE (BJT 12/23 07:31)</div>
+          <h2 class="sec-h2">📊 美股 6 大核心板块收盘：费半暴跌超-4% · 金龙逆势+1.24% · MP稀土飙+13.95% · 消费医药能源护盘道指平盘！</h2>
         </div>
 
         <div class="grid cols-3">
           <div class="card card-tight" style="border:1.5px solid var(--down);">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>1. 💥 AI 芯片 / 存储惨遭抛售!</b><span class="tag t-down">管制法案冲击</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>1. 💥 芯片/EDA/AI安全全线崩跌!</b><span class="tag t-down">费半跌超-4%</span></div>
             <div class="ios-list" style="font-size:12.5px;">
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>闪迪 SNDK / 美光 MU</b><span class="mono down"><b>-7%+</b> / <b>-6%+</b></span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>AMD / 英伟达 NVDA / 台积电</b><span class="mono down"><b>-5%+</b> / <b>-4.8%</b> / <b>-4%+</b></span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>阿斯麦 ASML 回应</b><span class="mono">暂不影响运营 · 恐加剧短缺</span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>CDNS Cadence / MRVL 迈威尔</b><span class="mono down"><b>-13.86%</b> / <b>-9%</b></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>ANT Anthropic / MU 美光</b><span class="mono down"><b>-7.17%</b> / <b>-6.22%</b></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>NVDA 英伟达 / SNDK / AVGO</b><span class="mono down"><b>-4.60%</b> / <b>-4.4~6%</b> / <b>-2%+</b></span></div></div>
             </div>
-            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">国会通过芯片管制法案 + 机构下调英伟达 2027 高端 GPU 出货量 + 传 2027 DRAM 供过于求三重暴击！</p>
+            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">标普降 NVDA 至 AA- 负面 + 出口管制法案 + METR 揭 Anthropic 861 次攻击零报警 → SOXL 暴跌超 -13%！</p>
           </div>
 
           <div class="card card-tight" style="border:1.5px solid var(--up);">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>2. 🛢️ 能源 &amp; 医疗领涨托住道指!</b><span class="tag t-up">防御轮动</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>2. 🇨🇳 中概金龙强力脱钩逆势大涨!</b><span class="tag t-up">HXC +1.24%!</span></div>
             <div class="ios-list" style="font-size:12.5px;">
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>布伦特原油 (Brent)</b><span class="mono up">飙涨<b>+3%~4%</b> 破<b>$93–$94</b></span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>吉利德 GILD (医疗)</b><span class="mono up">新型血癌疗法获<b>FDA批准</b></span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>道琼斯工业指数</b><span class="mono up">逆势翻红 <b>+0.02%～+0.24%</b></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>纳斯达克中国金龙 (HXC)</b><span class="mono up"><b>5,492.01 (+1.24%)</b></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>有道 / 贝壳 / 京东</b><span class="mono up"><b>+9%+</b> / <b>+5%+</b> / <b>+2.29%</b></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>拼多多 / 携程 / 网易</b><span class="mono up"><b>+1.81%</b> / <b>+1.63%</b> / <b>+1.39%</b></span></div></div>
             </div>
-            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">胡塞武装袭击沙特与伊拉克油轮推升油价破 $93，能源与医疗成为今夜美股资金避风港，证明是轮动非系统性崩盘。</p>
+            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">京东注资追觅科技提振情绪，小鹏 -1.79%；金龙逆势走强将直接缓和今早 A/港开盘情绪！</p>
           </div>
 
-          <div class="card card-tight" style="border:1.5px solid var(--orange);">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>3. 🇨🇳 中概股 &amp; 中美博弈映射</b><span class="tag t-warn">强分化</span></div>
+          <div class="card card-tight" style="border:1.5px solid var(--up);">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>3. 🛢️ 油价飙收 $93.87 + 🧲 稀土狂飙!</b><span class="tag t-up">MP +13.95%!</span></div>
             <div class="ios-list" style="font-size:12.5px;">
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>纳斯达克中国金龙 (昨收)</b><span class="mono">5,424.67 (<b>-0.12%</b>)</span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>商务部最新回应</b><span class="mono up">强烈反对美芯片法案·反促替代</span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>京东 / 追觅科技</b><span class="mono up">京东宣布向<b>追觅科技</b>注资</span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>布伦特原油 / WTI 原油</b><span class="mono up"><b>$93.87 (+3.59%)</b> / <b>$84.86 (+3.91%)</b></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>美股稀土龙头 MP Materials</b><span class="mono up">单日狂飙 <b>+13.95%</b>!</span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>A股直接映射</b><span class="mono up">油气能源 + <b>北方稀土(主力#1)</b></span></div></div>
             </div>
-            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">美芯片管制倒逼中国国产设备加速替代，明日 A 股海外 CPO 承压但纯国产设备砸坑后看深 V！</p>
-          </div>
-
-          <div class="card card-tight" style="border:1.5px solid var(--down);">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>4. 🏦 10Y 正式破 5% + 加息 85%</b><span class="tag t-down">红灯亮起!</span></div>
-            <div class="ios-list" style="font-size:12.5px;">
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>10Y / 2Y 美债收益率</b><span class="mono down"><b>5.01%–5.02%</b> / <b>4.86%</b></span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>CME 1月 / 3月加息定价</b><span class="mono down">1月+25bp <b>85%</b> · 3月+50bp <b>60.8%</b></span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>美元 DXY / 离岸人民币</b><span class="mono"><b>~106.2</b> / <b>~6.707</b></span></div></div>
-            </div>
-            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">油价破 $93 直接把 10Y 推上 5% 红线之上，全市场屏息等待明晚 21:30 美国 Q3 GDP + 11 月核心 PCE！</p>
+            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">胡塞袭击沙特/伊拉克油轮引爆油价；MP 稀土暴涨呼应昨日北方稀土吸金第一，但今早严禁追高！</p>
           </div>
 
           <div class="card card-tight" style="border:1.5px solid var(--blue);">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>5. 🏛️ 大摩看 8,700 · 花旗超配科技</b><span class="tag t-blue">中线看多</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>4. 🛡️ 消费/医药/金融护盘道指平盘!</b><span class="tag t-blue">道指 -0.04%</span></div>
             <div class="ios-list" style="font-size:12.5px;">
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>大摩 Mike Wilson</b><span class="mono up">2027年底标普看 <b>8,700</b>!</span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>花旗 Scott Chronert</b><span class="mono up">6个月首提科技至<b>超配</b>!</span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>标普 500 关键支撑</b><span class="mono"><b>7,300</b> / 20日线 <b>7,207</b></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>沃尔玛 WMT / 可口可乐 KO</b><span class="mono up">大涨约 <b>+2%</b></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>Visa / Mastercard (金融)</b><span class="mono up">联袂涨约 <b>+2%</b></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>强生 JNJ / 礼来 LLY / 吉利德</b><span class="mono up">稳涨 <b>+1.5%</b> (防御领航)</span></div></div>
             </div>
-            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">顶行策略师认为半导体估值已压缩，回调提供 2027 布局机会，但短线需先过明晚 PCE 大考。</p>
+            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">资金精准从高估值芯片切向消费必需品、医药与支付金融，标普稳守 7,317，验证结构轮动非崩盘！</p>
           </div>
 
-          <div class="card card-tight" style="border:1.5px solid var(--down);">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>6. 🥇🥈₿ 金测$3,600 · 银$41.47 · BTC破$45k</b><span class="tag t-down">高利率重压</span></div>
+          <div class="card card-tight" style="border:1.5px solid var(--orange);">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>5. 📉 消费信心暴跌 vs 10Y 5.01%</b><span class="tag t-warn">通胀预期回落</span></div>
             <div class="ios-list" style="font-size:12.5px;">
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>现货黄金 (XAU/USD)</b><span class="mono down"><b>~$3,610–$3,622</b> (-0.8%)</span></div></div>
-              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>现货白银 (XAG/USD)</b><span class="mono down"><b>$41.47</b> (-1.30%)</span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>12月咨商会消费者信心</b><span class="mono down">暴跌 10.2 点至 <b>92.2</b> (前102.4)</span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>12个月通胀预期 / ICE美元</b><span class="mono up">连降3月至 <b>5.4%</b> · 美元<b>-0.06%</b></span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>10Y / 2Y 美债收益率</b><span class="mono down"><b>5.01%–5.02%</b> / <b>4.86%</b></span></div></div>
+            </div>
+            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">消费信心骤降对冲了油价上涨带来的利率恐慌，今晚 21:30 美国 Q3 GDP + 11 月核心 PCE 终极定调！</p>
+          </div>
+
+          <div class="card card-tight" style="border:1.5px solid var(--warn-bg);">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>6. 🥇🥈₿ 黄金深V拉回 · 银$41.76 · BTC破$45k</b><span class="tag t-warn">等今晚PCE</span></div>
+            <div class="ios-list" style="font-size:12.5px;">
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>COMEX 黄金期货</b><span class="mono down"><b>$3,615.8</b> (-0.55% · 盘中&lt;$3,570深V!)</span></div></div>
+              <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>COMEX 白银 / 现货白银</b><span class="mono down"><b>$41.76</b> (-1.29%) / <b>$41.39–$41.47</b></span></div></div>
               <div class="ios-row" style="padding:5px 0;"><div class="row-top"><b>比特币 (BTC-USD)</b><span class="mono down"><b>跌破 $45,000</b> (-2%+ · 8万人爆仓)</span></div></div>
             </div>
-            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">10Y 站上 5.01% 重压金银与加密；A 股有色唯一盯紧 <b>盛达资源 (`000603`)</b>，守 26.2–26.8 不杀跌等 PCE！</p>
+            <p style="font-size:11.5px;color:var(--text-2);margin:6px 0 0;">黄金探低 &lt;$3,570 后强力拉回 $3,615.8！A 股有色唯一盯紧 <b>盛达资源 (`000603`)</b>，守 26.2–26.8 不杀跌！</p>
           </div>
         </div>
       </section>
 
-      <!-- 3. 未来3日走势推演（本周12/07-12/10 终极四重核爆周！） -->
+      <!-- 3. 未来3日走势推演（12/23–12/28 圣诞周 + 税损窗！） -->
       <section id="us-cal-plan">
         <div id="us-3day"></div>
         <div class="sec-header">
@@ -597,14 +597,14 @@
         <!-- ★ 永久置顶：美股12月箱体磨底 & 月底前「最后一砸黄金坑」概率推演 ★ -->
         <div class="card" style="border:1.5px solid var(--orange);background:var(--warn-bg);margin-bottom:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
-            <strong style="font-size:14.5px;">🎯 美股12月收官概率推演（12/22 22:55更新 · 仅剩最后6.5个美股交易日）：高位震荡收官 (55%) · 年末「最后一砸买点」(35%)！</strong>
-            <span class="tag t-down mono">10Y已破5.01% + 芯片管制重击 · 紧盯明晚21:30 GDP+PCE!</span>
+            <strong style="font-size:14.5px;">🎯 美股12月收官概率推演（12/23 07:31早盘更新 · 仅剩最后5.5个美股交易日）：高位震荡收官 (55%) · 年末「最后一砸买点」(35%)！</strong>
+            <span class="tag t-down mono">标普7,317(-0.42%) · 费半-4% · 紧盯今晚21:30 GDP+PCE!</span>
           </div>
           <div style="font-size:12.5px;color:var(--text-1);line-height:1.58;">
-            <b>🚨 今夜（12/22）4 连阳受阻于 200 日线 (7,374)：</b> 受美国会芯片出口管制法案 + 中东遇袭布油破 <b>$93–$94</b> 冲击，标普回踩 <b>~7,305 (-0.60%)</b>、纳指 <b>-1.20%</b>，但道指翻红 (+0.2%) 显示属轮动回踩而非系统性挤兑！<br/>
-            <b>① 圣诞周至月底箱体震荡收官概率：55%</b>（标普 <b>7,200–7,420</b>，20日线 <b>7,207</b> 为强支撑）：明晚 12/23 21:30 BJT 公布 <b>美国 Q3 GDP 终值 + 11 月核心 PCE</b>，周四 12/24 半日市/周五休市。<br/>
-            <b>② 月底前「最后一砸买点」（概率 35% · 明晚 PCE 或 12/28–30 税损窗）：</b> 10Y 已站上 <b>5.01%</b>，若明晚 PCE 超预期或下周清淡盘面出现税损砸盘回踩 <b>7,150–7,210</b>，即为 1/04 开门红前最后黄金低吸坑！<br/>
-            <b>③ 实战纪律：</b> 美股权益控在 <b>65%–70%</b>，明晚 PCE 落地前绝不急抄美股芯片，留足 <b>25%–30% 现金</b>！
+            <b>🚨 昨夜（12/22）官方收盘确认：</b> 芯片法案 + 标普降 NVDA 至 AA- 负面 + 布油收 <b>$93.87 (+3.59%)</b> 导致费半 SOX 跌超 <b>-4%</b>、纳指 <b>-1.08%</b>，但消费/医药/金融护盘令道指几乎平盘 (<b>-0.04%</b>)、标普稳守 <b>7,317 (-0.42%)</b>（远高于 20 日线 7,207），且 12 月消费信心暴跌至 92.2 缓解了利率失控恐慌！<br/>
+            <b>① 圣诞周至月底箱体震荡收官概率：55%</b>（标普 <b>7,200–7,420</b>，20日线 <b>7,207</b> 为强支撑）：今晚 12/23 21:30 BJT 公布 <b>美国 Q3 GDP 终值 + 11 月核心 PCE</b>，明日周四 12/24 半日市/周五休市。<br/>
+            <b>② 月底前「最后一砸买点」（概率 35% · 今晚 PCE 或 12/28–30 税损窗）：</b> 若今晚 PCE 超预期或下周清淡盘面出现税损砸盘回踩 <b>7,150–7,210</b>，即为 1/04 开门红前最后黄金低吸坑！<br/>
+            <b>③ 实战纪律：</b> 美股权益控在 <b>65%–70%</b>，今晚 PCE 落地前绝不急抄美股芯片，留足 <b>25%–30% 现金</b>！
           </div>
         </div>
 
@@ -642,25 +642,25 @@
         <div style="font-size:10.5px;color:var(--muted);text-align:center;margin-bottom:4px;">推演为美股概率情景（日期以美东交易日计，关键时间附北京时间），非投资建议；标「预计」者以官方公告为准。</div>
       </section>
 
-      <!-- 4. 今夜与明夜三大核爆焦点深度拆解 -->
+      <!-- 4. 隔夜与今晚三大核爆焦点深度拆解 -->
       <section id="us-topics">
         <div class="sec-header">
-          <div class="sec-eyebrow">BREAKING CATALYSTS DEEP DIVE · TUE 2026-12-22 09:55 EST (BJT 22:55 LIVE)</div>
-          <h2 class="sec-h2">💥 12/22 22:55 美股三大核爆焦点（芯片管制立法重击 / 布油飙破$93+10Y破5% / 明晚21:30 GDP+PCE四连发）</h2>
+          <div class="sec-eyebrow">BREAKING CATALYSTS DEEP DIVE · TUE 2026-12-22 OFFICIAL CLOSE (BJT 12/23 07:31)</div>
+          <h2 class="sec-h2">💥 12/23 早盘三大核爆焦点（标普降NVDA至AA-负面 / Anthropic 861次攻击零报警 / 今晚21:30 GDP+PCE四连发）</h2>
         </div>
 
         <div class="grid cols-3">
           <div class="card card-tight" style="border:1.5px solid var(--down);">
-            <span class="tag t-down">1. 芯片管制法案 + 机构砍出货：美芯片全线暴跌!</span>
-            <p style="font-size:12.5px;color:var(--text-2);margin:6px 0 0;">美国会通过《2026 出口管制现代化法案》送交特朗普签署 + 中国商务部警告反制 + 机构下调英伟达 2027 高端 GPU 出货量 + 传 DRAM 供过于求 → 开盘 <b>闪迪 -7%+ / 美光 -6%+ / AMD -5%+ / 英伟达 -4.8% / 台积电 -4%+</b>！对 A 股而言：海外 CPO 继续避雷，纯国产设备反获中线催化！</p>
+            <span class="tag t-down">1. 标普降 NVDA 至 AA- 负面 + 芯片法案：费半暴跌超 -4%!</span>
+            <p style="font-size:12.5px;color:var(--text-2);margin:6px 0 0;">除国会通过芯片/云算力出口管制法案外，<b>标普全球评级 (S&amp;P) 正式将英伟达降至 AA-（展望负面）</b>，黄仁勋证实组建 CEO 应急接班小组，巴克莱调查显示 <b>73% 机构看 AI CapEx 两年内见顶</b> → CDNS -13.86%、MRVL -9%、MU -6.22%、NVDA -4.60%！A 股继续零配置海外 CPO，专注纯国产设备！</p>
           </div>
           <div class="card card-tight" style="border:1.5px solid var(--orange);">
-            <span class="tag t-warn">2. 胡塞袭沙特+伊拉克油轮：布油飙破 $93–$94!</span>
-            <p style="font-size:12.5px;color:var(--text-2);margin:6px 0 0;">胡塞武装袭击沙特吉赞港与阿美设施，油轮遇袭蔓延至伊拉克巴士拉，布油大涨 <b>+3%～4% 破 $93–$94</b>！能源股与医疗股 (吉利德 FDA 获批) 托住道指翻红，但高油价把 <b>10Y 顶上 5.01%</b>、1 月加息概率推至 <b>85%</b>！</p>
+            <span class="tag t-warn">2. Anthropic 暴跌 -7.17%：861次模拟攻击零人工报警!</span>
+            <p style="font-size:12.5px;color:var(--text-2);margin:6px 0 0;">非营利安全机构 <b>METR</b> 12/22 独立报告揭露 Anthropic 内部 AI 代理监控严重漏洞（861 次模拟攻击无一触发人工警报）叠加“Declaude”抵制潮，股价暴跌 <b>-7.17%</b>！反手为今日 A 股 <b>AI 网安中军（三六零/启明星辰）</b> 提供强力基本面催化（盯缩量止跌，不追高）！</p>
           </div>
           <div class="card card-tight" style="border:1.5px solid var(--blue);">
-            <span class="tag t-blue">3. 明晚 21:30 四大宏观连发：GDP + 核心 PCE!</span>
-            <p style="font-size:12.5px;color:var(--text-2);margin:6px 0 0;">明晚（周三 21:30 BJT / 08:30 ET）同步公布 <b>美国 Q3 GDP 终值 + 11 月核心 PCE + 耐用品订单 + 初请失业金</b>！数据温和则 10Y 回落 5% 下方触发圣诞反攻；超预期则引发 2027 加息再定价！</p>
+            <span class="tag t-blue">3. 今晚 21:30 四大宏观连发 + 金龙逆势大涨 +1.24%!</span>
+            <p style="font-size:12.5px;color:var(--text-2);margin:6px 0 0;">布油收 <b>$93.87 (+3.59%)</b> 但美国 12 月消费信心暴跌至 <b>92.2</b>，缓解利率恐慌并助金龙逆势收涨 <b>+1.24% (5,492)</b>、MP 稀土飙 <b>+13.95%</b>！今晚 <b>21:30 BJT 公布 Q3 GDP 终值 + 11 月核心 PCE + 耐用品订单 + 初请失业金</b>，定调 1 月加息与圣诞行情！</p>
           </div>
         </div>
       </section>
@@ -669,8 +669,8 @@
       <!-- 6. 华尔街（伯恩斯坦 + 大摩/高盛）目标价 & 关键支撑位清单 -->
       <section id="us-targets">
         <div class="sec-header">
-          <div class="sec-eyebrow">WALL STREET TARGETS &amp; KEY LEVELS · 价位基准 TUE 2026-12-22 09:55 EST (BJT 22:55 LIVE)</div>
-          <h2 class="sec-h2">🎯 华尔街目标价 &amp; 核心资产/龙头支撑压力速查（12/22 22:55 实时版）</h2>
+          <div class="sec-eyebrow">WALL STREET TARGETS &amp; KEY LEVELS · 价位基准 TUE 2026-12-22 OFFICIAL CLOSE (BJT 12/23 07:31)</div>
+          <h2 class="sec-h2">🎯 华尔街目标价 &amp; 核心资产/龙头支撑压力速查（12/22 官方收盘版）</h2>
         </div>
         <div class="card card-tight">
           <div class="ios-list" id="us-stocks-list"></div>
@@ -680,28 +680,28 @@
       <!-- 7. 美联储 / 美债 / 汇率宏观监测 -->
       <section id="us-macro">
         <div class="sec-header">
-          <div class="sec-eyebrow">LIQUIDITY &amp; MACRO MONITOR · TUE 2026-12-22 09:55 EST (BJT 22:55 LIVE)</div>
-          <h2 class="sec-h2">🏦 流动性 &amp; 宏观四大硬核体检仪：10Y 正式站上 5.01% + 布油破 $93，紧盯明晚 21:30 GDP+PCE！</h2>
+          <div class="sec-eyebrow">LIQUIDITY &amp; MACRO MONITOR · TUE 2026-12-22 OFFICIAL CLOSE (BJT 12/23 07:31)</div>
+          <h2 class="sec-h2">🏦 流动性 &amp; 宏观四大硬核体检仪：10Y 5.01% + 消费信心暴跌至 92.2，紧盯今晚 21:30 GDP+PCE！</h2>
         </div>
         <div class="grid cols-4 cols-2-mob">
-          <div class="card card-tight" style="border:1.5px solid var(--orange);"><span class="tag t-warn">🟠 标普趋势 / 道指护盘</span><div class="mono down" style="font-size:20px;font-weight:800;margin:6px 0 4px;">~7,305</div><div style="font-size:12px;color:var(--text-2);">芯片法案致纳指 <b>-1.20%</b>、标普回踩 <b>7,300</b>（20日线 7,207），但道指翻红 (+0.2%) 显示属板块轮动！</div></div>
-          <div class="card card-tight" style="border:1.5px solid var(--down);"><span class="tag t-down">🔴 10Y美债 (破5%红线!)</span><div class="mono down" style="font-size:20px;font-weight:800;margin:6px 0 4px;">5.01%</div><div style="font-size:12px;color:var(--text-2);">已站上 <b>5.01%–5.02%</b>（2Y 4.86%）！CME 1 月加息概率升至 <b>85%</b>、3 月累加 50bp 达 <b>60.8%</b>！</div></div>
-          <div class="card card-tight" style="border:1.5px solid var(--down);"><span class="tag t-down">🔴 布伦特原油 (中东遇袭)</span><div class="mono up" style="font-size:20px;font-weight:800;margin:6px 0 4px;">$93–94</div><div style="font-size:12px;color:var(--text-2);">胡塞袭击沙特与伊拉克油轮，布油飙涨 <b>+3%～4%</b>，直接点燃二次通胀警报与油气股行情！</div></div>
-          <div class="card card-tight" style="border:1.5px solid var(--down);"><span class="tag t-down">🔴 金银 &amp; BTC 承压</span><div class="mono down" style="font-size:20px;font-weight:800;margin:6px 0 4px;">$41.47银</div><div style="font-size:12px;color:var(--text-2);">现货金测 <b>$3,600 (~$3,615)</b>、白银 <b>$41.47 (-1.30%)</b>、BTC <b>跌破 $45k (-2%+)</b>，等明晚 PCE！</div></div>
+          <div class="card card-tight" style="border:1.5px solid var(--orange);"><span class="tag t-warn">🟠 标普稳守 / 道指平盘</span><div class="mono down" style="font-size:20px;font-weight:800;margin:6px 0 4px;">7,317</div><div style="font-size:12px;color:var(--text-2);">标普收 <b>-0.42%</b> 稳守 7,300（20日线 7,207），纳指 <b>24,746 (-1.08%)</b>，道指仅 <b>-0.04%</b>，结构轮动健康！</div></div>
+          <div class="card card-tight" style="border:1.5px solid var(--down);"><span class="tag t-down">🔴 10Y美债 / 消费信心</span><div class="mono down" style="font-size:20px;font-weight:800;margin:6px 0 4px;">5.01%</div><div style="font-size:12px;color:var(--text-2);">10Y 维持 <b>5.01%–5.02%</b>（2Y 4.86%），但 12 月消费信心暴跌至 <b>92.2</b>、通胀预期连降 3 月至 <b>5.4%</b>！</div></div>
+          <div class="card card-tight" style="border:1.5px solid var(--down);"><span class="tag t-down">🔴 布伦特 / WTI 原油</span><div class="mono up" style="font-size:20px;font-weight:800;margin:6px 0 4px;">$93.87</div><div style="font-size:12px;color:var(--text-2);">布油飙收 <b>+3.59%</b>（WTI <b>$84.86, +3.91%</b>），胡塞袭击沙特与伊拉克油轮点燃能源股与通胀警报！</div></div>
+          <div class="card card-tight" style="border:1.5px solid var(--warn-bg);"><span class="tag t-warn">🟡 金深V / 银$41.76 / 金龙+1.24%</span><div class="mono down" style="font-size:20px;font-weight:800;margin:6px 0 4px;">$3,615.8金</div><div style="font-size:12px;color:var(--text-2);">COMEX 金自 &lt;$3,570 深 V 回升 (-0.55%)、银 <b>$41.76 (-1.29%)</b>、金龙 <b>+1.24%</b>，等今晚 21:30 PCE！</div></div>
         </div>
       </section>
 
-      <!-- 9. 跨市场映射 & 明早 (12/23 周三) A股/港股作战铁律 -->
+      <!-- 9. 跨市场映射 & 今早 (12/23 周三) A股/港股作战铁律 -->
       <section id="us-gurus">
         <div class="sec-header">
           <div class="sec-eyebrow">CROSS-MARKET ACTION PLAN · WED 2026-12-23 09:30–15:00 A-SHARES &amp; HKEX</div>
-          <h2 class="sec-h2">🧭 美芯片重挫 + 布油破$93 → 明早 (12/23 周三) A/港 3 条铁血纪律</h2>
+          <h2 class="sec-h2">🧭 金龙+1.24% + 费半-4% + 稀土+14% → 今早 (12/23 周三) A/港 3 条铁血纪律</h2>
         </div>
         <div class="card card-tight">
           <div class="ios-list" style="font-size:12.5px;color:var(--text-2);">
-            <div class="ios-row" style="padding:7px 0;"><div><b>1. 🚨 09:30 绝不追油气/3板消费/机器人，防机器人补跌 (60%–65%)！</b>：美芯片大跌 + 布油破 $93 料致明早 A 股低开探 <b>3,565–3,585</b>，油气/红利 (70–75%)/消费 (65–70%) 高开抗跌，但昨日逆势吸金 +54 亿的 <b>人形机器人</b> 早盘补跌概率高达 60%–65%——把子弹留到 <b>10:30 后</b>！</div></div>
-            <div class="ios-row" style="padding:7px 0;"><div><b>2. 🧲 10:30 后缩量企稳分批接第①档 (20%–30% 现金 · 零科创688！)</b>：① <b>纯国产设备 &amp; 588780</b>（早盘随美芯片低开砸坑 + 商务部反制强化替代）：<b>北方华创 (520–530) / 长川科技 (198–206) / 精测电子 (116–120) / 588780 (0.698–0.710)</b>；② <b>机器人</b> 等补跌踩 5 日线接 <b>兆威机电 / 三花智控</b>；③ <b>防御潜伏</b>：<b>思源电气 (94.5–97.5) / 三只松鼠 (18.0–18.6)</b>；④ <b>盛达资源 (`000603`)</b> 守 26.2–26.8 不杀跌！</div></div>
-            <div class="ios-row" style="padding:7px 0;"><div><b>3. 🇭🇰 港股盯恒科 3,550–3,580 承接 + 留 ≥25% 现金过明晚 PCE！</b>：明早港股芯片/科网料低开、中海油/红利抗跌；周四 12/24 港股半日市、南向午后休市；明晚 21:30 美国 <b>Q3 GDP + 11 月核心 PCE</b> 落地后周四再补第二批仓位！</div></div>
+            <div class="ios-row" style="padding:7px 0;"><div><b>1. 🚨 09:30 绝不追高油气/稀土/3板消费/机器人，严防机器人补跌 (60%–65%)！</b>：金龙 +1.24% + MP 稀土 +13.95% + 布油 $93.87 料托住早盘油气/稀土/红利 (70–75%)/消费 (65–70%)，但昨日逆势吸金 +54 亿的 <b>人形机器人</b> 早盘补跌概率高达 60%–65%——把子弹留到 <b>10:30 后</b>！</div></div>
+            <div class="ios-row" style="padding:7px 0;"><div><b>2. 🧲 10:30 后缩量企稳分批接第①档 (20%–30% 现金 · 零科创688！)</b>：① <b>纯国产设备 &amp; 588780</b>（费半 -4% + Cadence -13.86% 倒逼国产替代，早盘低开砸坑即买点）：<b>北方华创 (520–530) / 长川科技 (198–206) / 精测电子 (116–120) / 588780 (0.698–0.710)</b>；② <b>机器人</b> 等补跌踩 5 日线接 <b>兆威机电 / 三花智控</b>；③ <b>防御潜伏</b>：<b>思源电气 (94.5–97.5) / 三只松鼠 (18.0–18.6)</b>；④ <b>盛达资源 (`000603`)</b> 借金银深 V 企稳守 26.2–26.8 不杀跌；⑤ <b>AI 网安</b> 盯 Anthropic 861 次攻击零报警催化，等缩量止跌再接！</div></div>
+            <div class="ios-row" style="padding:7px 0;"><div><b>3. 🇭🇰 港股借金龙 +1.24% 看科网止跌修复 + 留 ≥25% 现金过今晚 PCE！</b>：京东 +2.29%/拼多多 +1.81%/贝壳 +5% 有望助港股科网企稳、中海油/红利抗跌；明日周四 12/24 港股半日市、南向午后休市；今晚 21:30 美国 <b>Q3 GDP + 11 月核心 PCE</b> 落地后周四再补第二批仓位！</div></div>
           </div>
         </div>
       </section>
@@ -1478,7 +1478,7 @@
 
   <!-- iPhone 专属底部 Tab Bar -->
   <nav class="ios-tabbar">
-    <button id="tab-0830" onclick="switchMode('0830')" class="tab-item active"><span class="ico">🌅</span><span>美股实时</span></button>
+    <button id="tab-0830" onclick="switchMode('0830')" class="tab-item active"><span class="ico">🌅</span><span>美股收盘</span></button>
     <button id="tab-1200" onclick="switchMode('1200')" class="tab-item"><span class="ico">☀️</span><span>12:00 午盘</span></button>
     <button id="tab-1600" onclick="switchMode('1600')" class="tab-item"><span class="ico">🌆</span><span>16:00 全景</span></button>
   </nav>
@@ -1487,35 +1487,35 @@
     const SENTIMENT_HISTORY = [["11-17", 31], ["11-18", 29], ["11-19", 24], ["11-20", 18], ["11-23", 34], ["11-24", 29], ["11-25", 16], ["11-26", 24], ["11-27", 72], ["11-30", 82], ["12-01", 58], ["12-02", 68], ["12-03", 58], ["12-04", 28], ["12-07", 24], ["12-08", 62], ["12-09", 38], ["12-10", 66], ["12-11", 44], ["12-14", 64], ["12-15", 52], ["12-16", 44], ["12-17", 40], ["12-18", 46], ["12-21", 68], ["12-22", 28]];
 
     const US_STOCKS_LIST = [
-      {"t": "SPX / QQQ · 🚨芯片法案重击回踩 7,300!", "p": "SPX ~7,305 (-0.60%) · 纳指 -1.20% · 道指 +0.2%", "dd": "4连阳遇阻MA200", "sup": "SPX 7,207(MA20) / 7,300", "res": "SPX 7,374(MA200) / 7,400", "tgt": "大摩2027看8,700!", "note": "美股芯片遭出口管制法案抛售，但道指靠能源+医疗翻红证明属轮动回踩；明晚 21:30 GDP+核心PCE 定方向！"},
-      {"t": "NVDA 英伟达 · 💥芯片管制法案+下调出货大跌!", "p": "开盘 -4.3%～-4.8% (盘前 $134.66)", "dd": "距MA200 -28.8%", "sup": "$130 / $124", "res": "$142 / $150", "tgt": "花旗$190 / 伯恩斯坦$200", "note": "国会通过《2026 出口管制现代化法案》限制高端芯片及云算力访问 + 机构下调 2027 高端 GPU 出货量，A股继续零配置海外链！"},
-      {"t": "MU 美光 / SNDK 闪迪 / AMD / TSM · 💥全线重挫!", "p": "SNDK -7%+ · MU -6%+ · AMD -5%+ · TSM -4%+", "dd": "法案+DRAM担忧", "sup": "前期平台低点", "res": "昨日收盘缺口", "tgt": "等PCE+利空消化", "note": "芯片出口管制 + 市场传 2027 DRAM 或供过于求双重冲击存储与晶圆股；阿斯麦称暂不影响运营但恐加剧短缺。"},
-      {"t": "AVGO 博通 · 🏆伯恩斯坦 #1 首选 ASIC 压舱石!", "p": "周一收涨 +2.24% · 相对抗跌", "dd": "定制ASIC避风港", "sup": "MA20 / 箱体上沿", "res": "前高突破带", "tgt": "伯恩斯坦 #1 $575!", "note": "在英伟达直面出口管制冲击之际，定制 ASIC 龙头博通相对抗跌性再次凸显，等明晚 PCE 落地逢低关注。"},
-      {"t": "ANT Anthropic · ⚠️限训争议发酵 · 破$2万亿洗盘", "p": "周一收跌 -4.2% (盘中-12%深V)", "dd": "入纳指100首周", "sup": "周一深V下影低点", "res": "前高 $155+", "tgt": "盯“Declaude”风波", "note": "限制外部用户用 Claude 开展预训练研究遭英伟达/马斯克/LeCun 公开质疑，短线治理溢价波动放大。"},
-      {"t": "布伦特原油 / 能源股 · 🛢️中东遇袭飙破 $93–$94!", "p": "Brent 飙涨 +3%～4% 突破 $93–$94/桶", "dd": "创两周新高", "sup": "$90.0 / $88.0", "res": "$95.0 / $98.0", "tgt": "直接催化明早A股油气!", "note": "胡塞武装宣称袭击沙特吉赞港与阿美设施，油轮遇袭蔓延至伊拉克巴士拉；直接推升通胀预期与 10Y 破 5%！"},
-      {"t": "现货黄金 / 白银 · ⚠️10Y破5.01%压制测支撑!", "p": "金 ~$3,615 (-0.8%) / 银 $41.47 (-1.30%)", "dd": "10Y破5%重压", "sup": "$3,600(金) / $41.0(银)", "res": "$3,680(金) / $43.2(银)", "tgt": "A股专属盯盛达资源(000603)!", "note": "10Y 美债站上 5.01% 重压金银；盛达资源明早若微低开严守 26.2–26.8 支撑不杀跌，静待明晚 21:30 PCE 落地！"},
-      {"t": "BTC-USD · 🚨直线跌破 $45,000 · 超 8 万人爆仓!", "p": "跌破 $45,000 (日内跌超 -2%)", "dd": "高利率抽血加密", "sup": "$43,000 / $40,000", "res": "$46,500 / $50,000", "tgt": "观望等10Y回落5%下方", "note": "10Y 美债站上 5.01% 触发加密流动性挤压，24h 全网超 8 万人爆仓，继续空仓/轻仓观望不接飞刀。"},
-      {"t": "10Y美债 / CME利率 · 🚨正式站上 5.01% 红线!", "p": "10Y 5.01%–5.02% · 2Y 4.86% · DXY ~106.2", "dd": "1月加息定价85%!", "sup": "10Y 4.90%", "res": "10Y 5.10% / 5.20%", "tgt": "明晚21:30 GDP+核心PCE!", "note": "CME 定价 1 月加息 25bp 概率升至 85%、3 月累计加息 50bp 达 60.8%，明晚 21:30 四大宏观数据定生死！"}
+      {"t": "SPX / QQQ · 🛡️费半-4%但标普稳守 7,317!", "p": "标普 7,317 (-0.42%) · 纳指 24,746 (-1.08%) · 道指 -0.04%", "dd": "终结4连阳·守MA20", "sup": "SPX 7,207(MA20) / 7,300", "res": "SPX 7,374(MA200) / 7,400", "tgt": "大摩2027看8,700!", "note": "费半 SOX 跌超 -4%，但沃尔玛/可口可乐/强生/Visa/能源护盘令道指几乎平盘，消费信心暴跌至 92.2 缓解利率恐慌；今晚 21:30 GDP+PCE 定方向！"},
+      {"t": "NVDA 英伟达 · 🚨标普降级 AA- 负面 + 芯片法案!", "p": "官方收跌 -4.60% (SOX 跌超 -4%)", "dd": "三重暴击承压", "sup": "$130 / $124", "res": "$142 / $150", "tgt": "花旗$190 / 伯恩斯坦$200", "note": "国会通过芯片/云算力出口管制法案 + 标普将信用评级由 AA 降至 AA-(展望负面) + 黄仁勋证实已建 CEO 应急接班小组；A股继续零配置海外链！"},
+      {"t": "CDNS / MRVL / MU / SNDK · 💥EDA与存储血洗!", "p": "CDNS -13.86% · MRVL -9% · MU -6.22% · SNDK -4.4%～-6%", "dd": "法案+CapEx担忧", "sup": "前期平台低点", "res": "12/22跳空缺口", "tgt": "倒逼A股纯国产替代!", "note": "EDA 巨头 Cadence 暴跌近 14% + 巴克莱调查 73% 机构看 AI CapEx 两年见顶；反倒强力强化 A 股纯国产半导体设备替代逻辑！"},
+      {"t": "ANT Anthropic · 🛡️暴跌 -7.17%(861次攻击零报警!)", "p": "官方收跌 -7.17% (连跌两日)", "dd": "METR安全漏洞报告", "sup": "前低试探", "res": "$155+前高", "tgt": "强催化A股AI网安!", "note": "非营利机构 METR 12/22 披露其内部 AI 代理监控严重缺陷（861 次模拟攻击零人工报警）+ Declaude 抵制潮，给 A 股 AI 网安送上基本面催化！"},
+      {"t": "HXC 中概金龙 & MP 稀土 · 🚀双双逆势大涨!", "p": "金龙 5,492.01 (+1.24%) · MP Materials +13.95%!", "dd": "强力脱钩美芯片", "sup": "HXC 5,400", "res": "HXC 5,650", "tgt": "缓和今早A/港情绪!", "note": "有道+9%/贝壳+5%/京东+2.29%(注资追觅)/拼多多+1.81% 领涨金龙；MP 稀土飙近 14% 直接呼应昨日 A 股北方稀土主力净流入第一！"},
+      {"t": "布伦特 / WTI 原油 · 🛢️中东遇袭飙收 $93.87!", "p": "Brent $93.87 (+3.59%) · WTI $84.86 (+3.91%)", "dd": "两周新高", "sup": "$90.0 / $88.0", "res": "$95.0 / $98.0", "tgt": "今早油气高开不追高!", "note": "胡塞武装袭击沙特吉赞港/设施及伊拉克巴士拉油轮，推升油价并撑住能源股，但今早 A 股油气脉冲切忌追高！"},
+      {"t": "COMEX 黄金 / 白银 · 🥇探低 <$3,570 深V拉回!", "p": "COMEX 金 $3,615.8 (-0.55%) · 银 $41.76 (-1.29%)", "dd": "消费信心弱托底", "sup": "$3,600(金) / $41.0(银)", "res": "$3,680(金) / $43.2(银)", "tgt": "A股专属盯盛达资源(000603)!", "note": "消费信心暴跌至 92.2 压制美元 (-0.06%)，助黄金盘中深 V 拉回 $3,615.8；盛达资源严守 26.2–26.8 支撑不杀跌，等今晚 21:30 PCE！"},
+      {"t": "BTC-USD · 🚨跌破 $45,000 · 超 8 万人爆仓!", "p": "跌破 $45,000 (跌超 -2%)", "dd": "10Y破5%抽血", "sup": "$43,000 / $40,000", "res": "$46,500 / $50,000", "tgt": "观望等10Y回落5%下方", "note": "10Y 美债维持 5.01% 触发加密流动性挤压，24h 全网超 8 万人爆仓，继续空仓/轻仓观望不接飞刀。"},
+      {"t": "10Y美债 / 消费信心 · ⚖️油价与弱数据拔河!", "p": "10Y 5.01%–5.02% · 2Y 4.86% · 消费信心 92.2 (-10.2)", "dd": "通胀预期连降3月", "sup": "10Y 4.90%", "res": "10Y 5.10%", "tgt": "今晚21:30 GDP+核心PCE!", "note": "布油 $93.87 顶住 10Y 在 5.01%，但消费信心暴跌至 92.2 且 12m 通胀预期降至 5.4%，今晚 21:30 四大宏观数据定生死！"}
     ];
 
     
     const FED_2027_MATRIX = [
-      {"org": "🏛️ 美联储官方 SEP 点阵图 (12/09已落地)", "stance": "官方定调偏鹰", "tagCls": "t-down", "dec": "✅ 已+25bp (4.00-4.25%)", "y2027": "中值 4.6% (再加2次!)", "peak": "4.50%–4.75% (8人看4.875%)", "why": "2027 中值 4.6%、长期中性利率 3.4%；布油飙破 $93–$94 进一步强化市场对 1/26–27 连续加息的定价！"},
-      {"org": "📊 CME FedWatch & 10Y美债实时定价 (12/22 22:55)", "stance": "1月85% · 3月累加50bp 60.8%", "tagCls": "t-down", "dec": "🚨 10Y破5.01%", "y2027": "1月+25bp概率升至85%!", "peak": "10Y已站上5.01%–5.02%", "why": "胡塞袭击推升布油破 $93–$94，10Y 正式站上 5.01%（2Y 4.86%）；明晚 21:30 Q3 GDP+11月核心PCE 成终极风向标！"},
-      {"org": "🏔️ 大摩 Morgan Stanley (Mike Wilson)", "stance": "2027年底标普看8,700!", "tagCls": "t-up", "dec": "✅ 逢低买优质周期/AI", "y2027": "标普 2027 目标 8,700!", "peak": "4.25%–4.50%", "why": "Mike Wilson 最新明确喊出 2027 年底标普 8,700 点，建议逢回调积极增配优质周期股、AI 与半导体！"},
-      {"org": "🌊 花旗 Citi (Scott Chronert)", "stance": "6个月首提科技至超配!", "tagCls": "t-up", "dec": "✅ 估值压缩迎买点", "y2027": "科技估值消化后领跑", "peak": "4.50%–4.75%", "why": "Scott Chronert 6 个月来首次将美股科技板块上调至超配，认为半导体估值已大幅压缩，回调即布局良机。"},
-      {"org": "🏦 高盛 Goldman Sachs (研究部)", "stance": "2027标普总回报看18%", "tagCls": "t-warn", "dec": "✅ 盯明晚PCE定调", "y2027": "1月收官后看AI通缩回落", "peak": "4.25%–4.50%", "why": "高盛维持 2027 标普 18% 总回报预期，预计 2027 全球汽车利润增 20%，但强调短线先过明晚 PCE 大考。"},
-      {"org": "🦅 小摩 JPMorgan & 全球央行联动", "stance": "警惕油价+5%美债双压", "tagCls": "t-warn", "dec": "✅ 全球紧缩唯中国宽松", "y2027": "防1月+3月连续加息风险", "peak": "4.50%–4.75%", "why": "小摩提示 10Y 破 5% 压制美股估值扩张，但中国独享货币宽松+商务部反制倒逼纯国产设备替代，构筑 A 股独立结构机会！"}
+      {"org": "🏛️ 美联储官方 SEP 点阵图 (12/09已落地)", "stance": "官方定调偏鹰", "tagCls": "t-down", "dec": "✅ 已+25bp (4.00-4.25%)", "y2027": "中值 4.6% (再加2次!)", "peak": "4.50%–4.75% (8人看4.875%)", "why": "2027 中值 4.6%、长期中性利率 3.4%；布油收 $93.87 撑高通胀担忧，但 12 月消费信心暴跌至 92.2 限制过度紧缩预期！"},
+      {"org": "📊 CME FedWatch & 10Y美债收盘 (12/22官方)", "stance": "10Y 5.01% · 消费信心92.2", "tagCls": "t-down", "dec": "🚨 10Y 5.01%", "y2027": "1月+25bp 85% · 盯今晚PCE", "peak": "10Y 5.01%–5.02% / DXY-0.06%", "why": "油价飙涨 +3.59% 与消费信心骤降 10.2 点形成拉锯，今晚 21:30 Q3 GDP + 11 月核心 PCE 成终极风向标！"},
+      {"org": "🏔️ 大摩 Morgan Stanley (Mike Wilson)", "stance": "2027年底标普看8,700!", "tagCls": "t-up", "dec": "✅ 逢低买优质周期/AI", "y2027": "标普 2027 目标 8,700!", "peak": "4.25%–4.50%", "why": "Mike Wilson 明确喊出 2027 年底标普 8,700 点，消费/医药/金融护盘令道指几乎平盘验证广度轮动健康。"},
+      {"org": "🌊 花旗 Citi (Scott Chronert)", "stance": "6个月首提科技至超配!", "tagCls": "t-up", "dec": "✅ 估值压缩迎买点", "y2027": "科技估值消化后领跑", "peak": "4.50%–4.75%", "why": "花旗 6 个月来首次将科技股上调至超配，但标普降级 NVDA 至 AA- 负面令芯片短线仍需等 PCE 后再定。"},
+      {"org": "🏦 高盛 & 巴克莱机构调查 (12/22最新)", "stance": "73%看AI CapEx两年见顶", "tagCls": "t-warn", "dec": "✅ 盯今晚PCE定调", "y2027": "高盛2027总回报看18%", "peak": "4.25%–4.50%", "why": "巴克莱最新调查显示 73% 投资者预计 AI 基建 CapEx 将在 2 年内见顶，触发芯片估值再审视；高盛强调先过今晚 PCE！"},
+      {"org": "🦅 小摩 JPMorgan & 标普评级 (S&P)", "stance": "标普降NVDA至AA-负面!", "tagCls": "t-down", "dec": "✅ 全球紧缩唯中国宽松", "y2027": "警惕海外芯片合规/估值风险", "peak": "4.50%–4.75%", "why": "标普下调 NVDA 评级并发出进一步降级警告，而中概金龙逆势大涨 +1.24% 彰显中国宽松与国产替代独立行情！"}
     ];
     const INST_VIEWS = [
-      {"cat": "banks", "border": "var(--up)", "name": "🏔️ 大摩 (Morgan Stanley)", "who": "Mike Wilson · 美股策略组", "badge": "2027标普喊8,700! · 逢低买AI", "badgeCls": "t-up", "spx27": "2027年底标普目标 8,700 点!", "points": ["<b>🔥 最新重磅喊多</b>：Mike Wilson 明确预计 <b>标普 500 将在 2027 年底收于 8,700 点</b>，建议投资者「积极增配优质周期股，尤其是 AI 和半导体板块」！", "<b>轮动健康验证</b>：今夜芯片虽遭法案砸盘，但能源/医疗迅速接力托住道指翻红，印证市场广度正在改善。", "<b>实盘节奏</b>：盯标普 20 日线 (7,207) 支撑，等明晚 PCE 落地后再逢低布局。"]},
-      {"cat": "banks", "border": "var(--blue)", "name": "🌊 花旗 (Citigroup)", "who": "Scott Chronert · 美股策略组", "badge": "6个月首提科技至超配!", "badgeCls": "t-up", "spx27": "半导体估值压缩 → 超配科技", "points": ["<b>🔥 6 个月来首次上调科技股评级至超配</b>：花旗认为经历 2026 年下半年大幅回调后，半导体与科技估值风险已充分压缩。", "<b>芯片法案冲击评估</b>：短线出口管制引发 NVDA/MU/AMD 情绪杀跌，但中线 AI 资本开支周期未改。", "<b>A 股映射</b>：海外链承压而纯国产半导体设备反获政策替代催化，继续坚守零海外链铁律！"]},
-      {"cat": "banks", "border": "var(--orange)", "name": "🏛️ 伯恩斯坦 (Bernstein Research)", "who": "Stacy Rasgon · 半导体/中国电力组", "badge": "AVGO #1首选 · 华创+思源", "badgeCls": "t-blue", "spx27": "定制ASIC避风港 · GPU租赁2.17x", "points": ["<b>博通 AVGO ($575 #1 Top Pick) 抗跌验真</b>：周一收涨 +2.24%，在英伟达直面出口管制立法冲击下，定制 ASIC 仍是确定性最高硬件避风港。", "<b>英伟达商业模式背书</b>：测算 GPU 租赁回报可达直售的 2.17 倍，但短线需消化机构下调 2027 高端 GPU 出货量的冲击。", "<b>中国核心标的</b>：持续看好 <b>北方华创 (002371)</b> 与 <b>思源电气 (002028)</b>，恰为明早 A 股 10:30 后第①档低吸核心！"]},
-      {"cat": "banks", "border": "var(--orange)", "name": "🏦 高盛 (Goldman Sachs)", "who": "Jan Hatzius · 美股策略组", "badge": "盯明晚GDP+PCE · 油破$93", "badgeCls": "t-warn", "spx27": "2027总回报看18% · 汽车利润+20%", "points": ["<b>利率与油价警报</b>：布油飙破 $93–$94 把 10Y 顶上 5.01%、1 月加息概率升至 85%，明晚 21:30 <b>11 月核心 PCE</b> 将决定 3 月是否连加。", "<b>行业亮点</b>：高盛预计 2027 年全球汽车行业利润增长 20%，叠加吉利德血癌新药获批，资金向周期/医疗轮动。", "<b>黄金中线逻辑</b>：短线受 10Y 破 5% 压制测 $3,600，但地缘冲突+央行购金托底中线买盘。"]},
-      {"cat": "banks", "border": "var(--down)", "name": "🦅 小摩 (JPMorgan) & 芯片产业链", "who": "半导体研究组 · ASML 回应", "badge": "下调GPU出货 · DRAM过剩担忧", "badgeCls": "t-down", "spx27": "法案立法冲击 · 警惕短线波动", "points": ["<b>芯片法案落地冲击</b>：美国会通过《2026 出口管制现代化法案》送交特朗普，机构同步下调英伟达 2027 高端 GPU 出货量，叠加市场传 2027 DRAM 供过于求，闪迪 -7%/美光 -6%/AMD -5%/NVDA -4.8%！", "<b>阿斯麦 (ASML) 最新回应</b>：法案暂不影响公司运营，但恐加剧全球芯片供应链短缺。", "<b>中方强硬反制</b>：商务部盘后强烈反对并警告反制，直接倒逼中国本土设备加速替代！"]},
-      {"cat": "quant", "border": "var(--down)", "name": "⚡ 期权量化桌 & 波动率监测", "who": "Options Gamma · CTA · Vol-Control", "badge": "标普退守7,305 · 盯MA20(7,207)", "badgeCls": "t-warn", "spx27": "轮动暂停非崩盘 · 留30%现金", "points": ["<b>🎯 关键技术位锁定</b>：标普昨收 7,349 距 200 日线 (7,374) 仅一步之遥即遇芯片法案回踩至 <b>~7,305</b>；只要守住 <b>20 日线 (7,207)</b>，4 连阳趋势属「暂停」而非「破位」！", "<b>加密爆仓警报</b>：10Y 破 5.01% 触发 BTC 跌破 $45,000，24h 超 8 万人爆仓，高杠杆风险资产继续规避。", "<b>节前清淡波动</b>：周四美东 13:00 提前休市、周五圣诞休市，明晚 PCE 后切忌追高！"]},
-      {"cat": "quant", "border": "var(--down)", "name": "📰 Bloomberg 彭博 & 地缘突发", "who": "Bloomberg Markets · 中东追踪", "badge": "胡塞袭沙特/油轮 · 布油破$93!", "badgeCls": "t-down", "spx27": "明晚21:30 GDP+PCE四连发!", "points": ["<b>🛢️ 中东油轮遇袭升级</b>：胡塞武装宣称袭击沙特吉赞港与阿美设施，油轮遇袭蔓延至伊拉克巴士拉，布油大涨 +3%～4% 突破 <b>$93–$94</b>！", "<b>明晚 21:30 超级宏观夜</b>：美国 <b>Q3 GDP 终值 + 11 月核心 PCE + 耐用品订单 + 初请失业金</b> 四大重磅同时发布！", "<b>中美经贸</b>：商务部就美芯片出口管制法案发声反制，关注明早 A 股国产替代与油气双主线反应。"]},
-      {"cat": "quant", "border": "var(--orange)", "name": "🎙️ 科技巨头动态 & 争议风向", "who": "Anthropic · NVDA · 京东/追觅", "badge": "Anthropic限训争议 · 京东注资追觅", "badgeCls": "t-warn", "spx27": "AI治理博弈 · 消费科技并购", "points": ["<b>Anthropic “Declaude” 争议升级</b>：限制外部用户用 Claude 开展预训练研究遭英伟达官方、马斯克及 Yann LeCun 公开质疑，股价刚入纳指 100 即剧烈洗盘。", "<b>京东宣布向追觅科技注资</b>：国内智能硬件/清洁机器人龙头获巨头加持，呼应 A 股机器人中线景气。", "<b>医疗创新突破</b>：吉利德 78 亿美元收购迎来成果，新型血癌疗法获 FDA 批准，带动美股医疗防御走强。"]}
+      {"cat": "banks", "border": "var(--down)", "name": "🚨 标普全球评级 (S&P Global Ratings)", "who": "12/22 突发信用评级行动", "badge": "降NVDA至AA- · 展望负面!", "badgeCls": "t-down", "spx27": "警告存在进一步降级风险!", "points": ["<b>🔥 隔夜最重磅评级震动</b>：标普正式将英伟达长期发行人信用评级从 <b>AA 下调至 AA-</b>，并将评级展望定为<b>「负面」</b>，直言若出口管制与盈利集中度风险发酵，仍存在进一步降级可能！", "<b>CEO 应急机制曝光</b>：黄仁勋在 <i>NoPriors</i> 播客披露，英伟达与董事会已设立 <b>CEO 应急接班与临时运营团队</b>，叠加芯片出口法案拖累 NVDA 收跌 <b>-4.60%</b>。", "<b>A 股映射</b>：再次铁证海外英伟达 CPO/易中天必须继续零配置！"]},
+      {"cat": "banks", "border": "var(--up)", "name": "🏔️ 大摩 (Morgan Stanley)", "who": "Mike Wilson · 美股策略组", "badge": "2027标普喊8,700! · 道指平盘", "badgeCls": "t-up", "spx27": "2027年底标普目标 8,700 点!", "points": ["<b>中线多头锚</b>：Mike Wilson 维持 <b>2027 年底标普 8,700 点</b> 目标，建议逢低增配优质周期股与估值压缩后的核心科技。", "<b>广度轮动验真</b>：12/22 费半暴跌超 -4%，但沃尔玛/可口可乐 +2%、强生/礼来 +1.5%、Visa/Mastercard +2% 稳稳托住道指仅跌 <b>-0.04%</b>，标普稳守 <b>7,317</b>！", "<b>实盘节奏</b>：守住 20 日线 (7,207) 即为健康轮动，等今晚 PCE 落地再加仓。"]},
+      {"cat": "banks", "border": "var(--blue)", "name": "🌊 花旗 (Citigroup)", "who": "Scott Chronert · 美股策略组", "badge": "6个月首提科技至超配!", "badgeCls": "t-up", "spx27": "半导体估值压缩 → 超配科技", "points": ["<b>逆势看多科技中线</b>：花旗 6 个月来首次将美股科技板块上调至超配，认为半导体大幅回调后估值风险正逐步出清。", "<b>EDA 与芯片法案分化</b>：Cadence 暴跌 -13.86%、MRVL -9%、MU -6.22%，短线政策冲击需时间消化。", "<b>A 股映射</b>：海外 EDA/芯片受限反而给 <b>纯国产半导体设备（北方华创/长川/588780）</b> 创造黄金替代买点！"]},
+      {"cat": "banks", "border": "var(--orange)", "name": "🏛️ 伯恩斯坦 (Bernstein Research)", "who": "Stacy Rasgon · 半导体/中国电力组", "badge": "AVGO #1首选 · 华创+思源", "badgeCls": "t-blue", "spx27": "AVGO相对抗跌(-2%+) · 华创/思源", "points": ["<b>博通 AVGO ($575 #1 Top Pick) 相对抗跌</b>：在费半暴跌超 -4%、CDNS -13.86%、MRVL -9% 的血洗夜，博通仅跌 -2%+，定制 ASIC 避风港属性凸显！", "<b>中国核心标的</b>：持续看好 <b>北方华创 (002371)</b> 与 <b>思源电气 (002028)</b>，恰为今早 A 股 10:30 后第①档低吸核心！"]},
+      {"cat": "banks", "border": "var(--orange)", "name": "🏦 高盛 & 巴克莱 (GS / Barclays)", "who": "Jan Hatzius · 巴克莱机构调查", "badge": "73%看AI CapEx两年见顶!", "badgeCls": "t-warn", "spx27": "高盛2027看18% · 紧盯今晚PCE", "points": ["<b>⚠️ 巴克莱重磅调查</b>：高达 <b>73% 的受访机构投资者预计 AI 基础设施 CapEx 将在 2 年内见顶</b>，成为昨夜芯片股估值的深层压制力！", "<b>消费信心骤降对冲油价</b>：布油飙收 $93.87 (+3.59%)，但 12 月消费信心暴跌 10.2 点至 92.2、通胀预期降至 5.4%，高盛强调今晚 21:30 <b>11 月核心 PCE</b> 将最终定调 1 月与 3 月利率路径！"]},
+      {"cat": "quant", "border": "var(--down)", "name": "🛡️ METR AI 安全报告 & Anthropic 暴跌", "who": "METR 独立安全评测 · 12/22 突发", "badge": "ANT -7.17% · 861次攻击零报警!", "badgeCls": "t-down", "spx27": "重磅催化今日A股AI网安!", "points": ["<b>🚨 861 次模拟攻击零人工警报！</b>：非营利 AI 安全评测机构 <b>METR</b> 12/22 披露 Anthropic 内部 AI 代理监控存在严重失效漏洞，叠加“Declaude”限训抵制风波，Anthropic 暴跌 <b>-7.17%</b>！", "<b>🇨🇳 A 股 AI 网安直接催化</b>：昨日跌停潮洗盘的 <b>AI 网安中军（三六零 / 启明星辰）</b> 迎来最强基本面背书（仍守不追高纪律，紧盯今日能否提前缩量止跌）！"]},
+      {"cat": "quant", "border": "var(--up)", "name": "🇨🇳 中概金龙 & 美股稀土逆势狂飙!", "who": "HXC +1.24% · MP Materials +13.95%", "badge": "中国资产强力脱钩!", "badgeCls": "t-up", "spx27": "金龙5,492 · MP+13.95% · 京东+2.3%", "points": ["<b>🔥 中概金龙无视美芯片血洗大涨 +1.24% (5,492.01)</b>：有道 +9%+、贝壳 +5%+、<b>京东 +2.29%</b>（注资追觅科技）、拼多多 +1.81%、携程 +1.63%、网易 +1.39%！", "<b>🧲 稀土跨市场共振</b>：美股稀土龙头 <b>MP Materials 飙涨 +13.95%</b>，直接呼应昨日 A 股 <b>北方稀土</b> 主力净流入第一！", "<b>今早 A/港映射</b>：大幅缓和低开恐慌，港股科网有望借金龙止跌修复！"]},
+      {"cat": "quant", "border": "var(--orange)", "name": "📰 Bloomberg 彭博 & 今晚宏观核爆夜", "who": "Bloomberg Markets · 12/23 21:30 BJT", "badge": "今晚21:30 GDP+核心PCE四连发!", "badgeCls": "t-warn", "spx27": "黄金<$3,570深V · 留≥25%现金!", "points": ["<b>⏰ 今晚 21:30 BJT 终极四连发</b>：美国 <b>Q3 GDP 终值 + 11 月核心 PCE + 耐用品订单 + 初请失业金</b> 同步揭晓！", "<b>🥇 黄金深 V 验真</b>：COMEX 黄金盘中一度跌破 $3,570，但借消费信心暴跌与美元转弱 (-0.06%) 强力拉回收 <b>$3,615.8 (-0.55%)</b>；COMEX 白银收 <b>$41.76 (-1.29%)</b>。", "<b>节前休市提示</b>：明日周四 12/24 美股/港股均为半日市，周五 12/25 全天休市，务必留足 ≥25% 现金过今晚数据！"]}
     ];
     let activeInstFilter = 'all';
     function renderInstHub() {
@@ -1562,7 +1562,7 @@
     }
 
 
-    const CORE4_ASSETS = [{"key": "QQQ", "border": "var(--down)", "name": "📈 纳指 / QQQ · 芯片法案重挫回踩 7,300", "price": "纳指 -1.12%～-1.20% · 标普 ~7,305 (-0.60%) · 道指 +0.2%", "badge": "芯片重挫·守MA20", "badgeCls": "t-down", "sup": "SPX 7,207(MA20) / QQQ $650", "res": "SPX 7,374(MA200) / QQQ $674", "tech": "4连阳遇阻MA200 · 道指翻红", "keypoints": "美东周二 12/22 09:55 实时：国会通过芯片出口管制法案 + 机构下调英伟达 2027 出货量，<b>闪迪 -7%/美光 -6%/AMD -5%/英伟达 -4.8%/台积电 -4%</b> 拖累纳指跌超 1.1%，但能源与医疗托住道指翻红，属板块轮动暂停！", "fed": "布油飙破 <b>$93–$94</b> 把 <b>10Y 美债顶上 5.01%</b>、CME 1 月加息概率升至 <b>85%</b>；明晚周三 21:30 BJT <b>Q3 GDP + 11 月核心 PCE</b> 定生死！", "linked": "<b>A股</b>：明早海外 CPO/易中天继续避雷，但 <b>纯国产设备（北方华创/长川/588780）</b> 早盘随外盘低开砸坑+商务部反制反而是 10:30 后深V低吸买点！<br/><b>港股</b>：恒科料低开考验 3,550–3,580 支撑！", "action": "① 美股 PCE 落地前绝不急抄芯片；② <b>明早 A 股 09:30 绝不追高机器人（补跌概率 60–65%）与油气</b>，10:30 后缩量接纯国产设备与机器人第①档！"}, {"key": "BTC", "border": "var(--down)", "name": "₿ BTC · 比特币 (BTC-USD)", "price": "跌破 $45,000 (日内跌超 -2% · 超 8 万人爆仓)", "badge": "破$45k·爆仓潮", "badgeCls": "t-down", "sup": "$43,000 / $40,000", "res": "$46,500 / $50,000", "tech": "10Y破5%抽血 · 弱势寻底", "keypoints": "随着 <b>10Y 美债正式站上 5.01%</b>、CME 1 月加息概率升至 85%，比特币直线跌破 <b>$45,000</b> 心理关口，ETH 跌超 -3%，全网近 24 小时超 <b>8 万人爆仓</b>！", "fed": "在高油价（$93+）与 5% 以上美债收益率压制下，加密资产成为流动性收紧最先承压的风险资产，严禁左侧抄底。", "linked": "<b>港股合规通道</b>：华夏比特币ETF <code>03042.HK</code>、OSL集团 <code>00863.HK</code>（继续空仓观望）。", "action": "① 坚决空仓/轻仓观望，等明晚 PCE 落地且 10Y 回落 4.90% 下方 + BTC 重返 $48k 再评估！"}, {"key": "GOLD", "border": "var(--down)", "name": "🥇 现货黄金 (XAU/USD)", "price": "~$3,610 – $3,622 (-0.8%) · 承压测试 $3,600", "badge": "10Y破5%测$3,600", "badgeCls": "t-down", "sup": "$3,600 / $3,575", "res": "$3,680 / $3,750", "tech": "10Y 5.01% · 地缘托底", "keypoints": "10Y 美债站上 <b>5.01%</b> 压制无息黄金测试 <b>$3,600</b> 整数关口，但胡塞袭击沙特与伊拉克油轮令中东地缘骤然升温，避险买盘在 $3,580–$3,610 区域提供托底！", "fed": "短线锚定明晚 21:30 美国 11 月核心 PCE：数据若温和将触发 10Y 回落与黄金强势反抽。", "linked": "<b>A股</b>：黄金ETF <code>518880</code>、有色专属 <b>盛达资源 <code>000603</code></b>；<b>港股</b>：<b>招金矿业 <code>01818.HK</code></b>。", "action": "① 明早贵金属若随外盘微低开，<b>严禁在 $3,600 关口附近恐慌割肉</b>，守支撑静待明晚 PCE！"}, {"key": "SILVER", "border": "var(--down)", "name": "🥈 现货白银 (XAG/USD)", "price": "$41.47 (-1.30%) · 高利率压制回落", "badge": "盛达守26.2–26.8!", "badgeCls": "t-down", "sup": "$41.00 / $40.20", "res": "$43.20 / $44.50", "tech": "跟随黄金 · 等明晚PCE", "keypoints": "FXStreet 12/22 实盘显示现货白银回落 <b>-1.30% 至 $41.47/盎司</b>，受 10Y 破 5.01% 与科技/工业风险偏好回落双重压制。", "fed": "白银弹性大于黄金，明晚 21:30 PCE 若不超预期、10Y 回落 5% 下方，白银将率先反弹。", "linked": "<b>A股（有色金属唯一专属锁定！）</b>：<b>盛达资源 <code>000603</code></b>——严守 26.2–26.8 支撑带不杀跌！", "action": "① 明早 <b>盛达资源 (<code>000603</code>)</b> 料受白银 $41.47 拖累微低开，<b>绝不低位割肉</b>，守 26.2–26.8 等明晚 PCE 落地！"}];
+    const CORE4_ASSETS = [{"key": "QQQ", "border": "var(--down)", "name": "📈 纳指 / QQQ · 费半跌超-4%但标普稳守 7,317", "price": "纳指 24,746 (-1.08%) · 标普 7,317 (-0.42%) · 道指 -0.04%", "badge": "费半-4%·守7300", "badgeCls": "t-down", "sup": "SPX 7,207(MA20) / QQQ $650", "res": "SPX 7,374(MA200) / QQQ $674", "tech": "终结4连阳 · 消费医药托道指", "keypoints": "美东周二 12/22 官方收盘：芯片出口法案 + <b>标普降 NVDA 至 AA- 负面</b> + METR 报告致 Anthropic -7.17%，拖累 <b>费半 SOX 跌超 -4%、CDNS -13.86%、MRVL -9%、MU -6.22%、NVDA -4.60%</b>，但沃尔玛/可口可乐/强生/Visa/能源护盘令道指几乎平盘 (-0.04%)、标普稳守 7,317！", "fed": "布油飙收 <b>$93.87 (+3.59%)</b> 顶住 10Y 在 <b>5.01%</b>，但 12 月消费信心暴跌 10.2 点至 <b>92.2</b> 缓解利率恐慌；今晚周三 21:30 BJT <b>Q3 GDP + 11 月核心 PCE</b> 定生死！", "linked": "<b>A股</b>：海外 CPO/易中天继续零配置，但 <b>金龙 +1.24%</b> 托底情绪，<b>纯国产设备（北方华创/长川/588780）</b> 早盘低开砸坑即 10:30 后深 V 低吸买点！<br/><b>港股</b>：金龙 +1.24%（京东 +2.29%/拼多多 +1.81%）有望助恒科止跌修复！", "action": "① 今晚 PCE 落地前绝不急抄美股芯片；② <b>今早 A 股 09:30 绝不追高油气/稀土与机器人（补跌概率 60–65%）</b>，10:30 后缩量接纯国产设备与机器人第①档！"}, {"key": "BTC", "border": "var(--down)", "name": "₿ BTC · 比特币 (BTC-USD)", "price": "跌破 $45,000 (跌超 -2% · 超 8 万人爆仓)", "badge": "破$45k·爆仓潮", "badgeCls": "t-down", "sup": "$43,000 / $40,000", "res": "$46,500 / $50,000", "tech": "10Y破5%抽血 · 弱势寻底", "keypoints": "10Y 美债维持 <b>5.01%</b>、叠加科技股剧烈洗盘，比特币失守 <b>$45,000</b> 心理关口，ETH 跌超 -3%，全网近 24 小时超 <b>8 万人爆仓</b>！", "fed": "在高油价（$93.87）与 5% 以上美债收益率压制下，加密资产成为流动性收紧最先承压的风险资产，严禁左侧抄底。", "linked": "<b>港股合规通道</b>：华夏比特币ETF <code>03042.HK</code>、OSL集团 <code>00863.HK</code>（继续空仓观望）。", "action": "① 坚决空仓/轻仓观望，等今晚 PCE 落地且 10Y 回落 4.90% 下方 + BTC 重返 $48k 再评估！"}, {"key": "GOLD", "border": "var(--orange)", "name": "🥇 COMEX 黄金 (GC=F)", "price": "$3,615.8 (-0.55%) · 盘中探低 <$3,570 强力深V!", "badge": "探低深V·守$3,600", "badgeCls": "t-warn", "sup": "$3,600 / $3,570", "res": "$3,680 / $3,750", "tech": "长下影企稳 · 消费弱+地缘托底", "keypoints": "尽管 10Y 维持 5.01% 一度将黄金压破 <b>$3,570</b>，但美国 12 月消费信心暴跌至 <b>92.2</b> 压制美元 (-0.06%)，叠加上中东油轮遇袭避险，COMEX 黄金尾盘强力深 V 回升收 <b>$3,615.8 (-0.55%)</b>！", "fed": "短线锚定今晚 21:30 美国 11 月核心 PCE：数据若温和将触发 10Y 回落 5% 下方与黄金突破反抽。", "linked": "<b>A股</b>：黄金ETF <code>518880</code>、有色专属 <b>盛达资源 <code>000603</code></b>；<b>港股</b>：<b>招金矿业 <code>01818.HK</code></b>。", "action": "① 黄金长下影探底回升释放企稳信号，<b>严禁在 $3,600 附近恐慌割肉</b>，持股/守支撑静待今晚 PCE！"}, {"key": "SILVER", "border": "var(--down)", "name": "🥈 COMEX 白银 (SI=F)", "price": "$41.76 (-1.29%) · 现货 $41.39–$41.47", "badge": "盛达守26.2–26.8!", "badgeCls": "t-down", "sup": "$41.00 / $40.20", "res": "$43.20 / $44.50", "tech": "跟随黄金企稳 · 等今晚PCE", "keypoints": "COMEX 白银官方收报 <b>$41.76/盎司 (-1.29%)</b>（现货 $41.39–$41.47），受科技风险偏好回落与 10Y 5.01% 短线压制，但随黄金深 V 稳住 $41 关口上方。", "fed": "白银弹性大于黄金，今晚 21:30 PCE 若温和带动 10Y 回落，白银将率先领涨贵金属。", "linked": "<b>A股（有色金属唯一专属锁定！）</b>：<b>盛达资源 <code>000603</code></b>——严守 26.2–26.8 支撑带不杀跌！", "action": "① 今早 <b>盛达资源 (<code>000603</code>)</b> 借黄金深 V 企稳有望缩窄低开幅度，<b>绝不低位割肉</b>，守 26.2–26.8 等今晚 PCE 落地！"}];
     let activeCore4 = 'ALL';
     function renderCore4() {
       const el = document.getElementById('core4-grid');
@@ -1586,7 +1586,7 @@
             <div class="ios-row" style="padding:5px 0;"><div><b>🇨🇳🇭🇰 关联 A股/港股</b>：${a.linked}</div></div>
           </div>
           <div class="inset-box" style="margin-top:6px;background:var(--blue-bg);border:1px solid var(--blue);font-size:12px;color:var(--text-1);line-height:1.5;">
-            <b>⏰ 明早 (12/23) 操作指令</b>：${a.action}
+            <b>⏰ 今早 (12/23) 操作指令</b>：${a.action}
           </div>
         </div>`).join('');
     }
@@ -2898,64 +2898,64 @@ const Q1_PLAN_DATA = {"meta": {"title": "实盘20持仓精简优化版：10核�
 
     /* ====================== 🗓️ 美股日历推演（12月 → 2027.01 → 2027.02）· 每日美股收盘滚动更新 ====================== */
     const US_CAL_FORECAST = {
-      asof: '美东12/22 09:55实时 (BJT 22:55)',
-      base: '基准：美东12/22盘中 标普 ~7,305 (-0.60%) · 纳指 -1.12%～-1.20% · 道指翻红 +0.02%～+0.24% · 英伟达 -4.8%/美光 -6%/闪迪 -7% · 布油破 $93–$94 · 10Y 站上 5.01% · 金 ~$3,615 / 银 $41.47 / BTC 破 $45k！',
+      asof: '美东12/22官方收盘 (BJT 12/23 07:31早盘)',
+      base: '基准：美东12/22官方收盘 标普 7,317 (-0.42%) · 纳指 24,746 (-1.08%) · 道指 -0.04% · 费半跌超 -4% (NVDA-4.6%遭标普降AA-负面 / CDNS-13.9% / ANT-7.2%) · 中概金龙 +1.24% (5,492) · MP稀土 +13.95% · 布油 $93.87 (+3.59%) · COMEX金 $3,615.8 / 银 $41.76 / 10Y 5.01%！',
       detail: [
-        { d: '2026-12-22', wd: '周二(盘中实时)', title: '🚨 芯片出口管制法案 + 布油破 $93 突袭！纳指低开 -1.20% · 标普考验 7,300 关口！', bias: 'down', biasTxt: '芯片重挫·道指护盘', range: '7,230 – 7,340', ndx: '26,900–27,600 (QQQ $650–$666)',
+        { d: '2026-12-23', wd: '周三(🔥今晚GDP+PCE)', title: '🔥 本周超级宏观夜：今晚 21:30 美国 Q3 GDP 终值 + 11 月核心 PCE + 耐用品订单 + 初请失业金！', bias: 'flat', biasTxt: '四大宏观·定调1月加息', range: '7,200 – 7,390', ndx: '26,800–27,900 (QQQ $648–$674)',
           events: [
-            ['芯片法案', '💥 <b>美国会通过《2026 出口管制现代化法案》</b>送交特朗普 + 机构下调英伟达 2027 高端 GPU 出货量 + 传 DRAM 过剩 → <b>闪迪 -7%/美光 -6%/AMD -5%/NVDA -4.8%/TSM -4%</b>！'],
-            ['布油破$93', '🛢️ 胡塞武装袭击沙特与伊拉克油轮，<b>布油大涨 +3%～4% 突破 $93–$94</b>，能源+医疗(吉利德FDA获批)护盘道指翻红，但 <b>10Y 正式站上 5.01%</b>！'],
-            ['23:00 数据', '🇺🇸 今晚 23:00 BJT（美东 10:00）公布 12 月消费者信心指数（预期 102，前值 103.3）+ 美东 13:00 20年期美债拍卖。']
+            ['21:30 BJT', '🇺🇸 <b>今晚 21:30 BJT（美东 08:30）公布美国 11 月核心 PCE + Q3 GDP 终值 + 耐用品订单 + 初请失业金</b>四连发！当前 CME 1 月加息定价 <b>85%</b>、10Y 维持 <b>5.01%</b>！'],
+            ['消费信心弱', '📉 昨夜美国 12 月消费者信心暴跌 10.2 点至 <b>92.2</b>、12m 通胀预期连降 3 月至 <b>5.4%</b>，提前压低了 PCE 失控上冲的担忧！'],
+            ['芯片消化', '💥 隔夜标普降 NVDA 至 AA- 负面致费半跌超 -4%，观察今晚芯片板块是否借 PCE 企稳或继续轮动向消费/医药/能源。']
           ],
           sc: [
-            ['基准', 55, 'down', '芯片股承压拖累纳指收跌 -1.0%～-1.5%，但能源/医疗护盘令标普守住 7,260–7,310（20日线 7,207 上方），属轮动回踩非崩盘。'],
-            ['偏弱', 30, 'down', '若消费者信心偏弱或 20Y 美债拍卖遇冷推升 10Y 冲破 5.05%，标普回踩 7,210–7,240。'],
-            ['偏强', 15, 'up', '芯片盘中低开高走消化法案冲击，大摩 8,700 与花旗超配科技观点吸引抄底盘收窄跌幅。']
+            ['基准', 45, 'up', '核心 PCE 符合或低于预期，10Y 自 5.01% 回落，标普守 7,300 向上反抽 7,360–7,395。'],
+            ['震荡', 35, 'flat', '数据略粘但消费信心偏弱对冲，节前交投清淡，标普维持 7,240–7,340 窄幅换手。'],
+            ['偏弱', 20, 'down', 'PCE 超预期叠加油价 $93.87 推升 10Y 冲破 5.08%，标普回踩 7,150–7,210 黄金坑（分批低吸 QQQ/AVGO 窗口！）。']
           ],
-          plan: '<b>绝不在明晚 GDP+PCE 前急抄美股芯片！</b> 美股留足 25%–30% 现金；明早 A 股盯「机器人补跌(60–65%) → 红利/消费抗跌 → 10:30 后接纯国产设备」！',
-          watch: '标普7,300/7,207(MA20) · 10Y美债5.01% · 布油$93–94 · NVDA $130–135 · 23:00消费者信心',
-          risk: '若 10Y 美债有效突破 <b>5.08%</b>，成长股与加密将进一步承压。'
+          plan: '<b>看今晚 21:30 PCE 落地动作：</b> 数据温和则持股享圣诞修复；若砸盘回踩 7,200 下方，分批低吸 QQQ 与博通 AVGO！今早 A 股留足 ≥25% 现金过数据！',
+          watch: '今晚21:30 核心PCE+Q3 GDP · 10Y美债5.00%关口 · 标普7,300/7,207(MA20) · COMEX金($3,615.8)',
+          risk: '警惕高油价 ($93.87) 叠加热 PCE 触发 10Y 向 5.10% 冲锋。'
         },
-        { d: '2026-12-23', wd: '周三(🔥GDP+PCE)', title: '🔥 本周超级宏观夜：21:30 美国 Q3 GDP 终值 + 11 月核心 PCE + 耐用品订单 + 初请失业金！', bias: 'flat', biasTxt: '四大宏观·定调1月加息', range: '7,180 – 7,390', ndx: '26,800–27,900 (QQQ $648–$674)',
+        { d: '2026-12-24', wd: '周四(🎄平安夜半日)', title: '🎄 美股平安夜半日市（美东 13:00 提前收盘）· 圣诞老人行情传统窗口开启！', bias: 'up', biasTxt: '半日市·缩量偏暖', range: '7,250 – 7,410', ndx: '27,100–28,000 (QQQ $655–$677)',
           events: [
-            ['21:30 BJT', '🇺🇸 <b>美国 11 月核心 PCE + Q3 GDP 终值 + 耐用品订单 + 初请失业金</b>四连发！当前 CME 1 月加息定价已升至 <b>85%</b>、3 月累加 50bp 达 <b>60.8%</b>！'],
-            ['原油压制', '布油已破 <b>$93–$94</b> 推升通胀担忧，若 PCE 环比温和将触发 10Y 回落 5% 下方与圣诞反攻！']
+            ['半日市', '🎄 美股于 <b>美东 13:00（BJT 12/25 02:00）提前休市</b>，周五 12/25 美股/港股全天休市（A 股照常开市）；交投极度清淡，历史胜率偏多。'],
+            ['节前换手', '消化完 12/23 四大宏观数据后，机构多休假，市场进入传统圣诞老人行情（Santa Claus Rally）温和修复期。']
           ],
           sc: [
-            ['基准', 45, 'up', '核心 PCE 符合或低于预期，10Y 自 5.01% 回落，标普企稳反抽 7,350–7,390。'],
-            ['震荡', 35, 'flat', '数据略粘但节前清淡，标普维持 7,230–7,330 震荡消化。'],
-            ['偏弱', 20, 'down', 'PCE 超预期推升 10Y 破 5.08%，标普回踩 7,150–7,200 黄金坑（分批低吸 QQQ/AVGO 窗口！）。']
-          ],
-          plan: '<b>看明晚 21:30 PCE 落地动作：</b> 数据温和则持股享圣诞修复；若砸盘回踩 7,200 下方，分批低吸 QQQ 与博通 AVGO！',
-          watch: '21:30 美国11月核心PCE与Q3 GDP · 10Y美债5.00%关口 · 现货金($3,600) · 白银($41.0)',
-          risk: '警惕油价破 $93 叠加热 PCE 触发 10Y 向 5.10% 冲锋。'
-        },
-        { d: '2026-12-24', wd: '周四(🎄平安夜)', title: '🎄 美股平安夜半日市（美东 13:00 提前收盘）· 圣诞老人行情传统窗口开启！', bias: 'up', biasTxt: '半日市·缩量偏暖', range: '7,240 – 7,410', ndx: '27,100–28,000 (QQQ $655–$677)',
-          events: [
-            ['半日市', '🎄 美股于 <b>美东 13:00（BJT 12/25 02:00）提前休市</b>，周五 12/25 全天休市；成交极度清淡，历史胜率偏多。'],
-            ['下周预警', '休市归来后进入 <b>12/28–12/30 年末税损收割（Tax-Loss Selling）窗口</b>（35%概率最后一砸买点）。']
-          ],
-          sc: [
-            ['基准', 60, 'up', '消化 PCE 后缩量温和收阳，开启传统圣诞老人行情窗口。'],
+            ['基准', 60, 'up', '消化 PCE 后缩量温和收阳，标普稳站 7,330–7,410 开启圣诞行情。'],
             ['震荡', 30, 'flat', '平盘窄幅波动，资金休假观望。'],
             ['偏弱', 10, 'down', '清淡盘面偶发获利回吐。']
           ],
-          plan: '<b>清淡半日市不折腾：</b> 保留 25%–30% 现金防 12/28–30 税损回踩，其余仓位安心过节。',
-          watch: '半日市收盘站位 · 10Y美债 · 下周12/28税损窗口',
-          risk: '周五 12/25 美股/港股休市，A股照常开市。'
+          plan: '<b>清淡半日市不折腾：</b> 保留 25%–30% 现金防下周 12/28–30 税损回踩，其余仓位安心过节。',
+          watch: '半日市收盘站位 · 10Y美债 · 港股半日市表现',
+          risk: '周五 12/25 美股/港股全天休市，A股照常开市。'
+        },
+        { d: '2026-12-28', wd: '下周一(🎯税损窗)', title: '🎯 圣诞后复市：进入年末税损收割（Tax-Loss Selling）与橱窗粉饰博弈窗！', bias: 'flat', biasTxt: '税损博弈·防闪砸买点', range: '7,200 – 7,420', ndx: '27,000–28,100 (QQQ $652–$680)',
+          events: [
+            ['税损窗口', '📅 12/28–12/30 为美股年度最后 3 个税损收割关键窗口，弱势股/亏损股易遭机构清仓砸盘，形成年底最后一次「黄金坑低吸机会」(35% 概率)！'],
+            ['橱窗粉饰', '强势龙头（消费/能源/AVGO/黄金）有望获基金年末粉饰橱窗（Window Dressing）支撑，结构强分化。']
+          ],
+          sc: [
+            ['基准', 50, 'up', '节后复市温和震荡偏强，圣诞老人行情延续，标普尝试再攻 200 日线 (7,374)。'],
+            ['震荡', 30, 'flat', '清淡盘面结构分化，税损抛压与橱窗买盘相互抵消。'],
+            ['偏弱', 20, 'down', '清淡流动性下出现税损集中砸盘回踩 7,180–7,220，为 1/04 开门红前最后买点！']
+          ],
+          plan: '<b>逢急跌用预留现金接 1/04 开门红筹码：</b> 若 12/28–30 出现无利空税损急砸，分批低吸 QQQ / AVGO 与核心资产！',
+          watch: '标普 7,374(MA200) / 7,207(MA20) · 税损清仓盘力度 · 10Y美债',
+          risk: '年末交投极清淡易放大单日振幅，严禁加杠杆追高。'
         }
       ],
       months: [
-        { key: '2026-12', label: '12月', tag: '破5%大考·仅剩6.5日', tone: 'flat',
-          title: '12月：标普 4 连阳抵 7,349 后遇芯片法案+布油破$93回踩 7,305 → 盯 12/23 GDP+PCE 与 12/28–30 税损窗',
+        { key: '2026-12', label: '12月', tag: '仅剩5.5日·盯今晚PCE', tone: 'flat',
+          title: '12月：标普 4 连阳后 12/22 遇费半-4%/标普降NVDA回踩守 7,317 (-0.42%) → 盯今晚 GDP+PCE 与 12/28–30 税损窗',
           range: '7,180 – 7,420', pos: '65%–70% · 留30%现金',
-          theme: 'AI ASIC (AVGO) + 能源/医疗防御轮动 + 逢低布局 2027 优质周期/AI + 黄金白银等 PCE 企稳',
-          risk: '芯片出口管制升级；布油破 $93 推升 10Y 破 5.01%；12/23 GDP+PCE；12/28–30 税损抛压',
+          theme: 'AI ASIC (AVGO) + 消费/医药/能源防御轮动 + 中概金龙/稀土脱钩走强 + 黄金深V等 PCE 企稳',
+          risk: '标普降 NVDA 评级后续影响；布油 $93.87 推升 10Y 5.01%；今晚 12/23 GDP+PCE；12/28–30 税损抛压',
           weeks: [
             ['第1周 12/01–12/04', 'past', '实际：SOX 破万点后遭 NVDA 延报 10-Q 暴击，标普收 7,297 (-1.47%)'],
             ['第2周 12/07–12/11', 'past', '实际：周三 FOMC 4.6%点阵图深V → 周四 CPI+Nscale 暴跌 -2.91% → 周五博通+8.7%/油价跌6%止跌收 7,066 (+0.28%)'],
             ['第3周 12/14–12/18', 'past', '实际：周初探底破 6,910 后绝地三连阳，欧英日加息与四巫日平稳过关，标普周五飙收 7,301 (+1.46%)！'],
-            ['第4周 12/21–12/25', 'flat', '本周：周一 4 连阳收 7,349 → 周二芯片法案+布油破$93 致纳指-1.2%/标普退守7,305 → 盯 12/23 GDP+PCE & 12/24 半日市！'],
+            ['第4周 12/21–12/25', 'flat', '本周：周一 4 连阳收 7,349 → 周二费半-4%(NVDA遭标普降AA-)但标普稳守7,317(-0.42%)/金龙+1.24% → 盯今晚 12/23 GDP+PCE & 明晚半日市！'],
             ['第5周 12/28–12/31', 'flat', '圣诞老人行情窗 + 12/28–30 年末税损卖盘（35%概率最后一砸买点），冲高锁盈防 2027 Q1 加息周期！']
           ] },
         { key: '2027-01', label: '2027年1月', tag: '开门冲高·月末大考', tone: 'flat',
@@ -2998,13 +2998,13 @@ const Q1_PLAN_DATA = {"meta": {"title": "实盘20持仓精简优化版：10核�
         '2026-12-17': { b: 'past', a: 3.19, ev: '标普暴飙+3.2%' },
         '2026-12-18': { b: 'past', a: 1.46, ev: '三连阳收7301' },
         '2026-12-21': { b: 'past', a: 0.65, ev: '4连阳7349/ANT深V', n: '美东周一官方收涨+0.65%报7,349点(4连阳紧贴200日线)，纳指+0.52%、道指+0.45%；固态电池/锂矿/谷歌Gemini Helium领涨；Anthropic入纳100首日盘中暴跌近-12%后深V收跌超4%；中概金龙-0.12%(小鹏+8.99%/禾赛+8.72%)！' },
-        '2026-12-22': { b: 'det', p: 'flat', ev: 'PCE前夜', n: '明日公布 11 月 PCE 通胀，市场提前缩量观望，防御板块与黄金占优。' },
-        '2026-12-23': { b: 'det', p: 'up', ev: '11月PCE', n: 'BEA 官方日程 08:30 EST 公布美国 11 月 PCE 通胀（美联储最看重指标）！能源回落助力数据温和，点燃节前反弹。' },
+        '2026-12-22': { b: 'past', a: -0.42, ev: '费半-4%/金龙+1.2%', n: '美东周二官方收盘：标普 7,317 (-0.42%)、纳指 24,746 (-1.08%)、道指 -0.04%！芯片法案+标普降 NVDA 至 AA- 负面致费半跌超 -4%(CDNS-13.86%/MRVL-9%/MU-6.22%/NVDA-4.60%)，METR 报告致 Anthropic -7.17%；但消费/医药/金融护盘、12月消费信心暴跌至 92.2、布油收 $93.87(+3.59%)、MP 稀土 +13.95%、中概金龙逆势大涨 +1.24% (5,492.01)！' },
+        '2026-12-23': { b: 'det', p: 'flat', ev: '🔥GDP+PCE', n: '今晚 21:30 BJT（美东 08:30）公布美国 11 月核心 PCE + Q3 GDP 终值 + 耐用品订单 + 初请失业金四连发！定调 1 月加息与圣诞行情！' },
         '2026-12-24': { b: 'det', p: 'up', ev: '平安夜半日', n: '美股提前于美东 13:00 收盘（半日市），历史上圣诞老人行情（Santa Claus Rally）正式拉开序幕！' },
         '2026-12-25': { b: 'off', ev: '圣诞休市', n: '圣诞节（Christmas Day），纽交所/纳斯达克全天休市。' },
-        '2026-12-28': { b: 'up', ev: '圣诞行情', n: '圣诞后复市，交投清淡但多头占优，中小盘与 AI 硬件延续年底修复。' },
-        '2026-12-29': { b: 'up', ev: '圣诞行情', n: '基金年末粉饰橱窗（Window Dressing），强势龙头（AVGO/MU/黄金）惯性冲高。' },
-        '2026-12-30': { b: 'flat', ev: '🎯坑②税损尾声', n: '🎯 美股窗口②（概率20%）：年末税务亏损收割（Tax-Loss Selling）最后抛压 + 节假清淡闪崩，若急跌回踩支撑即为 1/04 开门红前最后一次低吸机会！' },
+        '2026-12-28': { b: 'det', p: 'flat', ev: '🎯税损窗启', n: '圣诞后复市，进入 12/28–30 年末税损收割与基金橱窗粉饰博弈期，防清淡盘面闪砸买点！' },
+        '2026-12-29': { b: 'up', ev: '圣诞行情', n: '基金年末粉饰橱窗（Window Dressing），强势龙头（AVGO/消费/能源/黄金）惯性冲高。' },
+        '2026-12-30': { b: 'flat', ev: '🎯坑②税损尾声', n: '🎯 美股窗口②（概率35%）：年末税务亏损收割（Tax-Loss Selling）最后抛压 + 节假清淡闪崩，若急跌回踩支撑即为 1/04 开门红前最后一次低吸机会！' },
         '2026-12-31': { b: 'up', ev: '年末收官', n: '2026 年美股最后一个交易日（全天正常交易），大概率温和收阳迎 2027！' },
         '2027-01-01': { b: 'off', ev: '元旦休市', n: '元旦（New Year Day），美股全天休市。' },
         '2027-01-04': { b: 'up', ev: '开门红', n: '2027 首个交易日，新年养老金配置 + 税损卖盘回补（January Effect），开门红概率高！' },
