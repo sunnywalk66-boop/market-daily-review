@@ -561,6 +561,23 @@ def main():
         if isinstance(data.get("calendar_meta"), dict):
             data["calendar_meta"]["updated"] = now_label
 
+    # 5-source capital-flow cross-validation (同花顺 + 通达信 + 腾讯 + 东财 + 新浪)
+    try:
+        from capital_flow_multi import analyze_stocks_multi_source
+        cf_targets = []
+        seen_cf = set()
+        for grp_name in ("holding_keep", "holding_sell", "rec_domestic"):
+            for s in data.get("full_portfolio", []):
+                if s.get("group") == grp_name and s.get("market") in ("sh", "sz") and s["code"] not in seen_cf:
+                    seen_cf.add(s["code"])
+                    cf_targets.append((s["code"], s["name"]))
+        if cf_targets:
+            cf_report = analyze_stocks_multi_source(cf_targets[:18], date_str=latest_date, include_em=True)
+            data["capital_flow_multi"] = cf_report
+            print(f"[INFO] 五源资金面交叉验证完成: {len(cf_report.get('stocks', []))} 只标的 ({', '.join(cf_report.get('sources', []))})")
+    except Exception as exc:
+        print(f"[WARN] 五源资金面交叉验证跳过: {exc}")
+
     print(f"[INFO] 更新完成 核心{updated_core}/{len(core_stocks)} | 全量{n_full}标的 {updated_full}/{n_full} ({now_label})")
     print(f"[INFO] 核心{n_c5}股 {avg_c5:+.2f}% | 精选{n_etf}ETF {avg_etf:+.2f}% | 现持仓{n_hold}股 {avg_hold:+.2f}% | 异动{len(anomalies)}条")
     for a in anomalies:
