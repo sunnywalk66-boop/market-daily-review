@@ -332,7 +332,6 @@
         <a href="#s-index" class="chip">📊创指-3.40%</a>
         <a href="#s-4beacons" class="chip">🧭四大风向标</a>
         <a href="#s-top20" class="chip">🏆主力雷达</a>
-        <a href="#s-teach" class="chip" style="background:var(--up-bg);color:var(--up);">🎓价格行为学</a>
       </div>
     </div>
   </header>
@@ -1386,92 +1385,6 @@
 
         <div style="font-size:10.5px;color:var(--muted);text-align:center;margin-bottom:4px;">推演为概率情景，非投资建议；节假日/会议日期标「预计」者以官方公告为准。</div>
       </section>
-
-      <!-- 九、每日中长线系统教学：价格行为学（Price Action）+ 每日2只真实股票K线案例 + 交互测验 -->
-      <section id="s-teach">
-        <div class="sec-header">
-          <div class="sec-eyebrow">PRICE ACTION ACADEMY · 价格行为学 + 每日2例裸K实战 · 2026-12-15 实盘更新</div>
-          <h2 class="sec-h2">🎓 价格行为学教学 &amp; 实战裸K拆解（12/15 实盘版）</h2>
-        </div>
-
-        <!-- A. 价格行为学（Al Brooks 体系）4大核心铁律 -->
-        <div class="card" style="margin-bottom:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-            <strong style="font-size:15px;">📖 价格行为学（Price Action）小白必懂 4 条铁律</strong>
-            <span class="tag t-blue">不靠滞后指标 · 直读机构裸K语言</span>
-          </div>
-          <div class="grid cols-2">
-            <div class="inset-box">
-              <div style="font-weight:700;font-size:13px;margin-bottom:4px;" class="up">1. 实体看力度，影线看拒绝，收盘定胜负</div>
-              <div style="font-size:12.5px;color:var(--text-2);"><b>趋势棒（Trend Bar）</b>：实体占振幅 &gt;60%、收盘在最高/最低附近，代表一方碾压；<b>十字星（Doji）</b>：实体 &lt;20%，代表多空暂时休战、市场进入观望蓄势。</div>
-            </div>
-            <div class="inset-box">
-              <div style="font-weight:700;font-size:13px;margin-bottom:4px;" class="blue">2. 上下文（Context）决定单根K线生死</div>
-              <div style="font-size:12.5px;color:var(--text-2);">同样一根十字星：出现在<b>连续大涨高位</b>是见顶预警；出现在<b>放量大阳刚突破 MA20 的次日且守住均线</b>，就是经典的<b>「空中加油 / 牛旗蓄势（Bull Flag）」</b>！</div>
-            </div>
-            <div class="inset-box">
-              <div style="font-weight:700;font-size:13px;margin-bottom:4px;color:var(--orange);">3. 突破后必看「跟进K线（Follow-Through）」</div>
-              <div style="font-size:12.5px;color:var(--text-2);">突破次日收<b>强阳</b>＝主升确立；收<b>缩量十字星守均线</b>＝等第3根破高点触发买点；收<b>放量光脚大阴线砸穿均线</b>＝<b>假突破/高开派发（Failed Breakout）</b>！</div>
-            </div>
-            <div class="inset-box">
-              <div style="font-weight:700;font-size:13px;margin-bottom:4px;" class="down">4. 强劲反转棒后必防「第二腿（Second Leg）」</div>
-              <div style="font-size:12.5px;color:var(--text-2);">当股票高开收出<b>放巨量光脚大阴线</b>时，次日往往还有一波惯性下探测试支撑（第二腿）；绝不在大阴线尾盘或次日第一跌接飞刀，必须等<b>缩量止跌信号棒</b>！</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- B. 每日2只真实股票K线价格行为学实战拆解（12/14真实收盘） -->
-        <div class="card" style="margin-bottom:12px;border:1.5px solid var(--blue);">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-            <strong id="pa-title" style="font-size:15.5px;">🔥 案例1：盛达资源 (000603 · 12/14) · 急洗踩26.26黄金坑反攻+2.16%</strong>
-            <span id="pa-meta" class="mono muted" style="font-size:12px;"></span>
-          </div>
-          <div id="pa-tabs" class="chip-scroller" style="padding:0 0 10px;">
-            <button onclick="selectPaCase(0)" id="pa-btn-0" class="chip active">🔥 案例1：盛达资源(踩26.26反攻+2.16%!)</button>
-            <button onclick="selectPaCase(1)" id="pa-btn-1" class="chip">🎯 案例2：瑞芯微(精准踩MA20翻红+0.97%!)</button>
-          </div>
-          <div class="chart-box"><canvas id="paCanvas"></canvas></div>
-          <div class="grid cols-2" style="margin-top:10px;">
-            <div class="inset-box">
-              <div style="font-weight:700;font-size:12.5px;margin-bottom:4px;" class="blue">🔍 今日裸K解剖 &amp; 上下文位置</div>
-              <div id="pa-context" style="font-size:12.5px;color:var(--text-2);"></div>
-            </div>
-            <div class="inset-box">
-              <div style="font-weight:700;font-size:12.5px;margin-bottom:4px;" class="up">🎯 机构意图 &amp; 明日价格行为学剧本</div>
-              <div id="pa-plan" style="font-size:12.5px;color:var(--text-2);"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- C. B浪底背驰图解 + 今日2道价格行为学测验（12/14 实盘） -->
-        <div class="grid split-7-5">
-          <div class="card">
-            <strong style="display:block;font-size:14.5px;margin-bottom:8px;">📐 附：B浪底背驰与深V结构图解（创业板指 · 12/14更新）</strong>
-            <div class="chart-box"><canvas id="teachCanvas"></canvas></div>
-            <div style="font-size:12.5px;color:var(--text-2);margin-top:10px;">
-              <b>四大理论融合</b>：波浪+缠论看 2188 日线 MACD 底背驰（A浪衰竭起爆），叠加价格行为学看今日（12/14）创业板午后一度砸绿至 2,303 后强力深 V 收红 <b>2,322.64 (+0.25%)</b>，牢守前期上升结构，明日盯 10:00 经济数据落地后放量突破前高！</div>
-          </div>
-
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <strong style="font-size:15px;">✍️ 今日2道价格行为学测验（12/14 实盘）</strong>
-              <span id="quiz-score" class="tag t-blue mono">得分 0 / 2</span>
-            </div>
-            <div class="inset-box" style="margin-bottom:10px;">
-              <div style="font-weight:700;font-size:13px;">题1（瑞芯微 12/14 均线信号棒）：此前冲高后连续急跌 3 天，今日最低探 210.33 精准触及 MA20 (212.64) 后缩量翻红收 213.37 (+0.97%)，正确应对是？</div>
-              <button onclick="answerQuiz(1,'A')" class="quiz-btn">A. 严守「第二腿落地 + MA20 止跌信号棒」纪律：前 3 天下跌中继不接半山腰飞刀，今日踩稳 MA20 收阳后分批右侧试仓，以 208 为防守线</button>
-              <button onclick="answerQuiz(1,'B')" class="quiz-btn">B. 只要跌了就是便宜，第一天大阴线就满仓抄底，跌破均线也不设止损死扛</button>
-              <div id="q1-fb" class="hidden" style="margin-top:8px;padding:8px 10px;border-radius:10px;font-size:12.5px;"></div>
-            </div>
-            <div class="inset-box">
-              <div style="font-weight:700;font-size:13px;">题2（高位退潮股 12/14 避雷实战）：前期连续大涨的高位连板股今日开盘后放量砸盘大跌 -7%～-9%（如华胜天成/四川长虹，主力净出超 6 亿），正确应对是？</div>
-              <button onclick="answerQuiz(2,'A')" class="quiz-btn">A. 觉得跌了 8% 很便宜，盘中直接重仓抄底博明天反包涨停</button>
-              <button onclick="answerQuiz(2,'B')" class="quiz-btn">B. 严格尊重高位放量空头趋势棒（Bear Breakout Bar）与「第二腿惯性」：坚决不接飞刀，等后续缩量企稳阳棒出现后再评估！</button>
-              <div id="q2-fb" class="hidden" style="margin-top:8px;padding:8px 10px;border-radius:10px;font-size:12.5px;"></div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
 
     <footer>免责声明：本复盘终端仅供投资学习与研究参考，不构成任何具体证券买卖承诺。股市有风险，入市需严守风控纪律。</footer>
@@ -2363,59 +2276,112 @@ const Q1_PLAN_DATA = {"meta": {"title": "实盘20持仓精简优化版：10核�
         selectStock(activeStockIdx);
         drawCumVolChart();
         drawKlineChart('hstechCanvas', CN_INDICES.HSTECH, true, 'DIF抬高 ↗ 底背离萌芽');
-        selectPaCase(activePaIdx);
         drawQ1Donut();
-        drawKlineChart('teachCanvas', CN_INDICES.CYB, true, 'DIF抬高 ↗ 日线底背驰');
       }
     }
 
     /* ====================== 🗓️ 日历推演（12月 → 2027.01 → 2027.02年前）· 每日收盘滚动更新 ====================== */
     const CAL_FORECAST = {
-      asof: '2026-12-23 08:42 早盘纠偏滚动',
+      asof: '2026-12-23 08:54 早盘深度细化版',
       base: '基准：沪指 12/22 收 3,603.06 (-0.58%) · 创指 -3.40% (2,284.84) · 科创50 -3.73% · 510300 爆量 195.6 亿护盘 · 情绪 28 分冰点 · 隔夜美股费半跌超 -4%(标普降 NVDA AA- 负面) 但中概金龙 +1.24% · 12月仅剩最后 7 个交易日：继续磨底筑底 (50%) + 防挖大坑 (40%)！',
       detail: [
-        { d: '2026-12-23', wd: '周三(今日)', title: '🔥 冰点次日：防机器人补跌 (60–65%) + 缩量磨底，今晚 21:30 美国核心 PCE！', bias: 'flat', biasTxt: '防补跌·缩量磨底', range: '3,555 – 3,620', vol: '1.15–1.30万亿',
+        { d: '2026-12-23', wd: '周三(今日)', title: '🔥 冰点次日全维剧本：防「早盘诱多反抽→继续下跌」+ 机器人补跌 (60–65%) + 今晚 21:30 美 PCE！', bias: 'flat', biasTxt: '防诱多补跌·缩量磨底', range: '3,555 – 3,620', vol: '1.15–1.30万亿',
           events: [
             ['隔夜外盘', '🇺🇸 隔夜费半 SOX 跌超 -4%、标普降 NVDA 至 AA- 负面，但 <b>中概金龙逆势大涨 +1.24% (5,492) + MP 稀土 +13.95% + 黄金深V回升</b>，缓和早盘恐慌！'],
             ['补跌跷跷板', '🤖 <b>机器人补跌概率 60%–65%</b>；若早盘补跌，资金切向 <b>红利(70–75%)/消费(65–70%)/六张网(55–60%)</b>；Anthropic 861 次攻击零报警催化 AI 网安（不追高，盯止跌）。'],
             ['今晚21:30', '🇺🇸 <b>今晚 21:30 BJT 美国 Q3 GDP 终值 + 11 月核心 PCE 四连发</b>，10Y 美债仍在 5.01%，内资午后大概率主动控仓避险！']
           ],
-          sc: [
-            ['基准(磨底)', 55, 'flat', '早盘借金龙抗跌但机器人如期分歧/补跌 (-2%～-5%)，红利/消费/油气稀土托住沪指 3,560–3,590；午后量能缩至 1.25 万亿内弱势磨底，纯国产设备砸坑后小幅探底回升。'],
-            ['偏弱(挖坑)', 30, 'down', 'PCE 前避险叠加机器人高标补跌与双创惯性杀跌，沪指击穿 3,560 探 3,535–3,555 提前试探坑位（切忌恐慌割肉，也别一把打满！）。'],
-            ['偏强(弱转强)', 15, 'up', '机器人拒绝补跌弱转强带动科技超跌反抽，但节前缺量冲高 3,625+ 极易遇抛压回落！']
+          intraday: [
+            ['09:15–09:25', '竞价定调', '看 3 个锚：① <b>沪指</b> 借金龙 +1.24% 料微低开或平开（3,590–3,605）；② <b>油气/稀土（北方稀土）</b> 竞价高开溢价；③ <b>人形机器人高标</b> 是继续一字抢筹还是明显低开核按钮（决定今日补跌节奏）！'],
+            ['09:30–10:15', '🚨高危诱多窗!', '<b>重点严防「早盘缩量诱多反抽 → 遇阻回落继续下跌」（概率 45%！）</b>：冰点次日+金龙大涨极易诱导抄底盘在 09:30–10:00 急拉一波（沪指冲 3,615–3,625、机器人/超跌科技脉冲翻红），若 <b>量能不济（首半小时低于 4,500 亿）或机器人冲高换手暴增滞涨</b>，10:15 后极易掉头向下破早盘低点继续杀跌！'],
+            ['10:30–11:30', '真伪分水岭', '如果早盘是诱多冲高回落，10:30 后将进入 <b>真正的情绪释放与机器人补跌落地期</b>；观察 <b>510300 护盘是否接力</b>、以及 <b>北方华创/长川/588780</b> 是否砸出带下影线的缩量承接！'],
+            ['13:00–14:30', '午后第①档窗', '若全天维持缩量磨底（预计 1.2 万亿内）且沪指守住 3,560–3,580，午后 <b>13:30–14:30</b> 才是相对安全的第①档小仓试接点（仅用 15%–20% 现金）；若放量跌破 3,560 则果断收手等坑！'],
+            ['14:30–15:00', '尾盘避险博弈', '因今晚 21:30 有美国核心 PCE + Q3 GDP 四连发，尾盘容易出现 <b>隔夜避险小幅回落</b>，切忌尾盘情绪化追高！']
           ],
-          plan: '<b>周三铁律：只做 10:30 后急跌低吸第①档 (仅用 15%–20% 现金，绝不打满！)</b> ① 严禁 09:30 追高油气/稀土/3板消费/机器人；② 10:30 后若 <b>北方华创 (520–530) / 长川 (198–206) / 精测 (116–120) / 588780 (0.698–0.710)</b> 与 <b>机器人(踩5日线)</b> 急跌缩量，小仓试接；③ 死守 <b>25%–30% 压箱底现金</b> 防今晚 PCE 与下周 12/28–30 挖大坑！',
-          watch: '机器人早盘补跌幅度 · 510300护盘力度 · 北方华创(520-530) · 长川科技(198-206) · 588780(0.698-0.710) · 今晚21:30美PCE',
-          risk: '切忌因盘中反抽就满仓追入！最后 7 个交易日仍有 40% 概率再挖一个更深的坑。'
+          traps: [
+            ['🚨 早盘诱多反抽→继续下跌陷阱', '45% 高发', 't-down', '<b>盘口特征</b>：09:30–10:00 借中概金龙 +1.24% 脉冲拉红，但 <b>黄线（小盘）始终压在白线（权重）下方</b>、涨停家数不足 25 家、机器人前排冲高 +4%～+6% 封板无力且放巨量分歧 → <b>典型诱多派发！</b><br/><b>应对</b>：冲高时绝不追买，反而可借脉冲对短线仓位做 1/3 倒 T 降本，耐心等 10:30 后回落破均价线再看承接！'],
+            ['⚠️ 外盘利好高开脉冲陷阱', '60% 兑现', 't-warn', '<b>盘口特征</b>：受布油 $93.87、MP 稀土 +13.95% 刺激，三桶油/油气/稀土/3板消费早盘高开 +3%～+5%，缺乏接力资金迅速高开低走。<br/><b>应对</b>：09:30 一律只看不追，把油气/红利当情绪风向标而非追高标的！'],
+            ['🔪 假止跌接飞刀陷阱（网安/CPO）', '55% 风险', 't-down', '<b>盘口特征</b>：AI 网安受 Anthropic 861 次攻击零报警消息刺激早盘高开或脉冲反抽，但昨日跌停套牢盘沉重；海外 CPO 更是受费半 -4% 与标普降 NVDA 至 AA- 持续压制。<br/><b>应对</b>：海外 CPO 坚决零配置；AI 网安不追首日反抽，等缩量企稳阳线再看！']
+          ],
+          rotation: [
+            ['🛡️ 央企红利 / 银行电力', '避险主承接 (70–75%)', 't-up', '若早盘诱多失败+机器人补跌，国家队 510300 与防御资金将继续托底红利。'],
+            ['🛒 大消费 / 低位食品', '抗跌跷跷板 (65–70%)', 't-up', '防 3 板高标分歧，资金更偏爱低位补涨（三只松鼠 18.0–18.6）与港股科网消费修复。'],
+            ['🤖 人形机器人', '早盘防诱多补跌 (60–65%)', 't-down', '昨日冰点逆势吸金 +54 亿，今早若冲高无力极易诱多杀跌，只等踩 5 日线 (-3%～-5%) 再接！'],
+            ['🔥 纯国产半导体设备 & 588780', '先抑后扬先锋 (45–55%)', 't-blue', '早盘借费半 -4% 低开砸坑，叠加 Cadence -13.86% 倒逼国产替代，10:30 后看缩量深 V 低吸！'],
+            ['⚡ 六张网（思源电气/中国能建）', '中线防御潜伏 (55–60%)', 't-warn', '独立于美股科技波动，回调即 94.5–97.5 潜伏窗口。']
+          ],
+          signals: [
+            ['📊 量能真伪线', '全天缩量至 <b>1.15–1.25 万亿</b> 才算抛压枯竭；若 <b>早盘放量滞涨或放量跌破 3,560</b>，说明资金仍在出逃，收手等坑！'],
+            ['🌡️ 情绪/连板锚', '盯 <b>跌停家数是否收敛至 10 家以内</b> + 昨日跌停网安股是否打开跌停；若跌停继续扩大，严禁左侧抄底！'],
+            ['🏦 510300 护盘锚', '昨日爆量 195.6 亿托底 3,600，今早看 <b>沪指跌破 3,590 时 510300 是否再度放量承接</b>；若护盘撤手则顺势看 3,535–3,555 深坑！']
+          ],
+          sc: [
+            ['基准(诱多回落→磨底)', 55, 'flat', '早盘借金龙小幅冲高诱多后 10:15 回落，机器人如期分歧/补跌 (-2%～-5%)，红利/消费/油气稀土托住沪指 3,560–3,590；午后量能缩至 1.25 万亿内弱势磨底，纯国产设备砸坑后小幅探底回升。'],
+            ['偏弱(破位挖坑)', 30, 'down', '诱多失败后叠加 PCE 前避险与机器人高标补跌，沪指击穿 3,560 探 3,535–3,555 提前试探坑位（切忌恐慌割肉，也别一把打满！）。'],
+            ['偏强(拒绝诱多·弱转强)', 15, 'up', '机器人拒绝补跌弱转强带动科技超跌反抽，但节前缺量冲高 3,625+ 极易遇抛压回落！']
+          ],
+          plan: '<b>周三铁律：防 09:30–10:15 诱多反抽，只做 10:30 后急跌低吸第①档 (仅用 15%–20% 现金，绝不打满！)</b> ① 早盘冲高绝不追高油气/稀土/3板消费/机器人；② 10:30 后若 <b>北方华创 (520–530) / 长川 (198–206) / 精测 (116–120) / 588780 (0.698–0.710)</b> 与 <b>机器人(踩5日线)</b> 急跌缩量，小仓试接；③ 死守 <b>25%–30% 压箱底现金</b> 防今晚 PCE 与下周 12/28–30 挖大坑！',
+          watch: '机器人早盘是否诱多冲高回落 · 510300护盘力度 · 北方华创(520-530) · 长川科技(198-206) · 588780(0.698-0.710) · 今晚21:30美PCE',
+          risk: '切忌因早盘 09:30–10:00 诱多反抽就满仓追入！最后 7 个交易日仍有 40% 概率再挖一个更深的坑。'
         },
-        { d: '2026-12-24', wd: '周四(平安夜)', title: '🎄 消化美国 PCE + 植田讲话 + 港/美半日市：大概率延续缩量磨底，防利空借势挖坑！', bias: 'flat', biasTxt: '消化PCE·缩量磨底', range: '3,530 – 3,620', vol: '1.05–1.20万亿',
+        { d: '2026-12-24', wd: '周四(平安夜)', title: '🎄 消化美国 PCE + 植田讲话 + 港/美半日市：防「利好高开诱多回落」或借利空挖坑！', bias: 'flat', biasTxt: '消化PCE·缩量磨底', range: '3,530 – 3,620', vol: '1.05–1.20万亿',
           events: [
             ['消化 PCE', '🇺🇸 隔夜美国 11 月核心 PCE 与 Q3 GDP 落地：数据温和也仅带来 <b>弱修复/磨底</b>（年末缺钱难直接拉升）；若数据超鹰则可能借势向下挖坑！'],
             ['港美半日市', '🎄 <b>港股 12/24 仅上午开市</b>、南向午后休市至 12/28；美股提前收盘，外资交投枯竭，A 股量能料进一步萎缩。'],
             ['日本央行', '🇯🇵 <b>日本央行行长植田和男</b>发表加息至 1.50% 后首次公开讲话，警惕鹰派措辞扰动亚太。']
           ],
+          intraday: [
+            ['09:15–09:25', '竞价定调', '直接映射隔夜 21:30 美国核心 PCE 与 10Y 美债反应：若 PCE 温和，A 股与金银（盛达资源）有望高开；若 PCE 超鹰，早盘直接低开考验 3,540–3,555！'],
+            ['09:30–10:30', '🚨高开诱多防线', '<b>若隔夜 PCE 温和导致早盘高开 +0.5%～+0.8%，高度警惕「利好兑现高开低走」（概率 50%！）</b>——年末存量资金极喜欢借外盘利好高开兑现筹码，10:15 后回落翻绿！'],
+            ['11:30–15:00', '午后缩量磨底', '港股 12:00 休市后全市场进入极致缩量期，无量则难有趋势大涨，围绕分时均价线横盘磨底为主。']
+          ],
+          traps: [
+            ['🚨 PCE 温和→高开低走诱多陷阱', '50% 高发', 't-down', '<b>盘口特征</b>：借外盘靴子落地高开冲 3,620+，但两市量能同比萎缩 15%+、权重不跟拉 → <b>冲高即是高抛做倒 T 点，绝不追买！</b>'],
+            ['⚠️ 植田讲话突发闪砸风险', '30% 警惕', 't-warn', '<b>盘口特征</b>：若日本央行行长释放 2027 继续鹰派加息信号，亚太汇率波动可能引发午间/早盘急挫，反而构成 3,520–3,550 黄金坑试接机会。']
+          ],
+          rotation: [
+            ['🥇 盛达资源 (000603)', 'PCE 弹性锚', 't-up', '若 PCE 温和压低 10Y 回落 5% 下方，贵金属白银弹性最大，盯 26.2–26.8 承接与反抽！'],
+            ['🛡️ AI 网安（三六零/启明星辰）', '缩量止跌观察', 't-blue', '经历 2–3 天跌停洗盘后，观察今日是否出现缩量企稳小阳线。'],
+            ['🔥 纯国产设备 & 机器人', '只接急跌不追高', 't-warn', '若借利空砸坑可补 10%–15% 仓位；若高开冲高则按兵不动或做倒 T。']
+          ],
+          signals: [
+            ['📊 量能真伪线', '半日市背景两市成交料萎缩至 <b>1.05–1.18 万亿</b>；缩量上涨无持续性，缩量回踩守住前低才是真底！'],
+            ['🇺🇸 10Y 美债锚', '10Y 能否有效回落至 <b>4.95% 下方</b>，直接决定成长股与黄金白银反弹高度。']
+          ],
           sc: [
-            ['基准(磨底)', 50, 'flat', '隔夜 PCE 落地后 A 股缩量至 1.1 万亿附近，沪指围绕 3,560–3,610 收十字星/小阳线磨底，个股轮动快、持续性差。'],
+            ['基准(磨底)', 50, 'flat', '隔夜 PCE 落地后 A 股缩量至 1.1 万亿附近，高开小幅消化后围绕 3,560–3,610 收十字星/小阳线磨底，个股轮动快、持续性差。'],
             ['偏弱(挖坑)', 35, 'down', '若 PCE 或植田偏鹰、叠加年末资金提前撤离，沪指下探 3,520–3,550 提前挖出年底黄金坑！'],
             ['偏强', 15, 'up', 'PCE 大幅低于预期令 10Y 砸破 4.90%，内资借势反抽 3,625–3,640（冲高反而是做倒T降本机会！）。']
           ],
-          plan: '<b>周四纪律：跌出坑才加仓，无量反抽绝不追！</b> ① 若早盘借 PCE 砸出深坑（沪指 3,520–3,550），用 <b>10%–15% 现金</b> 低吸纯国产设备/机器人/588780/思源电气；② 若仅是缩量弱反抽，则按兵不动，继续留足 <b>25%–30% 现金</b> 盯下周 12/28–30 结算取现窗！',
+          plan: '<b>周四纪律：跌出坑才加仓，利好高开绝不追！</b> ① 若早盘借 PCE 砸出深坑（沪指 3,520–3,550），用 <b>10%–15% 现金</b> 低吸纯国产设备/机器人/588780/思源电气；② 若借温和 PCE 高开冲高，反而可做 1/3 倒 T 降本，继续留足 <b>25%–30% 现金</b> 盯下周 12/28–30 结算取现窗！',
           watch: '隔夜PCE与10Y美债 · 植田讲话 · 创指2,230-2,270支撑 · 盛达资源(金银反应) · 网安首日缩量止跌信号',
           risk: '全程零科创 688 个股、零海外英伟达 CPO 链；年末缩量反抽极易冲高回落。'
         },
-        { d: '2026-12-25', wd: '周五(圣诞节)', title: '🎅 美/港股全天休市 · 内资地量筑底 · 谨防午后提前规避下周 12/28–30 年末结算！', bias: 'flat', biasTxt: '地量筑底·防下周挖坑', range: '3,540 – 3,615', vol: '1.00–1.15万亿',
+        { d: '2026-12-25', wd: '周五(圣诞节)', title: '🎅 美/港股全天休市 · 内资地量筑底 · 谨防「早盘小盘偷袭诱多 → 午后提前躲下周 12/28 挖坑」！', bias: 'flat', biasTxt: '地量筑底·防下周挖坑', range: '3,540 – 3,615', vol: '1.00–1.15万亿',
           events: [
             ['外盘全休', '🎅 美股、港股、欧洲主要市场圣诞节全天休市，北向/南向暂停，A 股进入内资存量博弈地量期。'],
             ['节前效应', '历史数据显示年末最后一周前夕资金普遍谨慎，周五午后容易出现规避下周一 <b>12/28 银行结算 + 12/30 卖股取现最后一天</b> 的提前兑现盘。'],
             ['下周预警', '下周一 <b>12/28</b> 与下周三 <b>12/30（取现日）</b> 是 12 月最后也是最容易「挖大坑」的 48 小时窗口！']
+          ],
+          intraday: [
+            ['09:30–10:30', '小盘偷袭窗', '无外盘扰动下，游资与量化喜欢在早盘偷袭小盘题材（机器人/AI应用/消费），造成局部脉冲赚钱假象。'],
+            ['13:30–15:00', '🚨午后避险回落窗', '<b>重点防范 14:00 后资金提前规避下周 12/28 结算与 12/30 取现日</b>，无量偷袭的题材股午后极易回吐涨幅甚至翻绿！']
+          ],
+          traps: [
+            ['🚨 圣诞地量偷袭诱多陷阱', '50% 高发', 't-down', '<b>盘口特征</b>：外盘休市成交骤降至 1 万亿出头，早盘游资拉高小盘科技吸引追涨，但缺乏机构承接，午后阴跌回落。<br/><b>应对</b>：手中筹码借早盘急拉 +4%～+6% 做 1/3 倒 T 锁盈，把现金留到下周 12/28–30 坑底！']
+          ],
+          rotation: [
+            ['⚡ 题材电风扇轮动', '快进快出', 't-warn', '地量环境下无主升合力，机器人/设备/AI应用/消费轮番脉冲，追涨必被套、低吸才有肉。']
+          ],
+          signals: [
+            ['📊 地量确认信号', '若两市成交缩至 <b>1.0–1.1 万亿地量</b> 且沪指稳守 3,550，说明筹码已高度惜售，下周最后一砸即是绝佳黄金坑！']
           ],
           sc: [
             ['基准(磨底)', 55, 'flat', '地量窄幅震荡筑底，沪指在 3,555–3,605 间缩量换手，局部热点（机器人/设备/消费）电风扇轮动。'],
             ['偏弱(避险)', 30, 'down', '资金提前规避下周年末结算与 12/29 出口管制生效，午后阴跌回踩 3,530–3,550。'],
             ['偏强', 15, 'up', '内资游资在无外盘干扰下偷袭小盘科技，沪指温和收小阳站 3,610+（遇急拉高抛做T）。']
           ],
-          plan: '<b>周五重防守、留足子弹迎下周挖坑窗：</b> ① 手中筹码遇急拉 +4%～+6% 可做 1/3 倒T降本；② <b>务必保留 ≥25%–30% 现金过周末</b>，专门瞄准下周 <b>12/28–30</b> 年末结算/取现窗口可能出现的最后一砸大坑！',
+          plan: '<b>周五重防守、留足子弹迎下周挖坑窗：</b> ① 手中筹码遇早盘急拉 +4%～+6% 可做 1/3 倒T降本；② <b>务必保留 ≥25%–30% 现金过周末</b>，专门瞄准下周 <b>12/28–30</b> 年末结算/取现窗口可能出现的最后一砸大坑！',
           watch: '两市成交额是否缩破1.1万亿 · 沪指3,550防守 · 下周12/28结算+12/30取现窗',
           risk: '切勿在圣诞地量日盲目满仓，下周一至周三才是年末流动性最紧的 3 天！'
         }
@@ -2522,6 +2488,42 @@ const Q1_PLAN_DATA = {"meta": {"title": "实盘20持仓精简优化版：10核�
       const bl = document.getElementById('cal-base-line'); if (bl) bl.textContent = CAL_FORECAST.base;
       tabs.innerHTML = CAL_FORECAST.detail.map((x, k) => `<button onclick="renderCalDetail(${k})" class="chip${k === i ? ' active' : ''}">★ ${x.d.slice(5).replace('-', '/')} ${x.wd} · ${x.biasTxt}</button>`).join('');
       const x = CAL_FORECAST.detail[i], B = CAL_B[x.bias];
+      const intradayHtml = (x.intraday && x.intraday.length) ? `
+        <div style="font-size:12px;font-weight:700;margin:10px 0 5px;">⏱️ 分时节奏剧本（09:15–15:00 逐时段预演）</div>
+        <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;">${x.intraday.map(r => `
+          <div class="inset-box" style="padding:7px 9px;border-left:3px solid ${r[1].includes('诱多')||r[1].includes('避险')?'var(--down)':'var(--blue)'};">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
+              <span class="mono" style="font-size:11px;font-weight:800;color:var(--blue);">${r[0]}</span>
+              <span class="tag ${r[1].includes('诱多')||r[1].includes('避险')?'t-down':'t-blue'}" style="font-size:10.5px;">${r[1]}</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-2);line-height:1.55;">${r[2]}</div>
+          </div>`).join('')}</div>` : '';
+      const trapsHtml = (x.traps && x.traps.length) ? `
+        <div style="font-size:12px;font-weight:700;margin:10px 0 5px;color:var(--down);">🚨 盘口陷阱 &amp; 诱多反抽识别雷达</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">${x.traps.map(t => `
+          <div class="inset-box" style="padding:7px 10px;border-left:3px solid var(--down);background:var(--down-bg);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+              <b style="font-size:12.5px;color:var(--text-1);">${t[0]}</b>
+              <span class="tag ${t[2]} mono" style="font-size:10.5px;">${t[1]}</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-2);line-height:1.55;">${t[3]}</div>
+          </div>`).join('')}</div>` : '';
+      const rotHtml = (x.rotation && x.rotation.length) ? `
+        <div style="font-size:12px;font-weight:700;margin:10px 0 5px;">⚖️ 资金跷跷板 &amp; 板块轮动预演</div>
+        <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;">${x.rotation.map(r => `
+          <div class="inset-box" style="padding:6px 9px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
+              <b style="font-size:12px;">${r[0]}</b>
+              <span class="tag ${r[2]} mono" style="font-size:10.5px;">${r[1]}</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--text-2);line-height:1.5;">${r[3]}</div>
+          </div>`).join('')}</div>` : '';
+      const sigHtml = (x.signals && x.signals.length) ? `
+        <div style="font-size:12px;font-weight:700;margin:10px 0 5px;">📡 量能 / 情绪 / 护盘三大真伪确认信号</div>
+        <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:10px;">${x.signals.map(s => `
+          <div class="inset-box" style="padding:6px 9px;font-size:12px;line-height:1.55;color:var(--text-2);">
+            <b style="color:var(--text-1);">${s[0]}：</b>${s[1]}
+          </div>`).join('')}</div>` : '';
       body.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
           <b style="font-size:14.5px;">${x.d.slice(5).replace('-', '/')} ${x.wd} · ${x.title}</b>
@@ -2533,6 +2535,10 @@ const Q1_PLAN_DATA = {"meta": {"title": "实盘20持仓精简优化版：10核�
         </div>
         <div style="font-size:12px;font-weight:700;margin-bottom:4px;">⏰ 关键事件（北京时间）</div>
         <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:10px;">${x.events.map(e => `<div style="display:flex;gap:8px;font-size:12px;line-height:1.5;"><span class="mono" style="flex:0 0 58px;color:var(--blue);font-weight:700;">${e[0]}</span><span style="color:var(--text-2);">${e[1]}</span></div>`).join('')}</div>
+        ${intradayHtml}
+        ${trapsHtml}
+        ${rotHtml}
+        ${sigHtml}
         <div style="font-size:12px;font-weight:700;margin-bottom:4px;">🎲 三情景概率</div>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">${x.sc.map(s => `<div class="inset-box" style="padding:7px 10px;border-left:3px solid ${CAL_B[s[2]].c};">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;"><b style="font-size:12.5px;color:${CAL_B[s[2]].c};">${s[0]}</b><span class="mono" style="font-size:12px;font-weight:800;">${s[1]}%</span></div>
