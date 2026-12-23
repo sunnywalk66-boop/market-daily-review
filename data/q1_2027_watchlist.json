@@ -476,14 +476,14 @@
       "flow_5d_wan": 66975.0,
       "cf_multi": {
         "qq_20d": 0.29,
-        "em_10d": 2.14,
-        "em_1d": -1.03,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 23.34,
         "lock_20d": 46.5,
         "mf_cost": 137.27,
         "mf_pnl": 10.1,
         "verdict": "🟢 多源共振流入",
-        "pos_src": "3/3",
+        "pos_src": "2/2",
         "tags": []
       }
     },
@@ -517,14 +517,14 @@
       "signal": "⭐ 落入支撑区·可分批低吸",
       "cf_multi": {
         "qq_20d": -0.51,
-        "em_10d": -0.16,
-        "em_1d": 0.04,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 0.94,
         "lock_20d": 35.2,
         "mf_cost": 23.19,
         "mf_pnl": 0.0,
         "verdict": "🟡 多源分歧洗盘",
-        "pos_src": "1/3",
+        "pos_src": "1/2",
         "tags": []
       }
     },
@@ -558,14 +558,14 @@
       "signal": "⚠️ 待换仓观察·借反抽切→北方华创(002371)",
       "cf_multi": {
         "qq_20d": -2.06,
-        "em_10d": -6.21,
-        "em_1d": -1.03,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": -2.21,
         "lock_20d": 0.0,
         "mf_cost": 36.28,
         "mf_pnl": 0.9,
         "verdict": "🔴 多源共振流出",
-        "pos_src": "0/3",
+        "pos_src": "0/2",
         "tags": []
       }
     },
@@ -603,14 +603,14 @@
       "flow_5d_wan": 35556.0,
       "cf_multi": {
         "qq_20d": -4.46,
-        "em_10d": -1.64,
-        "em_1d": -0.54,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 10.11,
         "lock_20d": 38.8,
         "mf_cost": 35.31,
         "mf_pnl": 2.9,
         "verdict": "🟡 多源分歧洗盘",
-        "pos_src": "1/3",
+        "pos_src": "1/2",
         "tags": []
       }
     },
@@ -673,14 +673,14 @@
       "signal": "⚠️ 待换仓观察·借反抽切→山西汾酒(600809)/今世缘(603369)",
       "cf_multi": {
         "qq_20d": -0.38,
-        "em_10d": -0.79,
-        "em_1d": -0.14,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 0.7,
         "lock_20d": 24.0,
         "mf_cost": 18.64,
         "mf_pnl": -2.3,
         "verdict": "🟡 多源分歧洗盘",
-        "pos_src": "1/3",
+        "pos_src": "1/2",
         "tags": []
       }
     },
@@ -714,14 +714,14 @@
       "signal": "🔴 红灯破位！立刻止损换→北方华创(002371)/双环传动(002472)",
       "cf_multi": {
         "qq_20d": 2.59,
-        "em_10d": -7.29,
-        "em_1d": -2.55,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 26.11,
         "lock_20d": 38.9,
         "mf_cost": 219.78,
         "mf_pnl": -13.4,
         "verdict": "🟢 多源共振流入",
-        "pos_src": "2/3",
+        "pos_src": "2/2",
         "tags": []
       }
     },
@@ -760,14 +760,14 @@
       "cost": 517.8,
       "cf_multi": {
         "qq_20d": 11.79,
-        "em_10d": 17.1,
-        "em_1d": -1.52,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 49.32,
         "lock_20d": 51.8,
         "mf_cost": 547.35,
         "mf_pnl": -5.9,
         "verdict": "🟢 三源共振深锁",
-        "pos_src": "3/3",
+        "pos_src": "2/2",
         "tags": []
       }
     },
@@ -803,14 +803,14 @@
       "flow_5d_wan": 26317.0,
       "cf_multi": {
         "qq_20d": 4.19,
-        "em_10d": 2.29,
-        "em_1d": -0.96,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 25.33,
         "lock_20d": 64.7,
         "mf_cost": 47.13,
         "mf_pnl": 9.8,
         "verdict": "🟢 三源共振深锁",
-        "pos_src": "3/3",
+        "pos_src": "2/2",
         "tags": [
           "TDX龙虎榜(12-16 净+3.55亿 机构+0.37亿外资+3.65亿)"
         ]
@@ -849,14 +849,14 @@
       "holding": false,
       "cf_multi": {
         "qq_20d": 1.8,
-        "em_10d": 1.43,
-        "em_1d": -0.34,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 11.57,
         "lock_20d": 63.3,
         "mf_cost": 54.47,
         "mf_pnl": 4.3,
         "verdict": "🟢 三源共振深锁",
-        "pos_src": "3/3",
+        "pos_src": "2/2",
         "tags": [
           "TDX龙虎榜(12-16 净+2.48亿 机构-0.13亿外资+1.05亿)"
         ]
@@ -896,14 +896,14 @@
       "signal": "⭐ 落入支撑区·可分批低吸",
       "cf_multi": {
         "qq_20d": 0.47,
-        "em_10d": -0.35,
-        "em_1d": -0.42,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 1.23,
         "lock_20d": 19.4,
         "mf_cost": 118.53,
         "mf_pnl": -0.4,
         "verdict": "🟢 多源共振流入",
-        "pos_src": "2/3",
+        "pos_src": "2/2",
         "tags": []
       }
     },
@@ -939,14 +939,14 @@
       "tech_tag": "📈 均线完美多头排列",
       "cf_multi": {
         "qq_20d": -6.81,
-        "em_10d": -7.3,
-        "em_1d": -0.73,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 5.06,
         "lock_20d": 26.7,
         "mf_cost": 148.16,
         "mf_pnl": 2.6,
         "verdict": "🟡 多源分歧洗盘",
-        "pos_src": "1/3",
+        "pos_src": "1/2",
         "tags": []
       }
     },
@@ -982,14 +982,14 @@
       "tech_tag": "⚠️ 失守MA20偏弱观察",
       "cf_multi": {
         "qq_20d": -1.87,
-        "em_10d": -2.82,
-        "em_1d": -0.19,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 0.63,
         "lock_20d": 21.3,
         "mf_cost": 33.61,
         "mf_pnl": -4.8,
         "verdict": "🟡 多源分歧洗盘",
-        "pos_src": "1/3",
+        "pos_src": "1/2",
         "tags": []
       }
     },
@@ -1023,14 +1023,14 @@
       "signal": "✅ 绿灯持股·严守强支撑",
       "cf_multi": {
         "qq_20d": 4.04,
-        "em_10d": -1.8,
-        "em_1d": -0.21,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 39.53,
         "lock_20d": 44.2,
         "mf_cost": 4.43,
         "mf_pnl": -0.9,
         "verdict": "🟢 多源共振流入",
-        "pos_src": "2/3",
+        "pos_src": "2/2",
         "tags": [
           "TDX龙虎榜(12-21 净+5.60亿 机构+0.96亿外资+2.43亿)",
           "THS热榜#27"
@@ -1067,14 +1067,14 @@
       "signal": "✅ 绿灯持股·严守强支撑",
       "cf_multi": {
         "qq_20d": 7.01,
-        "em_10d": 7.04,
-        "em_1d": 1.02,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 11.06,
         "lock_20d": 78.2,
         "mf_cost": 17.97,
         "mf_pnl": 9.3,
         "verdict": "🟢 三源共振深锁",
-        "pos_src": "3/3",
+        "pos_src": "2/2",
         "tags": [
           "TDX龙虎榜(12-21 净+3.21亿 机构+0.18亿外资+0.39亿)"
         ]
@@ -1110,14 +1110,14 @@
       "signal": "✅ 绿灯持股·严守强支撑",
       "cf_multi": {
         "qq_20d": 7.26,
-        "em_10d": 7.95,
-        "em_1d": 0.16,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 11.33,
         "lock_20d": 74.0,
         "mf_cost": 9.02,
         "mf_pnl": 4.4,
         "verdict": "🟢 三源共振深锁",
-        "pos_src": "3/3",
+        "pos_src": "2/2",
         "tags": []
       }
     },
@@ -1151,14 +1151,14 @@
       "signal": "✅ 绿灯持股·严守强支撑",
       "cf_multi": {
         "qq_20d": 4.91,
-        "em_10d": 1.97,
-        "em_1d": 0.21,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 12.49,
         "lock_20d": 61.2,
         "mf_cost": 6.85,
         "mf_pnl": 2.2,
         "verdict": "🟢 三源共振深锁",
-        "pos_src": "3/3",
+        "pos_src": "2/2",
         "tags": []
       }
     },
@@ -1193,14 +1193,14 @@
       "signal": "⚡ 单日加速·切忌追高",
       "cf_multi": {
         "qq_20d": 5.78,
-        "em_10d": 3.34,
-        "em_1d": 1.96,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 11.14,
         "lock_20d": 90.1,
         "mf_cost": 44.69,
         "mf_pnl": 9.8,
         "verdict": "🟢 三源共振深锁",
-        "pos_src": "3/3",
+        "pos_src": "2/2",
         "tags": [
           "TDX龙虎榜(12-23 净+2.23亿 机构+1.33亿外资+0.62亿)",
           "THS热榜#80"
@@ -1238,14 +1238,14 @@
       "signal": "✅ 绿灯持股·严守强支撑",
       "cf_multi": {
         "qq_20d": 4.94,
-        "em_10d": 2.23,
-        "em_1d": 0.37,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 3.8,
         "lock_20d": 60.4,
         "mf_cost": 23.04,
         "mf_pnl": 1.3,
         "verdict": "🟢 三源共振深锁",
-        "pos_src": "3/3",
+        "pos_src": "2/2",
         "tags": []
       }
     },
@@ -1280,16 +1280,102 @@
       "signal": "✅ 绿灯持股·严守强支撑",
       "cf_multi": {
         "qq_20d": 16.33,
-        "em_10d": 7.32,
-        "em_1d": -1.95,
+        "em_10d": null,
+        "em_1d": null,
         "sina_20d": 44.06,
         "lock_20d": 49.0,
         "mf_cost": 232.93,
         "mf_pnl": -1.8,
         "verdict": "🟢 多源共振流入",
-        "pos_src": "3/3",
+        "pos_src": "2/2",
         "tags": [
           "THS热榜#92"
+        ]
+      }
+    },
+    {
+      "code": "603068",
+      "market": "sh",
+      "name": "博通集成",
+      "sector": "端侧AI芯片·超小盘",
+      "group": "rec_domestic",
+      "holding": false,
+      "weight_pct": 0,
+      "status_tag": "🔥新晋端侧小盘#1 · 49亿·五源深锁69.3%",
+      "close": 32.28,
+      "chg_pct": -6.05,
+      "ma5": 33.54,
+      "ma20": 32.06,
+      "ma60": 36.32,
+      "amount_yi": 3.79,
+      "strong_sup": 29.0,
+      "weak_sup": 32.0,
+      "weak_res": 36.3,
+      "strong_res": 40.0,
+      "sup_low": 30.5,
+      "sup_high": 32.2,
+      "stop_loss": 29.0,
+      "res_low": 36.3,
+      "res_high": 40.0,
+      "target": "40–45",
+      "swap_to": "瑞芯微(603893)",
+      "note": "🇨🇳49亿沪主板超小盘端侧Wi-Fi/蓝牙AIoT芯片龙｜五源3/3深锁69.3%，现价32.28低于主力成本32.69(-1.3%)",
+      "plan": "【12/24新晋端侧小盘真龙】刚踩MA20(32.06)且低于主力成本！本周30.5–32.2轻试1/3，下周12/28–29二次探底接满，守29.0！",
+      "signal": "🟡 黄灯急跌预警·紧盯强支撑",
+      "cf_multi": {
+        "qq_20d": 1.35,
+        "em_10d": null,
+        "em_1d": null,
+        "sina_20d": 1.51,
+        "lock_20d": 69.3,
+        "mf_cost": 32.69,
+        "mf_pnl": -1.3,
+        "verdict": "🟢 三源共振深锁",
+        "pos_src": "2/2",
+        "tags": []
+      }
+    },
+    {
+      "code": "300638",
+      "market": "sz",
+      "name": "广和通",
+      "sector": "端侧AI模组·20cm",
+      "group": "rec_domestic",
+      "holding": false,
+      "weight_pct": 0,
+      "status_tag": "🔥新晋20cm端侧龙 · 机构龙虎榜+2.3亿·低于成本11%",
+      "close": 18.44,
+      "chg_pct": -4.16,
+      "ma5": 19.68,
+      "ma20": 17.96,
+      "ma60": 18.68,
+      "amount_yi": 5.75,
+      "strong_sup": 16.8,
+      "weak_sup": 18.0,
+      "weak_res": 20.8,
+      "strong_res": 22.2,
+      "sup_low": 17.5,
+      "sup_high": 18.4,
+      "stop_loss": 16.8,
+      "res_low": 20.8,
+      "res_high": 22.2,
+      "target": "22.5–25.0",
+      "swap_to": "瑞芯微(603893)",
+      "note": "🇨🇳166亿创业板20cm端侧AI+具身智能模组龙｜TDX 12/17龙虎榜机构净买+2.30亿，现价低于主力成本20.70(-10.9%)",
+      "plan": "【12/24新晋20cm端侧真龙】机构建仓后砸出-10.9%黄金坑、刚踩MA20(17.96)！17.5–18.4分批低吸，守16.8强撑！",
+      "signal": "✅ 绿灯持股·严守强支撑",
+      "cf_multi": {
+        "qq_20d": 1.36,
+        "em_10d": null,
+        "em_1d": null,
+        "sina_20d": 8.9,
+        "lock_20d": 38.4,
+        "mf_cost": 20.7,
+        "mf_pnl": -10.9,
+        "verdict": "🟢 多源共振流入",
+        "pos_src": "2/2",
+        "tags": [
+          "TDX龙虎榜(12-17 净+4.47亿 机构+2.30亿外资-0.30亿)"
         ]
       }
     }
@@ -1311,8 +1397,8 @@
   "daily_logs": [
     {
       "date": "2026-12-23",
-      "hot_sector": "核心12股 +0.38% | 精选1ETF +0.00%",
-      "summary": "20标的收盘体检：核心12股均值 +0.38%、精选1ETF均值 +0.00%、现持仓8股均值 -1.41%。领涨：奥普光电(+9.80%)、宇信科技(+2.77%)、利欧股份(+2.33%)；回撤：长川科技(-4.95%)、雷赛智能(-2.77%)。异动提醒：17条。",
+      "hot_sector": "核心14股 -0.41% | 精选1ETF +0.00%",
+      "summary": "22标的收盘体检：核心14股均值 -0.41%、精选1ETF均值 +0.00%、现持仓8股均值 -1.41%。领涨：奥普光电(+9.80%)、宇信科技(+2.77%)、利欧股份(+2.33%)；回撤：博通集成(-6.05%)、长川科技(-4.95%)。异动提醒：19条。",
       "action_tip": "🚨 破位警报：长川科技(190.39/-4.95%) 🔴 红灯破位！立刻止损换→北方华创(002371)/双环传动(002472) | ⭐ 支撑/压力触发：深信服(151.08/-2.25%) 🔥 触及压力位·可逢高锁利；恩华药业(23.20/-0.43%) ⭐ 落入支撑区·可分批低吸；纳指ETF(2.210/+0.00%) 🔥 触及压力位·可逢高锁利；北方华创(515.00/-2.46%) ⭐ 落入支撑区·可分批低吸"
     },
     {
@@ -1434,6 +1520,24 @@
     },
     {
       "level": "danger",
+      "tag": "⚡ 急跌异动预警",
+      "name": "博通集成",
+      "code": "603068",
+      "price": "32.28",
+      "chg_pct": -6.05,
+      "msg": "单日急跌 -6.05%（现价 32.28），紧盯强支撑 29.0，严禁盲目抄底！"
+    },
+    {
+      "level": "danger",
+      "tag": "⚡ 急跌异动预警",
+      "name": "广和通",
+      "code": "300638",
+      "price": "18.44",
+      "chg_pct": -4.16,
+      "msg": "单日急跌 -4.16%（现价 18.44），紧盯强支撑 16.8，严禁盲目抄底！"
+    },
+    {
+      "level": "danger",
       "tag": "⚡ 🇭🇰急跌异动预警",
       "name": "地平线机器人-W",
       "code": "09660",
@@ -1482,36 +1586,36 @@
       "tag": "🔥 🇺🇸触及弱压力区",
       "name": "Meta",
       "code": "META",
-      "price": "$729.45",
-      "chg_pct": -0.35,
-      "msg": "现价 $729.45 逼近弱压力 $668.2（强压 $720.0），关注放量突破或先锁部分利润。"
+      "price": "$730.35",
+      "chg_pct": -0.23,
+      "msg": "现价 $730.35 逼近弱压力 $668.2（强压 $720.0），关注放量突破或先锁部分利润。"
     },
     {
       "level": "hot",
       "tag": "🔥 🇺🇸触及弱压力区",
       "name": "AppLovin",
       "code": "APP",
-      "price": "$495.65",
-      "chg_pct": -0.39,
-      "msg": "现价 $495.65 逼近弱压力 $438.2（强压 $475.0），关注放量突破或先锁部分利润。"
+      "price": "$495.32",
+      "chg_pct": -0.46,
+      "msg": "现价 $495.32 逼近弱压力 $438.2（强压 $475.0），关注放量突破或先锁部分利润。"
     },
     {
       "level": "hot",
       "tag": "🔥 🇺🇸触及弱压力区",
       "name": "亚马逊",
       "code": "AMZN",
-      "price": "$271.98",
-      "chg_pct": -0.31,
-      "msg": "现价 $271.98 逼近弱压力 $268.0（强压 $275.3），关注放量突破或先锁部分利润。"
+      "price": "$272.21",
+      "chg_pct": -0.23,
+      "msg": "现价 $272.21 逼近弱压力 $268.0（强压 $275.3），关注放量突破或先锁部分利润。"
     },
     {
       "level": "hot",
       "tag": "🔥 🇺🇸触及弱压力区",
       "name": "博通",
       "code": "AVGO",
-      "price": "$395.84",
-      "chg_pct": 1.77,
-      "msg": "现价 $395.84 逼近弱压力 $330.0（强压 $361.0），关注放量突破或先锁部分利润。"
+      "price": "$395.52",
+      "chg_pct": 1.69,
+      "msg": "现价 $395.52 逼近弱压力 $330.0（强压 $361.0），关注放量突破或先锁部分利润。"
     },
     {
       "level": "hot",
@@ -1586,12 +1690,12 @@
       "holding": false,
       "weight_pct": 0,
       "status_tag": "🇺🇸圣诞① · AI广告变现王",
-      "close": 729.45,
-      "chg_pct": -0.35,
+      "close": 730.35,
+      "chg_pct": -0.23,
       "ma5": 640.37,
       "ma20": 622.86,
       "ma60": 668.24,
-      "amount_yi": 34.97,
+      "amount_yi": 35.77,
       "strong_sup": 595.0,
       "weak_sup": 622.9,
       "weak_res": 668.2,
@@ -1615,12 +1719,12 @@
       "holding": false,
       "weight_pct": 0,
       "status_tag": "🇺🇸圣诞② · 最高弹性AI印钞机",
-      "close": 495.65,
-      "chg_pct": -0.39,
+      "close": 495.32,
+      "chg_pct": -0.46,
       "ma5": 409.79,
       "ma20": 396.82,
       "ma60": 324.23,
-      "amount_yi": 10.98,
+      "amount_yi": 11.72,
       "strong_sup": 359.9,
       "weak_sup": 396.8,
       "weak_res": 438.2,
@@ -1644,12 +1748,12 @@
       "holding": false,
       "weight_pct": 0,
       "status_tag": "🇺🇸圣诞③ · 小摩假日电商第1首选",
-      "close": 271.98,
-      "chg_pct": -0.31,
+      "close": 272.21,
+      "chg_pct": -0.23,
       "ma5": 258.87,
       "ma20": 259.25,
       "ma60": 255.18,
-      "amount_yi": 28.44,
+      "amount_yi": 29.31,
       "strong_sup": 236.0,
       "weak_sup": 253.6,
       "weak_res": 268.0,
@@ -1673,12 +1777,12 @@
       "holding": false,
       "weight_pct": 0,
       "status_tag": "🇺🇸圣诞④ · 14.9倍PE最便宜巨头",
-      "close": 284.73,
-      "chg_pct": -0.45,
+      "close": 284.89,
+      "chg_pct": -0.4,
       "ma5": 287.96,
       "ma20": 282.68,
       "ma60": 313.25,
-      "amount_yi": 14.05,
+      "amount_yi": 14.71,
       "strong_sup": 260.7,
       "weak_sup": 282.7,
       "weak_res": 313.3,
@@ -1702,12 +1806,12 @@
       "holding": false,
       "weight_pct": 0,
       "status_tag": "🇺🇸圣诞⑤ · 小摩医药首选(60日+27%)",
-      "close": 1328.31,
-      "chg_pct": 0.5,
+      "close": 1332.24,
+      "chg_pct": 0.8,
       "ma5": 1405.09,
       "ma20": 1402.85,
       "ma60": 1288.71,
-      "amount_yi": 10.04,
+      "amount_yi": 10.58,
       "strong_sup": 1288.7,
       "weak_sup": 1402.9,
       "weak_res": 1475.3,
@@ -1731,12 +1835,12 @@
       "holding": false,
       "weight_pct": 0,
       "status_tag": "🇺🇸圣诞⑥ · 圣诞零售多头王者",
-      "close": 1048.52,
-      "chg_pct": 0.08,
+      "close": 1049.25,
+      "chg_pct": 0.15,
       "ma5": 1094.88,
       "ma20": 1093.16,
       "ma60": 1004.42,
-      "amount_yi": 4.0,
+      "amount_yi": 4.13,
       "strong_sup": 1004.4,
       "weak_sup": 1093.2,
       "weak_res": 1123.7,
@@ -1760,12 +1864,12 @@
       "holding": false,
       "weight_pct": 0,
       "status_tag": "🇺🇸圣诞⑦ · 流媒体新高突破",
-      "close": 615.27,
-      "chg_pct": -0.56,
+      "close": 615.62,
+      "chg_pct": -0.5,
       "ma5": 633.06,
       "ma20": 611.31,
       "ma60": 561.62,
-      "amount_yi": 1.72,
+      "amount_yi": 1.81,
       "strong_sup": 573.1,
       "weak_sup": 611.3,
       "weak_res": 650.5,
@@ -1789,12 +1893,12 @@
       "holding": false,
       "weight_pct": 0,
       "status_tag": "🇺🇸圣诞⑧ · 圣诞硬件送礼避风港",
-      "close": 342.43,
-      "chg_pct": 0.26,
+      "close": 342.85,
+      "chg_pct": 0.38,
       "ma5": 348.28,
       "ma20": 351.38,
       "ma60": 343.38,
-      "amount_yi": 27.84,
+      "amount_yi": 29.27,
       "strong_sup": 328.4,
       "weak_sup": 343.4,
       "weak_res": 355.0,
@@ -1818,12 +1922,12 @@
       "holding": false,
       "weight_pct": 0,
       "status_tag": "🇺🇸圣诞⑨ · 大摩取代NVDA半导体首选",
-      "close": 395.84,
-      "chg_pct": 1.77,
+      "close": 395.52,
+      "chg_pct": 1.69,
       "ma5": 330.73,
       "ma20": 329.7,
       "ma60": 339.02,
-      "amount_yi": 35.55,
+      "amount_yi": 36.44,
       "strong_sup": 278.0,
       "weak_sup": 298.0,
       "weak_res": 330.0,
@@ -1847,12 +1951,12 @@
       "holding": false,
       "weight_pct": 0,
       "status_tag": "🇺🇸圣诞⑩ · 超跌23.6倍PE一月效应王",
-      "close": 458.43,
-      "chg_pct": -0.1,
+      "close": 458.67,
+      "chg_pct": -0.05,
       "ma5": 464.31,
       "ma20": 497.09,
       "ma60": 512.87,
-      "amount_yi": 24.27,
+      "amount_yi": 24.92,
       "strong_sup": 435.0,
       "weak_sup": 446.1,
       "weak_res": 476.4,
@@ -1894,15 +1998,15 @@
       "plan": "【12/22新入港股核心池】稳居MA5(3.58)/MA20(3.27)/MA60(3.59)全多头！12/22美银等4机构齐发买入(看HK$7–13)，国内域控芯片份额26.3%+地瓜机器人年出货超800万套。周四(12/24)上午半日市回踩HK$3.35–3.55分批低吸，守HK$3.20！",
       "signal": "⭐ 落入支撑区·可分批低吸",
       "cf_hk": {
-        "net_1d": -0.05,
-        "super_1d": 0.14,
-        "net_5d": 2.16,
-        "net_10d": 3.49,
-        "ratio": -0.8,
+        "net_1d": 0.0,
+        "super_1d": 0.0,
+        "net_5d": 0.0,
+        "net_10d": 0.0,
+        "ratio": 0.0,
         "vwap_20d": 3.3,
         "pnl_vwap": 7.1,
         "up_vol": 59.3,
-        "verdict": "🟢 港股主力共振流入"
+        "verdict": "🟡 港股震荡观望"
       }
     },
     {
@@ -1934,15 +2038,15 @@
       "note": "🇭🇰中国互联网绝对总龙头｜游戏+微信AI广告现金牛，南向资金第一重仓",
       "signal": "✅ 绿灯持股·严守强支撑",
       "cf_hk": {
-        "net_1d": 8.91,
-        "super_1d": 7.41,
-        "net_5d": 19.01,
-        "net_10d": 26.46,
-        "ratio": 6.21,
+        "net_1d": 0.0,
+        "super_1d": 0.0,
+        "net_5d": 0.0,
+        "net_10d": 0.0,
+        "ratio": 0.0,
         "vwap_20d": 347.64,
         "pnl_vwap": 3.7,
         "up_vol": 63.3,
-        "verdict": "🟢 港股主力共振流入"
+        "verdict": "🟡 港股震荡观望"
       }
     },
     {
@@ -1974,15 +2078,15 @@
       "note": "🇭🇰全球OTA出行绝对龙头｜60日唯一收正+5.6%强趋势，回踩HK$318–322低吸",
       "signal": "🔥 触及压力位·可逢高锁利",
       "cf_hk": {
-        "net_1d": -0.07,
-        "super_1d": -0.29,
-        "net_5d": 2.12,
-        "net_10d": 2.1,
-        "ratio": -1.53,
+        "net_1d": 0.0,
+        "super_1d": 0.0,
+        "net_5d": 0.0,
+        "net_10d": 0.0,
+        "ratio": 0.0,
         "vwap_20d": 324.84,
         "pnl_vwap": 4.2,
         "up_vol": 59.5,
-        "verdict": "🟢 港股中线吸筹(短洗)"
+        "verdict": "🟡 港股震荡观望"
       }
     },
     {
@@ -2014,11 +2118,11 @@
       "note": "🇭🇰中国古法黄金奢侈品第一股｜60日超跌-31%估值见底，春节弹性天花板",
       "signal": "⭐ 落入支撑区·可分批低吸",
       "cf_hk": {
-        "net_1d": -0.0,
-        "super_1d": -0.02,
-        "net_5d": -0.1,
-        "net_10d": 0.4,
-        "ratio": -0.13,
+        "net_1d": 0.0,
+        "super_1d": 0.0,
+        "net_5d": 0.0,
+        "net_10d": 0.0,
+        "ratio": 0.0,
         "vwap_20d": 264.89,
         "pnl_vwap": -4.8,
         "up_vol": 50.1,
@@ -2054,11 +2158,11 @@
       "note": "🇭🇰中国IP潮玩全球化龙头｜同时受益欧美圣诞季与国内扩大内需消费",
       "signal": "🔥 触及压力位·可逢高锁利",
       "cf_hk": {
-        "net_1d": -0.65,
-        "super_1d": -0.44,
-        "net_5d": -0.89,
-        "net_10d": 0.07,
-        "ratio": -10.79,
+        "net_1d": 0.0,
+        "super_1d": 0.0,
+        "net_5d": 0.0,
+        "net_10d": 0.0,
+        "ratio": 0.0,
         "vwap_20d": 137.61,
         "pnl_vwap": 2.9,
         "up_vol": 60.8,
@@ -2094,15 +2198,15 @@
       "note": "🇭🇰中国自营供应链电商龙头｜60日仅微跌-3.5%极其抗跌，政策催化最强",
       "signal": "🔥 触及压力位·可逢高锁利",
       "cf_hk": {
-        "net_1d": -0.19,
-        "super_1d": 0.07,
-        "net_5d": 1.89,
-        "net_10d": 4.29,
-        "ratio": -2.1,
+        "net_1d": 0.0,
+        "super_1d": 0.0,
+        "net_5d": 0.0,
+        "net_10d": 0.0,
+        "ratio": 0.0,
         "vwap_20d": 102.87,
         "pnl_vwap": 4.0,
         "up_vol": 56.7,
-        "verdict": "🟢 港股主力共振流入"
+        "verdict": "🟡 港股震荡观望"
       }
     },
     {
@@ -2134,15 +2238,15 @@
       "note": "🇭🇰中国第一云厂商+电商巨头｜高股息+回购托底，反弹向MA60(HK$99)空间大",
       "signal": "⭐ 落入支撑区·可分批低吸",
       "cf_hk": {
-        "net_1d": 6.48,
-        "super_1d": 5.42,
-        "net_5d": 15.85,
-        "net_10d": 25.28,
-        "ratio": 12.36,
+        "net_1d": 0.0,
+        "super_1d": 0.0,
+        "net_5d": 0.0,
+        "net_10d": 0.0,
+        "ratio": 0.0,
         "vwap_20d": 84.8,
         "pnl_vwap": -1.1,
         "up_vol": 70.8,
-        "verdict": "🟢 港股主力共振流入"
+        "verdict": "🟡 港股震荡观望"
       }
     },
     {
@@ -2174,15 +2278,15 @@
       "note": "🇭🇰全球人车家全生态龙头｜底部筹码干净，向上修复空间超+25%",
       "signal": "✅ 绿灯持股·严守强支撑",
       "cf_hk": {
-        "net_1d": 3.17,
-        "super_1d": 2.37,
-        "net_5d": 10.54,
-        "net_10d": 19.89,
-        "ratio": 11.65,
+        "net_1d": 0.0,
+        "super_1d": 0.0,
+        "net_5d": 0.0,
+        "net_10d": 0.0,
+        "ratio": 0.0,
         "vwap_20d": 25.16,
         "pnl_vwap": -1.8,
         "up_vol": 39.5,
-        "verdict": "🟢 港股主力共振流入"
+        "verdict": "🟡 港股震荡观望"
       }
     },
     {
@@ -2214,15 +2318,15 @@
       "note": "🇭🇰全球新能源车绝对霸主｜跌透后的高赔率白马，守强支撑HK$52稳拿",
       "signal": "✅ 绿灯持股·严守强支撑",
       "cf_hk": {
-        "net_1d": -0.1,
-        "super_1d": -0.07,
-        "net_5d": 1.99,
-        "net_10d": 9.77,
-        "ratio": -1.1,
+        "net_1d": 0.0,
+        "super_1d": 0.0,
+        "net_5d": 0.0,
+        "net_10d": 0.0,
+        "ratio": 0.0,
         "vwap_20d": 56.53,
         "pnl_vwap": 0.0,
         "up_vol": 49.4,
-        "verdict": "🟢 港股中线吸筹(短洗)"
+        "verdict": "🟡 港股震荡观望"
       }
     },
     {
@@ -2254,15 +2358,15 @@
       "note": "🇭🇰中国先进制程晶圆代工绝对唯一核心｜港股科技最强抗跌趋势线",
       "signal": "🔴 红灯破位！立刻调仓换→阿里巴巴-W(09988)",
       "cf_hk": {
-        "net_1d": 0.81,
-        "super_1d": 0.22,
-        "net_5d": 3.52,
-        "net_10d": 2.89,
-        "ratio": 2.27,
+        "net_1d": 0.0,
+        "super_1d": 0.0,
+        "net_5d": 0.0,
+        "net_10d": 0.0,
+        "ratio": 0.0,
         "vwap_20d": 51.36,
         "pnl_vwap": -13.4,
         "up_vol": 41.7,
-        "verdict": "🟢 港股主力共振流入"
+        "verdict": "🟡 港股震荡观望"
       }
     },
     {
@@ -2294,15 +2398,15 @@
       "note": "🇭🇰世界级铜金矿业巨头｜港股组合天然防震盾，站稳HK$25.4看HK$29.5–35",
       "signal": "✅ 绿灯持股·严守强支撑",
       "cf_hk": {
-        "net_1d": 0.07,
-        "super_1d": -0.19,
-        "net_5d": 1.91,
-        "net_10d": 5.23,
-        "ratio": 0.87,
+        "net_1d": 0.0,
+        "super_1d": 0.0,
+        "net_5d": 0.0,
+        "net_10d": 0.0,
+        "ratio": 0.0,
         "vwap_20d": 24.86,
         "pnl_vwap": 0.2,
         "up_vol": 80.8,
-        "verdict": "🟢 港股主力共振流入"
+        "verdict": "🟡 港股震荡观望"
       }
     }
   ],
@@ -3072,12 +3176,12 @@
         "sh_close": 3578.63,
         "sh_chg": -0.68,
         "hold_avg": -1.41,
-        "core_avg": 0.38,
+        "core_avg": -0.41,
         "etf_avg": 0.0,
         "up_str": "奥普光电(+9.80%)、宇信科技(+2.77%)、利欧股份(+2.33%)",
-        "dn_str": "长川科技(-4.95%)、雷赛智能(-2.77%)",
-        "anom_cnt": 17,
-        "summary": "收盘实况：上证 3578.63(-0.68%) | 已持8核均值 -1.41% | 领涨：奥普光电(+9.80%)、宇信科技(+2.77%)、利欧股份(+2.33%)；回撤：长川科技(-4.95%)、雷赛智能(-2.77%)"
+        "dn_str": "博通集成(-6.05%)、长川科技(-4.95%)",
+        "anom_cnt": 19,
+        "summary": "收盘实况：上证 3578.63(-0.68%) | 已持8核均值 -1.41% | 领涨：奥普光电(+9.80%)、宇信科技(+2.77%)、利欧股份(+2.33%)；回撤：博通集成(-6.05%)、长川科技(-4.95%)"
       },
       "level": "macro",
       "phase": "③ 年末资金面",
@@ -4862,7 +4966,7 @@
     ]
   },
   "capital_flow_multi": {
-    "as_of": "2026-12-24 02:33 BJT",
+    "as_of": "2026-12-24 02:48 BJT",
     "date": "2026-12-23",
     "sources": [
       "同花顺(THS)",
@@ -4991,7 +5095,7 @@
         "name": "深信服",
         "role": "🔥真龙池",
         "close": 151.08,
-        "chg_pct": -2.25,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 151.08,
@@ -5004,17 +5108,7 @@
           "lock_20d_pct": 3.7,
           "mf_cost_20d": 137.78
         },
-        "em": {
-          "close": 151.08,
-          "chg_pct": -2.25,
-          "amount_yi": 14.46,
-          "net_1d_yi": -1.03,
-          "super_1d_yi": -0.08,
-          "large_1d_yi": -0.96,
-          "net_ratio_pct": -7.14,
-          "net_5d_yi": 0.54,
-          "net_10d_yi": 2.14
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 151.08,
@@ -5033,7 +5127,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟢 多源共振流入",
-          "pos_sources": "3/3",
+          "pos_sources": "2/2",
           "avg_lock_20d_pct": 46.5,
           "avg_mf_cost": 137.27,
           "mf_pnl_pct": 10.1,
@@ -5045,7 +5139,7 @@
         "name": "恩华药业",
         "role": "🏆实盘持有",
         "close": 23.2,
-        "chg_pct": -0.43,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 23.2,
@@ -5058,17 +5152,7 @@
           "lock_20d_pct": 0.0,
           "mf_cost_20d": 23.11
         },
-        "em": {
-          "close": 23.2,
-          "chg_pct": -0.43,
-          "amount_yi": 1.2,
-          "net_1d_yi": 0.04,
-          "super_1d_yi": 0.02,
-          "large_1d_yi": 0.03,
-          "net_ratio_pct": 3.68,
-          "net_5d_yi": 0.02,
-          "net_10d_yi": -0.16
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 23.2,
@@ -5087,7 +5171,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟡 多源分歧洗盘",
-          "pos_sources": "1/3",
+          "pos_sources": "1/2",
           "avg_lock_20d_pct": 35.2,
           "avg_mf_cost": 23.19,
           "mf_pnl_pct": 0.0,
@@ -5099,7 +5183,7 @@
         "name": "中国船舶",
         "role": "⚠️待清/减",
         "close": 36.6,
-        "chg_pct": -0.16,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 36.6,
@@ -5112,17 +5196,7 @@
           "lock_20d_pct": 0.0,
           "mf_cost_20d": 36.16
         },
-        "em": {
-          "close": 36.6,
-          "chg_pct": -0.16,
-          "amount_yi": 15.07,
-          "net_1d_yi": -1.03,
-          "super_1d_yi": 0.09,
-          "large_1d_yi": -1.12,
-          "net_ratio_pct": -6.82,
-          "net_5d_yi": -0.51,
-          "net_10d_yi": -6.21
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 36.6,
@@ -5141,7 +5215,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🔴 多源共振流出",
-          "pos_sources": "0/3",
+          "pos_sources": "0/2",
           "avg_lock_20d_pct": 0.0,
           "avg_mf_cost": 36.28,
           "mf_pnl_pct": 0.9,
@@ -5153,7 +5227,7 @@
         "name": "海康威视",
         "role": "🏆实盘持有",
         "close": 36.34,
-        "chg_pct": 1.08,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 36.34,
@@ -5166,17 +5240,7 @@
           "lock_20d_pct": 0.0,
           "mf_cost_20d": 35.22
         },
-        "em": {
-          "close": 36.34,
-          "chg_pct": 1.08,
-          "amount_yi": 18.64,
-          "net_1d_yi": -0.54,
-          "super_1d_yi": -0.05,
-          "large_1d_yi": -0.5,
-          "net_ratio_pct": -2.91,
-          "net_5d_yi": -1.67,
-          "net_10d_yi": -1.64
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 36.36,
@@ -5195,7 +5259,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟡 多源分歧洗盘",
-          "pos_sources": "1/3",
+          "pos_sources": "1/2",
           "avg_lock_20d_pct": 38.8,
           "avg_mf_cost": 35.31,
           "mf_pnl_pct": 2.9,
@@ -5207,7 +5271,7 @@
         "name": "三只松鼠",
         "role": "⚠️待清/减",
         "close": 18.21,
-        "chg_pct": -2.36,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 18.21,
@@ -5220,17 +5284,7 @@
           "lock_20d_pct": 0.0,
           "mf_cost_20d": 18.59
         },
-        "em": {
-          "close": 18.21,
-          "chg_pct": -2.36,
-          "amount_yi": 2.22,
-          "net_1d_yi": -0.14,
-          "super_1d_yi": 0.02,
-          "large_1d_yi": -0.16,
-          "net_ratio_pct": -6.11,
-          "net_5d_yi": -0.29,
-          "net_10d_yi": -0.79
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 18.21,
@@ -5249,7 +5303,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟡 多源分歧洗盘",
-          "pos_sources": "1/3",
+          "pos_sources": "1/2",
           "avg_lock_20d_pct": 24.0,
           "avg_mf_cost": 18.64,
           "mf_pnl_pct": -2.3,
@@ -5261,7 +5315,7 @@
         "name": "长川科技",
         "role": "⚠️待清/减",
         "close": 190.39,
-        "chg_pct": -4.95,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 190.39,
@@ -5274,17 +5328,7 @@
           "lock_20d_pct": 10.1,
           "mf_cost_20d": 226.36
         },
-        "em": {
-          "close": 190.39,
-          "chg_pct": -4.95,
-          "amount_yi": 32.5,
-          "net_1d_yi": -2.55,
-          "super_1d_yi": -0.87,
-          "large_1d_yi": -1.68,
-          "net_ratio_pct": -7.84,
-          "net_5d_yi": -10.48,
-          "net_10d_yi": -7.29
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 190.14,
@@ -5303,7 +5347,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟢 多源共振流入",
-          "pos_sources": "2/3",
+          "pos_sources": "2/2",
           "avg_lock_20d_pct": 38.9,
           "avg_mf_cost": 219.78,
           "mf_pnl_pct": -13.4,
@@ -5315,7 +5359,7 @@
         "name": "北方华创",
         "role": "🏆实盘持有",
         "close": 515.0,
-        "chg_pct": -2.46,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 515.0,
@@ -5328,17 +5372,7 @@
           "lock_20d_pct": 30.4,
           "mf_cost_20d": 548.97
         },
-        "em": {
-          "close": 515.0,
-          "chg_pct": -2.46,
-          "amount_yi": 41.56,
-          "net_1d_yi": -1.52,
-          "super_1d_yi": -0.94,
-          "large_1d_yi": -0.58,
-          "net_ratio_pct": -3.65,
-          "net_5d_yi": 0.47,
-          "net_10d_yi": 17.1
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 515.0,
@@ -5357,7 +5391,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟢 三源共振深锁",
-          "pos_sources": "3/3",
+          "pos_sources": "2/2",
           "avg_lock_20d_pct": 51.8,
           "avg_mf_cost": 547.35,
           "mf_pnl_pct": -5.9,
@@ -5369,7 +5403,7 @@
         "name": "双环传动",
         "role": "🤖机器人",
         "close": 51.73,
-        "chg_pct": -1.47,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 51.73,
@@ -5382,17 +5416,7 @@
           "lock_20d_pct": 38.2,
           "mf_cost_20d": 46.49
         },
-        "em": {
-          "close": 51.73,
-          "chg_pct": -1.47,
-          "amount_yi": 19.57,
-          "net_1d_yi": -0.96,
-          "super_1d_yi": -0.21,
-          "large_1d_yi": -0.76,
-          "net_ratio_pct": -4.92,
-          "net_5d_yi": -3.63,
-          "net_10d_yi": 2.29
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 51.73,
@@ -5416,7 +5440,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟢 三源共振深锁",
-          "pos_sources": "3/3",
+          "pos_sources": "2/2",
           "avg_lock_20d_pct": 64.7,
           "avg_mf_cost": 47.13,
           "mf_pnl_pct": 9.8,
@@ -5430,7 +5454,7 @@
         "name": "雷赛智能",
         "role": "🤖机器人",
         "close": 56.79,
-        "chg_pct": -2.77,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 56.79,
@@ -5443,17 +5467,7 @@
           "lock_20d_pct": 29.4,
           "mf_cost_20d": 55.11
         },
-        "em": {
-          "close": 56.79,
-          "chg_pct": -2.77,
-          "amount_yi": 8.8,
-          "net_1d_yi": -0.34,
-          "super_1d_yi": 0.04,
-          "large_1d_yi": -0.38,
-          "net_ratio_pct": -3.87,
-          "net_5d_yi": -1.93,
-          "net_10d_yi": 1.43
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 56.79,
@@ -5477,7 +5491,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟢 三源共振深锁",
-          "pos_sources": "3/3",
+          "pos_sources": "2/2",
           "avg_lock_20d_pct": 63.3,
           "avg_mf_cost": 54.47,
           "mf_pnl_pct": 4.3,
@@ -5491,7 +5505,7 @@
         "name": "东鹏饮料",
         "role": "🏆实盘持有",
         "close": 118.06,
-        "chg_pct": -2.41,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 118.06,
@@ -5504,17 +5518,7 @@
           "lock_20d_pct": 11.1,
           "mf_cost_20d": 119.63
         },
-        "em": {
-          "close": 118.06,
-          "chg_pct": -2.41,
-          "amount_yi": 6.98,
-          "net_1d_yi": -0.42,
-          "super_1d_yi": -0.26,
-          "large_1d_yi": -0.16,
-          "net_ratio_pct": -5.96,
-          "net_5d_yi": -0.46,
-          "net_10d_yi": -0.35
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 117.9,
@@ -5533,7 +5537,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟢 多源共振流入",
-          "pos_sources": "2/3",
+          "pos_sources": "2/2",
           "avg_lock_20d_pct": 19.4,
           "avg_mf_cost": 118.53,
           "mf_pnl_pct": -0.4,
@@ -5545,7 +5549,7 @@
         "name": "山西汾酒",
         "role": "🛍️消费",
         "close": 152.04,
-        "chg_pct": 0.16,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 152.04,
@@ -5558,17 +5562,7 @@
           "lock_20d_pct": 0.0,
           "mf_cost_20d": 146.24
         },
-        "em": {
-          "close": 152.04,
-          "chg_pct": 0.16,
-          "amount_yi": 14.04,
-          "net_1d_yi": -0.73,
-          "super_1d_yi": -0.5,
-          "large_1d_yi": -0.23,
-          "net_ratio_pct": -5.21,
-          "net_5d_yi": 1.07,
-          "net_10d_yi": -7.3
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 152.04,
@@ -5587,7 +5581,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟡 多源分歧洗盘",
-          "pos_sources": "1/3",
+          "pos_sources": "1/2",
           "avg_lock_20d_pct": 26.7,
           "avg_mf_cost": 148.16,
           "mf_pnl_pct": 2.6,
@@ -5599,7 +5593,7 @@
         "name": "今世缘",
         "role": "🛍️消费",
         "close": 31.99,
-        "chg_pct": -1.3,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 31.99,
@@ -5612,17 +5606,7 @@
           "lock_20d_pct": 0.0,
           "mf_cost_20d": 34.06
         },
-        "em": {
-          "close": 31.99,
-          "chg_pct": -1.3,
-          "amount_yi": 3.26,
-          "net_1d_yi": -0.19,
-          "super_1d_yi": 0.11,
-          "large_1d_yi": -0.3,
-          "net_ratio_pct": -5.87,
-          "net_5d_yi": -0.85,
-          "net_10d_yi": -2.82
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 31.98,
@@ -5641,7 +5625,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟡 多源分歧洗盘",
-          "pos_sources": "1/3",
+          "pos_sources": "1/2",
           "avg_lock_20d_pct": 21.3,
           "avg_mf_cost": 33.61,
           "mf_pnl_pct": -4.8,
@@ -5653,7 +5637,7 @@
         "name": "利欧股份",
         "role": "🔥真龙池",
         "close": 4.39,
-        "chg_pct": 2.33,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 4.39,
@@ -5666,17 +5650,7 @@
           "lock_20d_pct": 11.6,
           "mf_cost_20d": 4.41
         },
-        "em": {
-          "close": 4.39,
-          "chg_pct": 2.33,
-          "amount_yi": 28.1,
-          "net_1d_yi": -0.21,
-          "super_1d_yi": -0.03,
-          "large_1d_yi": -0.18,
-          "net_ratio_pct": -0.75,
-          "net_5d_yi": 5.14,
-          "net_10d_yi": -1.8
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 4.39,
@@ -5711,7 +5685,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟢 多源共振流入",
-          "pos_sources": "2/3",
+          "pos_sources": "2/2",
           "avg_lock_20d_pct": 44.2,
           "avg_mf_cost": 4.43,
           "mf_pnl_pct": -0.9,
@@ -5726,7 +5700,7 @@
         "name": "宇信科技",
         "role": "🔥真龙池",
         "close": 19.65,
-        "chg_pct": 2.77,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 19.65,
@@ -5739,17 +5713,7 @@
           "lock_20d_pct": 68.6,
           "mf_cost_20d": 18.1
         },
-        "em": {
-          "close": 19.65,
-          "chg_pct": 2.77,
-          "amount_yi": 19.3,
-          "net_1d_yi": 1.02,
-          "super_1d_yi": 0.25,
-          "large_1d_yi": 0.77,
-          "net_ratio_pct": 5.29,
-          "net_5d_yi": 4.41,
-          "net_10d_yi": 7.04
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 19.65,
@@ -5773,7 +5737,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟢 三源共振深锁",
-          "pos_sources": "3/3",
+          "pos_sources": "2/2",
           "avg_lock_20d_pct": 78.2,
           "avg_mf_cost": 17.97,
           "mf_pnl_pct": 9.3,
@@ -5787,7 +5751,7 @@
         "name": "用友网络",
         "role": "🔥真龙池",
         "close": 9.42,
-        "chg_pct": -2.28,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 9.42,
@@ -5800,17 +5764,7 @@
           "lock_20d_pct": 71.0,
           "mf_cost_20d": 9.1
         },
-        "em": {
-          "close": 9.42,
-          "chg_pct": -2.28,
-          "amount_yi": 11.66,
-          "net_1d_yi": 0.16,
-          "super_1d_yi": -0.14,
-          "large_1d_yi": 0.3,
-          "net_ratio_pct": 1.39,
-          "net_5d_yi": 6.18,
-          "net_10d_yi": 7.95
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 9.42,
@@ -5829,7 +5783,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟢 三源共振深锁",
-          "pos_sources": "3/3",
+          "pos_sources": "2/2",
           "avg_lock_20d_pct": 74.0,
           "avg_mf_cost": 9.02,
           "mf_pnl_pct": 4.4,
@@ -5841,7 +5795,7 @@
         "name": "天融信",
         "role": "🔥真龙池",
         "close": 7.0,
-        "chg_pct": 0.14,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 7.0,
@@ -5854,17 +5808,7 @@
           "lock_20d_pct": 48.6,
           "mf_cost_20d": 6.91
         },
-        "em": {
-          "close": 7.0,
-          "chg_pct": 0.14,
-          "amount_yi": 9.76,
-          "net_1d_yi": 0.21,
-          "super_1d_yi": 0.29,
-          "large_1d_yi": -0.09,
-          "net_ratio_pct": 2.11,
-          "net_5d_yi": 0.62,
-          "net_10d_yi": 1.97
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 7.0,
@@ -5883,7 +5827,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟢 三源共振深锁",
-          "pos_sources": "3/3",
+          "pos_sources": "2/2",
           "avg_lock_20d_pct": 61.2,
           "avg_mf_cost": 6.85,
           "mf_pnl_pct": 2.2,
@@ -5895,7 +5839,7 @@
         "name": "奥普光电",
         "role": "🔥真龙池",
         "close": 49.09,
-        "chg_pct": 9.8,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 49.09,
@@ -5908,17 +5852,7 @@
           "lock_20d_pct": 90.2,
           "mf_cost_20d": 44.12
         },
-        "em": {
-          "close": 49.09,
-          "chg_pct": 9.8,
-          "amount_yi": 14.2,
-          "net_1d_yi": 1.96,
-          "super_1d_yi": 2.2,
-          "large_1d_yi": -0.25,
-          "net_ratio_pct": 13.79,
-          "net_5d_yi": 3.78,
-          "net_10d_yi": 3.34
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 49.17,
@@ -5953,7 +5887,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟢 三源共振深锁",
-          "pos_sources": "3/3",
+          "pos_sources": "2/2",
           "avg_lock_20d_pct": 90.1,
           "avg_mf_cost": 44.69,
           "mf_pnl_pct": 9.8,
@@ -5968,7 +5902,7 @@
         "name": "海尔智家",
         "role": "🏆实盘持有",
         "close": 23.34,
-        "chg_pct": 0.43,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 23.34,
@@ -5981,17 +5915,7 @@
           "lock_20d_pct": 70.6,
           "mf_cost_20d": 22.8
         },
-        "em": {
-          "close": 23.34,
-          "chg_pct": 0.43,
-          "amount_yi": 7.46,
-          "net_1d_yi": 0.37,
-          "super_1d_yi": 0.08,
-          "large_1d_yi": 0.29,
-          "net_ratio_pct": 4.96,
-          "net_5d_yi": 0.97,
-          "net_10d_yi": 2.23
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 23.26,
@@ -6010,7 +5934,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟢 三源共振深锁",
-          "pos_sources": "3/3",
+          "pos_sources": "2/2",
           "avg_lock_20d_pct": 60.4,
           "avg_mf_cost": 23.04,
           "mf_pnl_pct": 1.3,
@@ -6022,7 +5946,7 @@
         "name": "瑞芯微",
         "role": "🔥真龙池",
         "close": 228.85,
-        "chg_pct": -2.2,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 228.85,
@@ -6035,17 +5959,7 @@
           "lock_20d_pct": 36.6,
           "mf_cost_20d": 232.46
         },
-        "em": {
-          "close": 228.85,
-          "chg_pct": -2.2,
-          "amount_yi": 30.35,
-          "net_1d_yi": -1.95,
-          "super_1d_yi": -1.17,
-          "large_1d_yi": -0.79,
-          "net_ratio_pct": -6.44,
-          "net_5d_yi": 7.13,
-          "net_10d_yi": 7.32
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 228.85,
@@ -6075,7 +5989,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟢 多源共振流入",
-          "pos_sources": "3/3",
+          "pos_sources": "2/2",
           "avg_lock_20d_pct": 49.0,
           "avg_mf_cost": 232.93,
           "mf_pnl_pct": -1.8,
@@ -6085,11 +5999,106 @@
         }
       },
       {
+        "code": "603068",
+        "name": "博通集成",
+        "role": "🔥真龙池",
+        "close": 32.28,
+        "chg_pct": 0.0,
+        "qq": {
+          "date": "2026-12-23",
+          "close": 32.28,
+          "net_1d_yi": -0.19,
+          "net_5d_yi": 0.65,
+          "net_20d_yi": 1.35,
+          "super_1d_yi": -0.16,
+          "big_1d_yi": -0.03,
+          "small_1d_yi": 0.28,
+          "lock_20d_pct": 63.9,
+          "mf_cost_20d": 32.82
+        },
+        "em": {},
+        "sina": {
+          "date": "2026-12-23",
+          "close": 32.26,
+          "net_1d_yi": 0.08,
+          "net_5d_yi": 0.48,
+          "net_20d_yi": 1.51,
+          "lock_20d_pct": 74.8,
+          "mf_cost_20d": 32.56
+        },
+        "tdx_lhb": {
+          "on_list": false,
+          "count": 0
+        },
+        "tdx_block": null,
+        "ths_hot": null,
+        "ths_reason": null,
+        "consensus": {
+          "verdict": "🟢 三源共振深锁",
+          "pos_sources": "2/2",
+          "avg_lock_20d_pct": 69.3,
+          "avg_mf_cost": 32.69,
+          "mf_pnl_pct": -1.3,
+          "extra_tags": []
+        }
+      },
+      {
+        "code": "300638",
+        "name": "广和通",
+        "role": "🔥真龙池",
+        "close": 18.44,
+        "chg_pct": 0.0,
+        "qq": {
+          "date": "2026-12-23",
+          "close": 18.44,
+          "net_1d_yi": -0.47,
+          "net_5d_yi": 1.3,
+          "net_20d_yi": 1.36,
+          "super_1d_yi": -0.36,
+          "big_1d_yi": -0.11,
+          "small_1d_yi": 0.66,
+          "lock_20d_pct": 17.5,
+          "mf_cost_20d": 20.76
+        },
+        "em": {},
+        "sina": {
+          "date": "2026-12-23",
+          "close": 18.4,
+          "net_1d_yi": -0.03,
+          "net_5d_yi": 7.72,
+          "net_20d_yi": 8.9,
+          "lock_20d_pct": 59.2,
+          "mf_cost_20d": 20.64
+        },
+        "tdx_lhb": {
+          "on_list": true,
+          "latest_date": "2026-12-17",
+          "reason": "有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券",
+          "net_yi": 4.47,
+          "inst_net_yi": 2.3,
+          "hk_net_yi": -0.3,
+          "seats": 10
+        },
+        "tdx_block": null,
+        "ths_hot": null,
+        "ths_reason": null,
+        "consensus": {
+          "verdict": "🟢 多源共振流入",
+          "pos_sources": "2/2",
+          "avg_lock_20d_pct": 38.4,
+          "avg_mf_cost": 20.7,
+          "mf_pnl_pct": -10.9,
+          "extra_tags": [
+            "TDX龙虎榜(12-17 净+4.47亿 机构+2.30亿外资-0.30亿)"
+          ]
+        }
+      },
+      {
         "code": "000333",
         "name": "美的集团",
         "role": "主线·🛍️ 消",
         "close": 94.68,
-        "chg_pct": 1.05,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 94.68,
@@ -6102,17 +6111,7 @@
           "lock_20d_pct": 0.0,
           "mf_cost_20d": 94.12
         },
-        "em": {
-          "close": 94.68,
-          "chg_pct": 1.05,
-          "amount_yi": 23.37,
-          "net_1d_yi": 2.05,
-          "super_1d_yi": 1.2,
-          "large_1d_yi": 0.84,
-          "net_ratio_pct": 8.76,
-          "net_5d_yi": -1.45,
-          "net_10d_yi": -6.15
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 94.68,
@@ -6131,7 +6130,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟡 多源分歧洗盘",
-          "pos_sources": "1/3",
+          "pos_sources": "1/2",
           "avg_lock_20d_pct": 45.0,
           "avg_mf_cost": 93.51,
           "mf_pnl_pct": 1.3,
@@ -6143,7 +6142,7 @@
         "name": "中兴通讯",
         "role": "主线·🌐 六张",
         "close": 27.46,
-        "chg_pct": -1.79,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 27.46,
@@ -6156,17 +6155,7 @@
           "lock_20d_pct": 0.0,
           "mf_cost_20d": 27.71
         },
-        "em": {
-          "close": 27.46,
-          "chg_pct": -1.79,
-          "amount_yi": 10.75,
-          "net_1d_yi": -1.11,
-          "super_1d_yi": -1.11,
-          "large_1d_yi": -0.0,
-          "net_ratio_pct": -10.32,
-          "net_5d_yi": -1.88,
-          "net_10d_yi": -3.46
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 27.46,
@@ -6185,7 +6174,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟡 多源分歧洗盘",
-          "pos_sources": "1/3",
+          "pos_sources": "1/2",
           "avg_lock_20d_pct": 23.8,
           "avg_mf_cost": 27.65,
           "mf_pnl_pct": -0.7,
@@ -6197,7 +6186,7 @@
         "name": "中国移动",
         "role": "主线·🌐 六张",
         "close": 105.63,
-        "chg_pct": 0.89,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 105.63,
@@ -6210,17 +6199,7 @@
           "lock_20d_pct": 29.4,
           "mf_cost_20d": 105.25
         },
-        "em": {
-          "close": 105.63,
-          "chg_pct": 0.89,
-          "amount_yi": 11.58,
-          "net_1d_yi": -0.29,
-          "super_1d_yi": -0.42,
-          "large_1d_yi": 0.12,
-          "net_ratio_pct": -2.53,
-          "net_5d_yi": -0.71,
-          "net_10d_yi": 0.85
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 105.42,
@@ -6238,8 +6217,8 @@
         "ths_hot": null,
         "ths_reason": null,
         "consensus": {
-          "verdict": "🟢 多源共振流入",
-          "pos_sources": "2/3",
+          "verdict": "🟡 多源分歧洗盘",
+          "pos_sources": "1/2",
           "avg_lock_20d_pct": 14.7,
           "avg_mf_cost": 104.78,
           "mf_pnl_pct": 0.8,
@@ -6251,7 +6230,7 @@
         "name": "伊利股份",
         "role": "🏛️社保10强",
         "close": 33.72,
-        "chg_pct": -0.74,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 33.72,
@@ -6264,17 +6243,7 @@
           "lock_20d_pct": 0.0,
           "mf_cost_20d": 34.03
         },
-        "em": {
-          "close": 33.72,
-          "chg_pct": -0.74,
-          "amount_yi": 13.75,
-          "net_1d_yi": -0.46,
-          "super_1d_yi": 0.16,
-          "large_1d_yi": -0.62,
-          "net_ratio_pct": -3.32,
-          "net_5d_yi": -5.11,
-          "net_10d_yi": -5.85
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 33.73,
@@ -6293,7 +6262,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟡 多源分歧洗盘",
-          "pos_sources": "1/3",
+          "pos_sources": "1/2",
           "avg_lock_20d_pct": 39.1,
           "avg_mf_cost": 33.85,
           "mf_pnl_pct": -0.4,
@@ -6305,7 +6274,7 @@
         "name": "中国建筑",
         "role": "🏛️社保10强",
         "close": 4.74,
-        "chg_pct": 0.21,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 4.74,
@@ -6318,17 +6287,7 @@
           "lock_20d_pct": 51.6,
           "mf_cost_20d": 4.7
         },
-        "em": {
-          "close": 4.74,
-          "chg_pct": 0.21,
-          "amount_yi": 7.42,
-          "net_1d_yi": -0.44,
-          "super_1d_yi": -0.41,
-          "large_1d_yi": -0.03,
-          "net_ratio_pct": -5.96,
-          "net_5d_yi": -0.51,
-          "net_10d_yi": 1.25
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 4.73,
@@ -6347,7 +6306,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟢 三源共振深锁",
-          "pos_sources": "3/3",
+          "pos_sources": "2/2",
           "avg_lock_20d_pct": 52.1,
           "avg_mf_cost": 4.71,
           "mf_pnl_pct": 0.6,
@@ -6359,7 +6318,7 @@
         "name": "招商银行",
         "role": "🏛️社保10强",
         "close": 43.92,
-        "chg_pct": 2.31,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 43.92,
@@ -6372,17 +6331,7 @@
           "lock_20d_pct": 0.0,
           "mf_cost_20d": 42.43
         },
-        "em": {
-          "close": 43.92,
-          "chg_pct": 2.31,
-          "amount_yi": 48.7,
-          "net_1d_yi": -2.69,
-          "super_1d_yi": -5.48,
-          "large_1d_yi": 2.8,
-          "net_ratio_pct": -5.51,
-          "net_5d_yi": -11.21,
-          "net_10d_yi": -29.39
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 43.92,
@@ -6401,7 +6350,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🔴 多源共振流出",
-          "pos_sources": "0/3",
+          "pos_sources": "0/2",
           "avg_lock_20d_pct": 0.0,
           "avg_mf_cost": 42.72,
           "mf_pnl_pct": 2.8,
@@ -6413,7 +6362,7 @@
         "name": "长江电力",
         "role": "🏛️社保10强",
         "close": 30.72,
-        "chg_pct": 0.59,
+        "chg_pct": 0.0,
         "qq": {
           "date": "2026-12-23",
           "close": 30.72,
@@ -6426,17 +6375,7 @@
           "lock_20d_pct": 0.0,
           "mf_cost_20d": 30.89
         },
-        "em": {
-          "close": 30.72,
-          "chg_pct": 0.59,
-          "amount_yi": 29.94,
-          "net_1d_yi": -2.23,
-          "super_1d_yi": -0.55,
-          "large_1d_yi": -1.69,
-          "net_ratio_pct": -7.46,
-          "net_5d_yi": -4.02,
-          "net_10d_yi": -7.91
-        },
+        "em": {},
         "sina": {
           "date": "2026-12-23",
           "close": 30.68,
@@ -6455,7 +6394,7 @@
         "ths_reason": null,
         "consensus": {
           "verdict": "🟡 多源分歧洗盘",
-          "pos_sources": "1/3",
+          "pos_sources": "1/2",
           "avg_lock_20d_pct": 7.0,
           "avg_mf_cost": 30.76,
           "mf_pnl_pct": -0.1,
@@ -6469,68 +6408,68 @@
         "name": "地平线机器人-W",
         "role": "港股物理AI/机器人芯片",
         "close": 3.535,
-        "chg_pct": -3.55,
-        "amount_yi": 6.02,
-        "net_1d_yi": -0.05,
-        "super_1d_yi": 0.14,
-        "large_1d_yi": -0.19,
-        "net_ratio_pct": -0.8,
-        "net_5d_yi": 2.16,
-        "net_10d_yi": 3.49,
+        "chg_pct": 0.0,
+        "amount_yi": 0.0,
+        "net_1d_yi": 0.0,
+        "super_1d_yi": 0.0,
+        "large_1d_yi": 0.0,
+        "net_ratio_pct": 0.0,
+        "net_5d_yi": 0.0,
+        "net_10d_yi": 0.0,
         "vwap_20d": 3.3,
         "pnl_vs_vwap_pct": 7.1,
         "up_vol_20d_pct": 59.3,
-        "verdict": "🟢 港股主力共振流入"
+        "verdict": "🟡 港股震荡观望"
       },
       {
         "code": "00700",
         "name": "腾讯控股",
         "role": "港股核心",
         "close": 360.6,
-        "chg_pct": 4.64,
-        "amount_yi": 143.34,
-        "net_1d_yi": 8.91,
-        "super_1d_yi": 7.41,
-        "large_1d_yi": 1.5,
-        "net_ratio_pct": 6.21,
-        "net_5d_yi": 19.01,
-        "net_10d_yi": 26.46,
+        "chg_pct": 0.0,
+        "amount_yi": 0.0,
+        "net_1d_yi": 0.0,
+        "super_1d_yi": 0.0,
+        "large_1d_yi": 0.0,
+        "net_ratio_pct": 0.0,
+        "net_5d_yi": 0.0,
+        "net_10d_yi": 0.0,
         "vwap_20d": 347.64,
         "pnl_vs_vwap_pct": 3.7,
         "up_vol_20d_pct": 63.3,
-        "verdict": "🟢 港股主力共振流入"
+        "verdict": "🟡 港股震荡观望"
       },
       {
         "code": "09961",
         "name": "携程集团-S",
         "role": "港股核心",
         "close": 338.4,
-        "chg_pct": 1.2,
-        "amount_yi": 4.69,
-        "net_1d_yi": -0.07,
-        "super_1d_yi": -0.29,
-        "large_1d_yi": 0.22,
-        "net_ratio_pct": -1.53,
-        "net_5d_yi": 2.12,
-        "net_10d_yi": 2.1,
+        "chg_pct": 0.0,
+        "amount_yi": 0.0,
+        "net_1d_yi": 0.0,
+        "super_1d_yi": 0.0,
+        "large_1d_yi": 0.0,
+        "net_ratio_pct": 0.0,
+        "net_5d_yi": 0.0,
+        "net_10d_yi": 0.0,
         "vwap_20d": 324.84,
         "pnl_vs_vwap_pct": 4.2,
         "up_vol_20d_pct": 59.5,
-        "verdict": "🟢 港股中线吸筹(短洗)"
+        "verdict": "🟡 港股震荡观望"
       },
       {
         "code": "06181",
         "name": "老铺黄金",
         "role": "港股核心",
         "close": 252.2,
-        "chg_pct": -0.94,
-        "amount_yi": 1.41,
-        "net_1d_yi": -0.0,
-        "super_1d_yi": -0.02,
-        "large_1d_yi": 0.02,
-        "net_ratio_pct": -0.13,
-        "net_5d_yi": -0.1,
-        "net_10d_yi": 0.4,
+        "chg_pct": 0.0,
+        "amount_yi": 0.0,
+        "net_1d_yi": 0.0,
+        "super_1d_yi": 0.0,
+        "large_1d_yi": 0.0,
+        "net_ratio_pct": 0.0,
+        "net_5d_yi": 0.0,
+        "net_10d_yi": 0.0,
         "vwap_20d": 264.89,
         "pnl_vs_vwap_pct": -4.8,
         "up_vol_20d_pct": 50.1,
@@ -6541,14 +6480,14 @@
         "name": "泡泡玛特",
         "role": "港股核心",
         "close": 141.6,
-        "chg_pct": 0.71,
-        "amount_yi": 6.01,
-        "net_1d_yi": -0.65,
-        "super_1d_yi": -0.44,
-        "large_1d_yi": -0.21,
-        "net_ratio_pct": -10.79,
-        "net_5d_yi": -0.89,
-        "net_10d_yi": 0.07,
+        "chg_pct": 0.0,
+        "amount_yi": 0.0,
+        "net_1d_yi": 0.0,
+        "super_1d_yi": 0.0,
+        "large_1d_yi": 0.0,
+        "net_ratio_pct": 0.0,
+        "net_5d_yi": 0.0,
+        "net_10d_yi": 0.0,
         "vwap_20d": 137.61,
         "pnl_vs_vwap_pct": 2.9,
         "up_vol_20d_pct": 60.8,
@@ -6559,108 +6498,108 @@
         "name": "京东集团-SW",
         "role": "港股核心",
         "close": 107.0,
-        "chg_pct": 2.98,
-        "amount_yi": 8.91,
-        "net_1d_yi": -0.19,
-        "super_1d_yi": 0.07,
-        "large_1d_yi": -0.26,
-        "net_ratio_pct": -2.1,
-        "net_5d_yi": 1.89,
-        "net_10d_yi": 4.29,
+        "chg_pct": 0.0,
+        "amount_yi": 0.0,
+        "net_1d_yi": 0.0,
+        "super_1d_yi": 0.0,
+        "large_1d_yi": 0.0,
+        "net_ratio_pct": 0.0,
+        "net_5d_yi": 0.0,
+        "net_10d_yi": 0.0,
         "vwap_20d": 102.87,
         "pnl_vs_vwap_pct": 4.0,
         "up_vol_20d_pct": 56.7,
-        "verdict": "🟢 港股主力共振流入"
+        "verdict": "🟡 港股震荡观望"
       },
       {
         "code": "09988",
         "name": "阿里巴巴-W",
         "role": "港股核心",
         "close": 83.85,
-        "chg_pct": 2.88,
-        "amount_yi": 52.45,
-        "net_1d_yi": 6.48,
-        "super_1d_yi": 5.42,
-        "large_1d_yi": 1.07,
-        "net_ratio_pct": 12.36,
-        "net_5d_yi": 15.85,
-        "net_10d_yi": 25.28,
+        "chg_pct": 0.0,
+        "amount_yi": 0.0,
+        "net_1d_yi": 0.0,
+        "super_1d_yi": 0.0,
+        "large_1d_yi": 0.0,
+        "net_ratio_pct": 0.0,
+        "net_5d_yi": 0.0,
+        "net_10d_yi": 0.0,
         "vwap_20d": 84.8,
         "pnl_vs_vwap_pct": -1.1,
         "up_vol_20d_pct": 70.8,
-        "verdict": "🟢 港股主力共振流入"
+        "verdict": "🟡 港股震荡观望"
       },
       {
         "code": "01810",
         "name": "小米集团-W",
         "role": "港股核心",
         "close": 24.7,
-        "chg_pct": 0.98,
-        "amount_yi": 27.18,
-        "net_1d_yi": 3.17,
-        "super_1d_yi": 2.37,
-        "large_1d_yi": 0.8,
-        "net_ratio_pct": 11.65,
-        "net_5d_yi": 10.54,
-        "net_10d_yi": 19.89,
+        "chg_pct": 0.0,
+        "amount_yi": 0.0,
+        "net_1d_yi": 0.0,
+        "super_1d_yi": 0.0,
+        "large_1d_yi": 0.0,
+        "net_ratio_pct": 0.0,
+        "net_5d_yi": 0.0,
+        "net_10d_yi": 0.0,
         "vwap_20d": 25.16,
         "pnl_vs_vwap_pct": -1.8,
         "up_vol_20d_pct": 39.5,
-        "verdict": "🟢 港股主力共振流入"
+        "verdict": "🟡 港股震荡观望"
       },
       {
         "code": "01211",
         "name": "比亚迪股份",
         "role": "港股核心",
         "close": 56.55,
-        "chg_pct": 0.71,
-        "amount_yi": 9.45,
-        "net_1d_yi": -0.1,
-        "super_1d_yi": -0.07,
-        "large_1d_yi": -0.03,
-        "net_ratio_pct": -1.1,
-        "net_5d_yi": 1.99,
-        "net_10d_yi": 9.77,
+        "chg_pct": 0.0,
+        "amount_yi": 0.0,
+        "net_1d_yi": 0.0,
+        "super_1d_yi": 0.0,
+        "large_1d_yi": 0.0,
+        "net_ratio_pct": 0.0,
+        "net_5d_yi": 0.0,
+        "net_10d_yi": 0.0,
         "vwap_20d": 56.53,
         "pnl_vs_vwap_pct": 0.0,
         "up_vol_20d_pct": 49.4,
-        "verdict": "🟢 港股中线吸筹(短洗)"
+        "verdict": "🟡 港股震荡观望"
       },
       {
         "code": "00981",
         "name": "中芯国际",
         "role": "港股核心",
         "close": 44.48,
-        "chg_pct": -3.18,
-        "amount_yi": 35.59,
-        "net_1d_yi": 0.81,
-        "super_1d_yi": 0.22,
-        "large_1d_yi": 0.59,
-        "net_ratio_pct": 2.27,
-        "net_5d_yi": 3.52,
-        "net_10d_yi": 2.89,
+        "chg_pct": 0.0,
+        "amount_yi": 0.0,
+        "net_1d_yi": 0.0,
+        "super_1d_yi": 0.0,
+        "large_1d_yi": 0.0,
+        "net_ratio_pct": 0.0,
+        "net_5d_yi": 0.0,
+        "net_10d_yi": 0.0,
         "vwap_20d": 51.36,
         "pnl_vs_vwap_pct": -13.4,
         "up_vol_20d_pct": 41.7,
-        "verdict": "🟢 港股主力共振流入"
+        "verdict": "🟡 港股震荡观望"
       },
       {
         "code": "02899",
         "name": "紫金矿业",
         "role": "港股核心",
         "close": 24.9,
-        "chg_pct": 1.14,
-        "amount_yi": 8.21,
-        "net_1d_yi": 0.07,
-        "super_1d_yi": -0.19,
-        "large_1d_yi": 0.26,
-        "net_ratio_pct": 0.87,
-        "net_5d_yi": 1.91,
-        "net_10d_yi": 5.23,
+        "chg_pct": 0.0,
+        "amount_yi": 0.0,
+        "net_1d_yi": 0.0,
+        "super_1d_yi": 0.0,
+        "large_1d_yi": 0.0,
+        "net_ratio_pct": 0.0,
+        "net_5d_yi": 0.0,
+        "net_10d_yi": 0.0,
         "vwap_20d": 24.86,
         "pnl_vs_vwap_pct": 0.2,
         "up_vol_20d_pct": 80.8,
-        "verdict": "🟢 港股主力共振流入"
+        "verdict": "🟡 港股震荡观望"
       }
     ]
   }
