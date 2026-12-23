@@ -561,20 +561,94 @@ def main():
         if isinstance(data.get("calendar_meta"), dict):
             data["calendar_meta"]["updated"] = now_label
 
-    # 5-source capital-flow cross-validation (同花顺 + 通达信 + 腾讯 + 东财 + 新浪)
+    # 全量 A股(五源) + 港股(双源) 资金面交叉验证（同花顺 + 通达信 + 腾讯 + 东财 + 新浪）
     try:
-        from capital_flow_multi import analyze_stocks_multi_source
-        cf_targets = []
-        seen_cf = set()
-        for grp_name in ("holding_keep", "holding_sell", "rec_domestic"):
-            for s in data.get("full_portfolio", []):
-                if s.get("group") == grp_name and s.get("market") in ("sh", "sz") and s["code"] not in seen_cf:
-                    seen_cf.add(s["code"])
-                    cf_targets.append((s["code"], s["name"]))
-        if cf_targets:
-            cf_report = analyze_stocks_multi_source(cf_targets[:18], date_str=latest_date, include_em=True)
+        from capital_flow_multi import analyze_all_cn_and_hk
+        cn_targets = []
+        seen_cn = set()
+
+        def _add_cn(code, name, tag):
+            c = str(code).strip()
+            if c and c not in seen_cn and not c.startswith(("159", "16", "51", "56", "58")):
+                seen_cn.add(c)
+                cn_targets.append({"code": c, "name": name, "tag": tag})
+
+        # 1. 当前实盘持仓 & 观察池 (full_portfolio)
+        grp_label = {
+            "holding_keep": "🏆实盘持有",
+            "holding_rotate": "⚠️待清/减",
+            "rec_domestic": "🔥真龙池",
+            "robot_4": "🤖机器人",
+            "consumer_5": "🛍️消费",
+        }
+        for s in data.get("full_portfolio", []):
+            if s.get("market") in ("sh", "sz"):
+                _add_cn(s["code"], s["name"], grp_label.get(s.get("group", ""), "A股"))
+
+        # 2. 五大主线10强池 (five_themes_10)
+        ft = data.get("five_themes_10") or {}
+        for st in (ft.get("items") or []):
+            tname = st.get("theme") or "五大主线"
+            _add_cn(st.get("code", ""), st.get("name", ""), f"主线·{tname[:4]}")
+
+        # 3. 社保基金10强 (ssf_10)
+        ssf = data.get("ssf_10") or {}
+        for st in (ssf.get("items") or []):
+            _add_cn(st.get("code", ""), st.get("name", ""), "🏛️社保10强")
+
+        # 4. 全部港股核心 (hk_core)
+        hk_targets = []
+        seen_hk = set()
+        for s in data.get("hk_core", []):
+            c5 = str(s.get("code", "")).strip().zfill(5)
+            if c5 and c5 not in seen_hk:
+                seen_hk.add(c5)
+                hk_targets.append({"code": c5, "name": s.get("name", ""), "tag": s.get("sector") or "港股核心"})
+
+        if cn_targets or hk_targets:
+            cf_report = analyze_all_cn_and_hk(cn_targets, hk_targets, date_str=latest_date)
             data["capital_flow_multi"] = cf_report
-            print(f"[INFO] 五源资金面交叉验证完成: {len(cf_report.get('stocks', []))} 只标的 ({', '.join(cf_report.get('sources', []))})")
+
+            # 将精简多源资金面字段回写到 full_portfolio 与 hk_core 每张个股卡片
+            cn_map = {r["code"]: r for r in cf_report.get("stocks", [])}
+            for s in data.get("full_portfolio", []):
+                r = cn_map.get(str(s.get("code", "")).strip())
+                if r:
+                    c = r["consensus"]
+                    s["cf_multi"] = {
+                        "qq_20d": r["qq"].get("net_20d_yi") if r["qq"] else None,
+                        "em_10d": r["em"].get("net_10d_yi") if r["em"] else None,
+                        "em_1d": r["em"].get("net_1d_yi") if r["em"] else None,
+                        "sina_20d": r["sina"].get("net_20d_yi") if r["sina"] else None,
+                        "lock_20d": c["avg_lock_20d_pct"],
+                        "mf_cost": c["avg_mf_cost"],
+                        "mf_pnl": c["mf_pnl_pct"],
+                        "verdict": c["verdict"],
+                        "pos_src": c["pos_sources"],
+                        "tags": c["extra_tags"],
+                    }
+
+            hk_map = {r["code"]: r for r in cf_report.get("hk_stocks", [])}
+            for s in data.get("hk_core", []):
+                c5 = str(s.get("code", "")).strip().zfill(5)
+                r = hk_map.get(c5)
+                if r:
+                    s["cf_hk"] = {
+                        "net_1d": r["net_1d_yi"],
+                        "super_1d": r["super_1d_yi"],
+                        "net_5d": r["net_5d_yi"],
+                        "net_10d": r["net_10d_yi"],
+                        "ratio": r["net_ratio_pct"],
+                        "vwap_20d": r["vwap_20d"],
+                        "pnl_vwap": r["pnl_vs_vwap_pct"],
+                        "up_vol": r["up_vol_20d_pct"],
+                        "verdict": r["verdict"],
+                    }
+
+            print(
+                f"[INFO] 全量资金面交叉验证完成: A股 {len(cf_report.get('stocks', []))} 只(五源) + "
+                f"港股 {len(cf_report.get('hk_stocks', []))} 只(双源)"
+            )
     except Exception as exc:
         print(f"[WARN] 五源资金面交叉验证跳过: {exc}")
 

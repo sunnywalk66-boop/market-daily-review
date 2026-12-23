@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """
-多源 A 股资金面交叉验证引擎（零第三方依赖 · 纯标准库 · GitHub Actions 100% 兼容）
+多源 A股 + 港股 资金面交叉验证引擎（零第三方依赖 · 纯标准库 · GitHub Actions 100% 兼容）
 数据源整合自开源项目 simonlin1212/a-stock-data (Apache-2.0) 及多源公开行情接口：
-  1. 同花顺 (THS): 人气热榜 Top100 / 当日强势股题材归因 / 沪股通北向实时分钟流向
-  2. 通达信 (TDX): 通达信数据中心(page3.tdx.com.cn / hot.icfqs.com) 个股龙虎榜营业部席位 / 全市场大宗交易
-  3. 腾讯财经 (QQ): 个股近20日主力净流入 + 当日超大/大/中/小单四档 + 行业板块资金流排行（零封IP）
-  4. 东方财富 (EM): 个股近20日主力/超大单/大单资金流（带温和节流防封，自动容灾）
-  5. 新浪财经 (Sina): 个股近20日主力净流入 + 20日主力锁仓率 + 20日加权主力成本
+  A股五源：
+    1. 同花顺 (THS): 人气热榜 Top100 / 当日强势股题材归因 / 沪股通北向实时分钟流向
+    2. 通达信 (TDX): 通达信数据中心(page3.tdx.com.cn / hot.icfqs.com) 个股龙虎榜营业部席位 / 全市场大宗交易
+    3. 腾讯财经 (QQ): 个股近20日主力净流入 + 当日超大/大/中/小单四档 + 行业板块资金流排行（零封IP）
+    4. 东方财富 (EM): 单次批量拉取全部A股 1D/5D/10D 主力 + 超大单 + 大单 + 主力净占比（100%命中、零频控）
+    5. 新浪财经 (Sina): 个股近20日主力净流入 + 20日主力锁仓率 + 20日加权主力成本
+  港股双源：
+    1. 东方财富港股批量资金流 (secid=116.xxxxx): 当日主力/超大单/大单/主力净占比 + 5D主力 + 10D主力（港元）
+    2. 腾讯港股20日K线 (web.ifzq.gtimg.cn): 20日量价加权成本(VWAP20) + 现价浮盈亏 + 20日阳线量能承接比
 
 用法：
-  python3 scripts/capital_flow_multi.py 002371 300454 002131 605499
-  python3 scripts/capital_flow_multi.py --watchlist   # 扫描当前持仓+核心池并输出JSON/表格
+  python3 scripts/capital_flow_multi.py --watchlist
+  python3 scripts/capital_flow_multi.py 002371 300454 002131
 """
 from __future__ import annotations
 
@@ -18,12 +22,8 @@ import concurrent.futures
 import json
 import socket
 import sys
-import threading
-import time
-import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
 # 强制 IPv4，规避云主机 IPv6 偶发超时
 _orig_getaddrinfo = socket.getaddrinfo
@@ -37,13 +37,10 @@ UA = (
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 )
 
-_EM_LOCK = threading.Lock()
-_EM_LAST_TS = 0.0
-
 
 def _market_prefix(code: str) -> str:
-    c = str(code).strip()
-    if c.startswith(("sh", "sz", "bj")):
+    c = str(code).strip().lower()
+    if c.startswith(("sh", "sz", "bj", "hk")):
         return c[:2]
     if c.startswith(("6", "5", "9")):
         return "sh"
@@ -54,7 +51,7 @@ def _market_prefix(code: str) -> str:
 
 def _norm_code(code: str) -> str:
     c = str(code).strip().lower()
-    if c.startswith(("sh", "sz", "bj")):
+    if c.startswith(("sh", "sz", "bj", "hk")):
         return c[2:]
     return c
 
@@ -84,7 +81,6 @@ def _http_post_json(url: str, body: dict, headers: dict | None = None, timeout: 
 # 1. 同花顺 (THS / 10jqka) — 人气热榜 + 强势股归因 + 沪股通北向分钟流向
 # =============================================================================
 def fetch_ths_hot_list(period: str = "day") -> dict[str, dict]:
-    """同花顺实时人气热榜 Top100，返回 {6位代码: {...}}。"""
     url = (
         "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock"
         f"?stock_type=a&type={period}&list_type=normal"
@@ -113,7 +109,6 @@ def fetch_ths_hot_list(period: str = "day") -> dict[str, dict]:
 
 
 def fetch_ths_hot_reason(date_str: str | None = None) -> dict[str, dict]:
-    """同花顺当日强势股归因，返回 {6位代码: {reason, dde_net, pct, turnover}}。"""
     if not date_str:
         date_str = datetime.now(BJT).strftime("%Y-%m-%d")
     url = (
@@ -141,7 +136,6 @@ def fetch_ths_hot_reason(date_str: str | None = None) -> dict[str, dict]:
 
 
 def fetch_ths_northbound() -> dict:
-    """同花顺沪深股通当日实时分钟流向（重点参考沪股通 hgt_yi）。"""
     url = "https://data.hexin.cn/market/hsgtApi/method/dayChart/"
     try:
         d = _http_get_json(
@@ -187,7 +181,6 @@ def _tdx_call(entry: str, params: list, host: str = "page3") -> list[list[dict]]
 
 
 def fetch_tdx_dragon_tiger(code: str, lookback_days: int = 10, end_date: str | None = None) -> dict:
-    """通达信数据中心：查询个股近 N 个自然日龙虎榜席位（机构/沪深股通/游资净额）。"""
     digits = _norm_code(code)
     end_dt = datetime.strptime(end_date, "%Y-%m-%d") if end_date else datetime.now(BJT)
     start_str = (end_dt - timedelta(days=lookback_days)).strftime("%Y-%m-%d")
@@ -198,7 +191,6 @@ def fetch_tdx_dragon_tiger(code: str, lookback_days: int = 10, end_date: str | N
             return {"on_list": False, "count": 0}
         rows = tables[0]
         reasons = {str(r.get("rq", ""))[:10]: r.get("sbmc", "") for r in (tables[1] if len(tables) > 1 else [])}
-        # 取最近一次上榜日期的当日(dr)席位（若无dr取3r）
         dates = sorted({str(r.get("rq", ""))[:10] for r in rows if r.get("rq")})
         latest = dates[-1]
         latest_rows = [r for r in rows if str(r.get("rq", ""))[:10] == latest]
@@ -234,7 +226,6 @@ def fetch_tdx_dragon_tiger(code: str, lookback_days: int = 10, end_date: str | N
 
 
 def fetch_tdx_block_trades(date_str: str | None = None) -> dict[str, dict]:
-    """通达信数据中心：当日全市场大宗交易汇总，返回 {6位代码: {trades, amount_wan, avg_premium_pct}}。"""
     if not date_str:
         date_str = datetime.now(BJT).strftime("%Y-%m-%d")
     try:
@@ -269,13 +260,12 @@ def fetch_tdx_block_trades(date_str: str | None = None) -> dict[str, dict]:
 
 
 # =============================================================================
-# 3. 腾讯财经 (QQ) — 个股近20日主力资金流 + 当日四档 + 行业板块资金流排行
+# 3. 腾讯财经 (QQ) — 个股近20日主力资金流 + 当日四档 + 行业板块资金流 + 港股20D K线
 # =============================================================================
 def fetch_tencent_fund_flow(code: str, days: int = 20) -> dict:
-    """腾讯主力资金流（零封IP，单笔≥20万或≥6万股为主力），返回20D/5D/当日净额、四档及锁仓率。"""
     digits = _norm_code(code)
     mkt = _market_prefix(code)
-    if mkt == "bj":
+    if mkt in ("bj", "hk"):
         return {}
     symbol = f"{mkt}{digits}"
     url = (
@@ -295,11 +285,8 @@ def fetch_tencent_fund_flow(code: str, days: int = 20) -> dict:
         net_5d = sum(nets[-5:])
         net_1d = nets[-1]
 
-        # 20日主力锁仓率 = 净流入 / 累计正流入（衡量拉升后主力残留比例）
         pos_in = sum(x for x in nets if x > 0)
         lock_pct = round(max(0.0, min(100.0, (net_20d / pos_in * 100))) if pos_in > 0 else 0.0, 1)
-
-        # 20日主力加权建仓成本（按正向净流入加权价格）
         pos_w = sum(x * p for x, p in zip(nets, prices) if x > 0 and p > 0)
         mf_cost = round(pos_w / pos_in, 2) if pos_in > 0 else 0.0
 
@@ -321,7 +308,6 @@ def fetch_tencent_fund_flow(code: str, days: int = 20) -> dict:
 
 
 def fetch_tencent_board_flow(kind: str = "industry", top_n: int = 6) -> dict:
-    """腾讯板块主力资金流排行（industry=申万一级行业, concept=概念板块）。"""
     board_map = {"industry": "hy", "concept": "gn"}
     bt = board_map.get(kind, "hy")
     url = (
@@ -351,66 +337,99 @@ def fetch_tencent_board_flow(kind: str = "industry", top_n: int = 6) -> dict:
         return {"top_in": [], "top_out": []}
 
 
-# =============================================================================
-# 4. 东方财富 (EM) — 个股近20日主力/超大单/大单资金流（内置温和节流防封）
-# =============================================================================
-def fetch_em_fund_flow(code: str, days: int = 20) -> dict:
-    """东财 push2his 资金流（串行节流防风控，失败静默降级）。"""
-    global _EM_LAST_TS
-    digits = _norm_code(code)
-    mkt = _market_prefix(code)
-    secid = f"{'1' if mkt == 'sh' else '0'}.{digits}"
-    url = (
-        "https://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get"
-        f"?secid={secid}&fields1=f1,f2,f3,f7&fields2=f51,f52,f53,f54,f55,f56&lmt={days}"
-    )
+def fetch_tencent_hk_kline_stats(code5: str) -> dict:
+    """腾讯港股20日K线：计算20日量价加权成本(VWAP20)、现价浮盈亏%、20日阳线量能占比%。"""
+    c5 = _norm_code(code5).zfill(5)
+    sym = f"hk{c5}"
+    url = f"https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get?param={sym},day,,,20,qfq"
     try:
-        with _EM_LOCK:
-            wait = 0.85 - (time.monotonic() - _EM_LAST_TS)
-            if wait > 0:
-                time.sleep(wait)
-            j = _http_get_json(url, headers={"Referer": "https://quote.eastmoney.com/"}, timeout=8)
-            _EM_LAST_TS = time.monotonic()
-        klines = ((j.get("data") or {}).get("klines")) or []
-        if not klines:
+        j = _http_get_json(url, headers={"Referer": "https://gu.qq.com/"}, timeout=8)
+        node = (j.get("data") or {}).get(sym) or {}
+        bars = node.get("qfqday") or node.get("day") or []
+        if not bars:
             return {}
-        rows = []
-        for line in klines:
-            p = line.split(",")
-            if len(p) >= 6:
-                rows.append({
-                    "date": p[0],
-                    "main": float(p[1]) if p[1] != "-" else 0.0,
-                    "small": float(p[2]) if p[2] != "-" else 0.0,
-                    "large": float(p[4]) if p[4] != "-" else 0.0,
-                    "super": float(p[5]) if p[5] != "-" else 0.0,
-                })
-        if not rows:
-            return {}
-        net_20d = sum(r["main"] for r in rows)
-        net_5d = sum(r["main"] for r in rows[-5:])
-        pos_in = sum(r["main"] for r in rows if r["main"] > 0)
-        lock_pct = round(max(0.0, min(100.0, (net_20d / pos_in * 100))) if pos_in > 0 else 0.0, 1)
+        tot_v = 0.0
+        tot_pv = 0.0
+        up_v = 0.0
+        last_close = 0.0
+        for b in bars:
+            if len(b) < 6:
+                continue
+            o, c, h, l, v = float(b[1]), float(b[2]), float(b[3]), float(b[4]), float(b[5])
+            typ = (h + l + c) / 3.0
+            tot_v += v
+            tot_pv += typ * v
+            if c >= o:
+                up_v += v
+            last_close = c
+        vwap20 = round(tot_pv / tot_v, 2) if tot_v > 0 else 0.0
+        pnl_pct = round((last_close - vwap20) / vwap20 * 100, 1) if (vwap20 > 0 and last_close > 0) else 0.0
+        up_vol_pct = round(up_v / tot_v * 100, 1) if tot_v > 0 else 50.0
         return {
-            "date": rows[-1]["date"],
-            "net_1d_yi": round(rows[-1]["main"] / 1e8, 2),
-            "super_1d_yi": round(rows[-1]["super"] / 1e8, 2),
-            "net_5d_yi": round(net_5d / 1e8, 2),
-            "net_20d_yi": round(net_20d / 1e8, 2),
-            "lock_20d_pct": lock_pct,
+            "close": last_close,
+            "vwap_20d": vwap20,
+            "pnl_vs_vwap_pct": pnl_pct,
+            "up_vol_20d_pct": up_vol_pct,
+            "date": bars[-1][0],
         }
     except Exception:
         return {}
 
 
 # =============================================================================
+# 4. 东方财富 (EM) — 单次批量拉取全部 A股 / 港股 1D/5D/10D 主力+超大单+大单（零频控）
+# =============================================================================
+def fetch_em_batch_fund_flow(secids: list[str]) -> dict[str, dict]:
+    """
+    批量拉取东财主力资金流（支持 A股 0./1. 与 港股 116.），一次请求拿全！
+    返回 {code: {close, chg_pct, amount_yi, net_1d_yi, super_1d_yi, large_1d_yi, net_ratio_pct, net_5d_yi, net_10d_yi}}
+    """
+    if not secids:
+        return {}
+    out = {}
+    # 每批最多 50 只，防止 URL 过长
+    for i in range(0, len(secids), 50):
+        chunk = secids[i:i + 50]
+        url = (
+            "https://push2.eastmoney.com/api/qt/ulist.np/get"
+            "?fltt=2&invt=2&fields=f12,f14,f2,f3,f6,f62,f66,f72,f184,f164,f174"
+            "&secids=" + ",".join(chunk)
+        )
+        try:
+            j = _http_get_json(url, headers={"Referer": "https://quote.eastmoney.com/"}, timeout=10)
+            diff = (j.get("data") or {}).get("diff") or []
+            if isinstance(diff, dict):
+                diff = list(diff.values())
+            for it in diff:
+                code = str(it.get("f12") or "").strip()
+                if not code:
+                    continue
+                def _num(k):
+                    v = it.get(k)
+                    return float(v) if isinstance(v, (int, float)) else 0.0
+                out[code] = {
+                    "close": _num("f2"),
+                    "chg_pct": round(_num("f3"), 2),
+                    "amount_yi": round(_num("f6") / 1e8, 2),
+                    "net_1d_yi": round(_num("f62") / 1e8, 2),
+                    "super_1d_yi": round(_num("f66") / 1e8, 2),
+                    "large_1d_yi": round(_num("f72") / 1e8, 2),
+                    "net_ratio_pct": round(_num("f184"), 2),
+                    "net_5d_yi": round(_num("f164") / 1e8, 2),
+                    "net_10d_yi": round(_num("f174") / 1e8, 2),
+                }
+        except Exception:
+            continue
+    return out
+
+
+# =============================================================================
 # 5. 新浪财经 (Sina) — 个股近20日主力净流入 + 锁仓率 + 加权主力成本
 # =============================================================================
 def fetch_sina_fund_flow(code: str, days: int = 20) -> dict:
-    """新浪 MoneyFlow.ssl_qsfx_lscjfb（20D 主力净流入/锁仓率/主力成本）。"""
     digits = _norm_code(code)
     mkt = _market_prefix(code)
-    if mkt == "bj":
+    if mkt in ("bj", "hk"):
         return {}
     symbol = f"{mkt}{digits}"
     url = (
@@ -421,7 +440,7 @@ def fetch_sina_fund_flow(code: str, days: int = 20) -> dict:
         rows = _http_get_json(url, headers={"Referer": "https://finance.sina.com.cn/"}, timeout=8)
         if not isinstance(rows, list) or not rows:
             return {}
-        rows = list(reversed(rows))  # 按日期升序
+        rows = list(reversed(rows))
         nets = [float(r.get("r0_net") or 0) for r in rows]
         prices = [float(r.get("trade") or 0) for r in rows]
         net_20d = sum(nets)
@@ -444,72 +463,84 @@ def fetch_sina_fund_flow(code: str, days: int = 20) -> dict:
 
 
 # =============================================================================
-# 6. 多源交叉验证总控：合成 腾讯 + 东财 + 新浪 + 通达信(龙虎榜/大宗) + 同花顺(热榜/归因)
+# 6. 总控：全量 A股五源 + 港股双源 资金面交叉验证
 # =============================================================================
-def analyze_stocks_multi_source(
-    stocks: list[tuple[str, str]],
+def analyze_all_cn_and_hk(
+    cn_stocks: list[dict],
+    hk_stocks: list[dict] | None = None,
     date_str: str | None = None,
-    include_em: bool = True,
-    max_workers: int = 8,
+    max_workers: int = 10,
 ) -> dict:
     """
-    批量执行五源交叉验证：
-      stocks: [(code, name), ...]
-    返回:
-      {
-        "as_of": "...",
-        "market_context": {"ths_northbound": ..., "board_flow_hy": ...},
-        "stocks": [ {code, name, qq, em, sina, tdx_lhb, tdx_block, ths_hot, ths_reason, consensus}, ... ]
-      }
+    cn_stocks: [{"code": "002371", "name": "北方华创", "tag": "持仓/主线/社保"}, ...]
+    hk_stocks: [{"code": "00700", "name": "腾讯控股", "tag": "港股核心"}, ...]
     """
     if not date_str:
         date_str = datetime.now(BJT).strftime("%Y-%m-%d")
+    hk_stocks = hk_stocks or []
 
-    # 1. 并行拉取市场级同花顺 / 通达信大宗 / 腾讯行业资金流
-    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+    # 1. 构造东财一次性批量 secids（全部A股 + 全部港股）
+    cn_secids = []
+    for s in cn_stocks:
+        d = _norm_code(s["code"])
+        m = _market_prefix(s["code"])
+        if m in ("sh", "sz"):
+            cn_secids.append(f"{'1' if m == 'sh' else '0'}.{d}")
+    hk_secids = [f"116.{_norm_code(s['code']).zfill(5)}" for s in hk_stocks]
+
+    # 2. 并行拉取市场级数据 + 东财A股/港股全量批量资金流
+    with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
         f_ths_hot = pool.submit(fetch_ths_hot_list, "day")
         f_ths_rsn = pool.submit(fetch_ths_hot_reason, date_str)
         f_ths_nb = pool.submit(fetch_ths_northbound)
         f_tdx_blk = pool.submit(fetch_tdx_block_trades, date_str)
         f_qq_hy = pool.submit(fetch_tencent_board_flow, "industry", 6)
+        f_em_cn = pool.submit(fetch_em_batch_fund_flow, cn_secids)
+        f_em_hk = pool.submit(fetch_em_batch_fund_flow, hk_secids)
 
         ths_hot_map = f_ths_hot.result()
         ths_rsn_map = f_ths_rsn.result()
         ths_nb = f_ths_nb.result()
         tdx_blk_map = f_tdx_blk.result()
         qq_hy = f_qq_hy.result()
+        em_cn_map = f_em_cn.result()
+        em_hk_map = f_em_hk.result()
 
-    # 2. 并行拉取个股级 腾讯 + 新浪 + 通达信龙虎榜 + 东财(内部有锁节流)
-    def _one(code: str, name: str) -> dict:
-        digits = _norm_code(code)
+    # 3. 并行拉取全部 A 股个股级（腾讯20D + 新浪20D + 通达信龙虎榜）
+    def _one_cn(item: dict) -> dict:
+        digits = _norm_code(item["code"])
+        name = item["name"]
+        role = item.get("tag", "")
+        is_etf = digits.startswith(("159", "16", "51", "56", "58"))
         qq = fetch_tencent_fund_flow(digits, 20)
-        sina = fetch_sina_fund_flow(digits, 20)
-        tdx_lhb = fetch_tdx_dragon_tiger(digits, 10, date_str)
-        em = fetch_em_fund_flow(digits, 20) if include_em else {}
+        sina = {} if is_etf else fetch_sina_fund_flow(digits, 20)
+        tdx_lhb = {"on_list": False, "count": 0} if is_etf else fetch_tdx_dragon_tiger(digits, 10, date_str)
+        em = em_cn_map.get(digits, {})
         ths_hot = ths_hot_map.get(digits)
         ths_rsn = ths_rsn_map.get(digits)
         tdx_blk = tdx_blk_map.get(digits)
 
-        # 计算多源交叉验证共识
-        sources_20d = []
+        # 三源中线主力净额共识（腾讯20D + 东财10D + 新浪20D）
+        src_vals = []
         if qq:
-            sources_20d.append(("腾讯", qq["net_20d_yi"], qq["lock_20d_pct"]))
+            src_vals.append(("腾讯20D", qq["net_20d_yi"]))
         if em:
-            sources_20d.append(("东财", em["net_20d_yi"], em["lock_20d_pct"]))
+            src_vals.append(("东财10D", em["net_10d_yi"]))
         if sina:
-            sources_20d.append(("新浪", sina["net_20d_yi"], sina["lock_20d_pct"]))
+            src_vals.append(("新浪20D", sina["net_20d_yi"]))
 
-        pos_cnt = sum(1 for _, net, _ in sources_20d if net > 0)
-        tot_cnt = len(sources_20d)
-        avg_lock = round(sum(lk for _, _, lk in sources_20d) / tot_cnt, 1) if tot_cnt else 0.0
+        pos_cnt = sum(1 for _, v in src_vals if v > 0)
+        tot_cnt = len(src_vals)
+        locks = [x["lock_20d_pct"] for x in (qq, sina) if x and "lock_20d_pct" in x]
+        avg_lock = round(sum(locks) / len(locks), 1) if locks else 0.0
 
-        # 合成综合主力成本（腾讯 & 新浪均值）
         costs = [x["mf_cost_20d"] for x in (qq, sina) if x and x.get("mf_cost_20d", 0) > 0]
         avg_cost = round(sum(costs) / len(costs), 2) if costs else 0.0
-        close_px = (qq or {}).get("close") or (sina or {}).get("close") or 0.0
+        close_px = (em or {}).get("close") or (qq or {}).get("close") or (sina or {}).get("close") or 0.0
+        chg_pct = (em or {}).get("chg_pct", 0.0)
         mf_pnl_pct = round((close_px - avg_cost) / avg_cost * 100, 1) if (close_px > 0 and avg_cost > 0) else 0.0
 
-        if tot_cnt >= 2 and pos_cnt == tot_cnt and avg_lock >= 55:
+        if tot_cnt >= 2 and pos_cnt == tot_cnt and avg_lock >= 50:
             verdict = "🟢 三源共振深锁"
         elif tot_cnt >= 2 and pos_cnt >= 2:
             verdict = "🟢 多源共振流入"
@@ -520,7 +551,6 @@ def analyze_stocks_multi_source(
         else:
             verdict = "⚪ 数据不足"
 
-        # 叠加通达信/同花顺附加信号标签
         extra_tags = []
         if tdx_lhb.get("on_list"):
             inst_s = f"机构{tdx_lhb['inst_net_yi']:+.2f}亿" if tdx_lhb["inst_net_yi"] != 0 else ""
@@ -536,7 +566,9 @@ def analyze_stocks_multi_source(
         return {
             "code": digits,
             "name": name,
+            "role": role,
             "close": close_px,
+            "chg_pct": chg_pct,
             "qq": qq,
             "em": em,
             "sina": sina,
@@ -554,84 +586,97 @@ def analyze_stocks_multi_source(
             },
         }
 
-    results = []
+    # 4. 并行拉取全部港股（东财批量1D/5D/10D + 腾讯20D K线量价成本）
+    def _one_hk(item: dict) -> dict:
+        c5 = _norm_code(item["code"]).zfill(5)
+        name = item["name"]
+        role = item.get("tag", "港股核心")
+        em = em_hk_map.get(c5, {})
+        qqk = fetch_tencent_hk_kline_stats(c5)
+
+        close_px = em.get("close") or qqk.get("close") or 0.0
+        chg_pct = em.get("chg_pct", 0.0)
+        n1 = em.get("net_1d_yi", 0.0)
+        sup1 = em.get("super_1d_yi", 0.0)
+        n5 = em.get("net_5d_yi", 0.0)
+        n10 = em.get("net_10d_yi", 0.0)
+        ratio = em.get("net_ratio_pct", 0.0)
+        vwap20 = qqk.get("vwap_20d", 0.0)
+        pnl_vwap = qqk.get("pnl_vs_vwap_pct", 0.0)
+        up_vol = qqk.get("up_vol_20d_pct", 50.0)
+
+        if n5 > 0 and n10 > 0 and (n1 > 0 or sup1 > 0):
+            verdict = "🟢 港股主力共振流入"
+        elif n5 > 0 and n10 > 0:
+            verdict = "🟢 港股中线吸筹(短洗)"
+        elif (n1 > 0 and n5 > 0) or (n10 > 0 and sup1 > 0):
+            verdict = "🟡 港股分歧承接"
+        elif n5 < 0 and n10 < 0:
+            verdict = "🔴 港股主力共振流出"
+        else:
+            verdict = "🟡 港股震荡观望"
+
+        return {
+            "code": c5,
+            "name": name,
+            "role": role,
+            "close": close_px,
+            "chg_pct": chg_pct,
+            "amount_yi": em.get("amount_yi", 0.0),
+            "net_1d_yi": n1,
+            "super_1d_yi": sup1,
+            "large_1d_yi": em.get("large_1d_yi", 0.0),
+            "net_ratio_pct": ratio,
+            "net_5d_yi": n5,
+            "net_10d_yi": n10,
+            "vwap_20d": vwap20,
+            "pnl_vs_vwap_pct": pnl_vwap,
+            "up_vol_20d_pct": up_vol,
+            "verdict": verdict,
+        }
+
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
-        futs = [pool.submit(_one, c, n) for c, n in stocks]
-        for f in futs:
-            results.append(f.result())
+        cn_futs = [pool.submit(_one_cn, it) for it in cn_stocks]
+        hk_futs = [pool.submit(_one_hk, it) for it in hk_stocks]
+        cn_results = [f.result() for f in cn_futs]
+        hk_results = [f.result() for f in hk_futs]
 
     return {
         "as_of": datetime.now(BJT).strftime("%Y-%m-%d %H:%M BJT"),
         "date": date_str,
         "sources": ["同花顺(THS)", "通达信(TDX)", "腾讯资金流(QQ)", "东方财富(EM)", "新浪资金流(Sina)"],
+        "hk_sources": ["东方财富港股主力(EM 1D/5D/10D)", "腾讯港股20D量价成本(QQ)"],
         "market_context": {
             "ths_northbound": ths_nb,
             "board_flow_hy": qq_hy,
         },
-        "stocks": results,
+        "stocks": cn_results,
+        "hk_stocks": hk_results,
     }
 
 
-def _print_report(report: dict) -> None:
-    mc = report["market_context"]
-    nb = mc.get("ths_northbound") or {}
-    hy = mc.get("board_flow_hy") or {}
-    print(f"\n=== 五源资金面交叉验证（同花顺 + 通达信 + 腾讯 + 东财 + 新浪）| {report['as_of']} ===")
-    if nb:
-        print(f"📡 同花顺北向({nb.get('time')}): 沪股通累计 {nb.get('hgt_yi')} 亿")
-    if hy.get("top_in"):
-        top_in_s = " | ".join(f"{x['name']}({x['net_1d_yi']:+.1f}亿/{x['chg_pct']:+.2f}%)" for x in hy["top_in"][:5])
-        top_out_s = " | ".join(f"{x['name']}({x['net_1d_yi']:+.1f}亿/{x['chg_pct']:+.2f}%)" for x in hy["top_out"][:5])
-        print(f"🔥 板块主力净流入Top5: {top_in_s}")
-        print(f"🧊 板块主力净流出Top5: {top_out_s}")
-    print("-" * 120)
-    print(f"{'代码':<7} {'名称':<6} {'现价':>6} {'腾讯20D':>8} {'东财20D':>8} {'新浪20D':>8} {'均锁仓':>6} {'主力成本':>7} {'浮盈亏':>6}  {'交叉验证结论 & TDX/THS信号'}")
-    print("-" * 120)
-    for r in report["stocks"]:
-        qq20 = f"{r['qq']['net_20d_yi']:+.2f}亿" if r["qq"] else "  N/A"
-        em20 = f"{r['em']['net_20d_yi']:+.2f}亿" if r["em"] else "  N/A"
-        sn20 = f"{r['sina']['net_20d_yi']:+.2f}亿" if r["sina"] else "  N/A"
-        c = r["consensus"]
-        tags = " | ".join(c["extra_tags"]) if c["extra_tags"] else "-"
-        print(
-            f"{r['code']:<7} {r['name']:<6} {r['close']:>6.2f} {qq20:>8} {em20:>8} {sn20:>8} "
-            f"{c['avg_lock_20d_pct']:>5.1f}% {c['avg_mf_cost']:>7.2f} {c['mf_pnl_pct']:>+5.1f}%  "
-            f"{c['verdict']}({c['pos_sources']}) | {tags}"
-        )
-
-
-def main():
-    args = sys.argv[1:]
-    if not args or "--watchlist" in args:
-        # 默认扫描当前7只A股持仓 + 五大主线核心真龙
-        targets = [
-            ("002371", "北方华创"),
-            ("002415", "海康威视"),
-            ("600150", "中国船舶"),
-            ("002262", "恩华药业"),
-            ("605499", "东鹏饮料"),
-            ("300604", "长川科技"),
-            ("300783", "三只松鼠"),
-            ("300454", "深信服"),
-            ("002472", "双环传动"),
-            ("002979", "雷赛智能"),
-            ("002131", "利欧股份"),
-            ("600588", "用友网络"),
-        ]
-    else:
-        targets = [(_norm_code(a), _norm_code(a)) for a in args if not a.startswith("--")]
-
-    date_arg = None
-    for a in args:
-        if a.startswith("--date="):
-            date_arg = a.split("=", 1)[1]
-
-    report = analyze_stocks_multi_source(targets, date_str=date_arg, include_em=True)
-    if "--json" in args:
-        print(json.dumps(report, ensure_ascii=False, indent=2))
-    else:
-        _print_report(report)
+# 兼容旧函数签名
+def analyze_stocks_multi_source(
+    stocks: list[tuple[str, str]],
+    date_str: str | None = None,
+    include_em: bool = True,
+    max_workers: int = 8,
+) -> dict:
+    cn_list = [{"code": c, "name": n, "tag": ""} for c, n in stocks]
+    return analyze_all_cn_and_hk(cn_list, [], date_str=date_str, max_workers=max_workers)
 
 
 if __name__ == "__main__":
-    main()
+    args = sys.argv[1:]
+    cn = [{"code": _norm_code(a), "name": _norm_code(a), "tag": ""} for a in args if not a.startswith("--")]
+    if not cn:
+        cn = [
+            {"code": "002371", "name": "北方华创", "tag": "持仓"},
+            {"code": "002131", "name": "利欧股份", "tag": "AI应用"},
+        ]
+    hk = [
+        {"code": "00700", "name": "腾讯控股", "tag": "港股核心"},
+        {"code": "09660", "name": "地平线机器人-W", "tag": "港股机器人"},
+    ]
+    res = analyze_all_cn_and_hk(cn, hk)
+    print(json.dumps(res, ensure_ascii=False, indent=2))
